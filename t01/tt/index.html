@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>T01 · Física, uma linguagem básica da ciência — Texto Temático v24</title>
 <style>
+  input, button, select, textarea { font-family: inherit; }
 /* ═══ DESIGN SYSTEM: BRUTALISMO CIENTIFICO ═══ */
 :root {
   --azul: oklch(0.65 0.22 45);
@@ -23,7 +24,7 @@
   --superficie: oklch(0.24 0.02 260);
   --fundo: oklch(0.12 0.02 260);
   --input-bg: oklch(0.2 0.02 260);
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Courier New', Courier, monospace;
   --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
   --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
   --fs-base: 1.15rem;
@@ -176,14 +177,14 @@ body {
 }
 .epigrafe blockquote {
   font-family: var(--serif); font-style: italic; font-size: 1.4rem;
-  line-height: 1.7; color: oklch(0.78 0 0); max-width: 540px; margin: 0 auto;
+  line-height: 1.7; color: oklch(0.78 0 0); max-width: 520px; margin: 0 auto;
 }
 [data-theme="light"] .epigrafe blockquote { color: oklch(0.35 0 0); }
-.epigrafe .autor { font-size: 0.9rem; color: var(--ouro); margin-top: 12px; font-style: normal; }
+.epigrafe .autor { font-size: 0.9rem; color: var(--verde); margin-top: 12px; font-style: normal; }
 .epigrafe .nota {
-  font-size: 0.8rem; color: var(--cinza); margin-top: 10px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-  font-style: normal; line-height: 1.6; text-align: left;
+  font-size: 0.8rem; color: var(--cinza); margin-top: 8px;
+  max-width: 480px; margin-left: auto; margin-right: auto;
+  font-style: normal;
 }
 
 /* ═══ ATO / TOPICO ═══ */
@@ -200,9 +201,9 @@ body {
 
 .topico { margin-bottom: 36px; }
 .topico-titulo {
-  font-size: 1.5rem; font-weight: 700; color: var(--azul);
+  font-size: 1.5rem; font-weight: 700; color: var(--verde);
   margin-bottom: 16px; padding-bottom: 6px;
-  border-bottom: 1px solid var(--azul-bg);
+  border-bottom: 1px solid var(--verde-claro);
 }
 
 /* ═══ PARAGRAPHS ═══ */
@@ -216,21 +217,16 @@ p .citacao { font-style: italic; color: var(--azul-claro); }
 p strong { color: var(--branco); }
 [data-theme="light"] p strong { color: oklch(0.15 0 0); }
 
-/* ═══ CONTEXT AXES ═══ */
-.contextualizacao-titulo {
-  font-size: 1.05rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 1px; color: var(--cinza); margin: 24px 0 12px;
-}
-.contexto { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
-.contexto-label {
+/* ═══ CONTEXT AXES (padrao FE-T04) ═══ */
+.eixo { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
+.eixo-label {
   font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: 1px; margin-bottom: 4px; font-family: var(--font);
 }
-.ctx-historico .contexto-label { color: var(--ouro); }
-.ctx-cientifico .contexto-label { color: var(--azul); }
-.ctx-profissional .contexto-label { color: var(--verde); }
-.ctx-cotidiano .contexto-label { color: var(--verde); }
-.contexto p { font-size: 1.1rem; margin-bottom: 8px; }
+.eixo-tecnico .eixo-label { color: var(--ouro); }
+.eixo-historico .eixo-label { color: var(--verde); }
+.eixo-cotidiano .eixo-label { color: var(--azul); }
+.eixo p { font-size: 1.1rem; }
 
 /* ═══ EQUACAO ═══ */
 .equacao {
@@ -307,49 +303,24 @@ p strong { color: var(--branco); }
   font-weight: 700; color: var(--ouro); text-transform: uppercase; letter-spacing: 0.5px;
 }
 
-/* ═══ COVER / CAPA ═══ */
-.capa {
-  text-align: center; padding: 40px 20px 32px;
-  background: linear-gradient(180deg, oklch(0.10 0.02 260) 0%, var(--fundo) 100%);
-}
-[data-theme="light"] .capa {
-  background: linear-gradient(180deg, oklch(0.96 0.01 260) 0%, var(--fundo) 100%);
-}
-.capa-img {
-  width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto 20px;
-  border: 1px solid var(--cinza-borda);
-}
-.capa-logo {
-  width: 120px; height: auto; display: block; margin: 0 auto 20px; opacity: 0.7;
-}
-.capa-label {
-  font-family: var(--font); font-size: 1.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 8px;
-}
-.capa-titulo {
-  font-family: var(--serif); font-size: 2.2rem; font-weight: 400;
-  color: var(--branco); line-height: 1.3; margin-bottom: 16px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-}
-.capa-disciplina {
-  font-family: var(--font); font-size: 2.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 4px; color: var(--ouro);
-  margin-bottom: 4px;
-}
-.capa-curso {
-  font-family: var(--font); font-size: 2.0rem; font-weight: 400;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 20px;
-}
-.capa-autores {
-  font-family: var(--font); font-size: 1.0rem; color: var(--cinza);
-  letter-spacing: 0.5px;
-}
-.capa-instituicao {
-  font-family: var(--font); font-size: 0.9rem; color: var(--cinza);
-  letter-spacing: 0.5px; margin-top: 12px;
-}
+/* ═══ COVER / CAPA (padrao FE-T04-TT-v5-digital) ═══ */
+.capa { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; background: linear-gradient(180deg, oklch(0.14 0.03 95) 0%, oklch(0.12 0.02 260) 100%); }
+[data-theme="light"] .capa { background: linear-gradient(180deg, oklch(0.93 0.03 95) 0%, var(--fundo) 100%); }
+.capa-disciplina { font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--ouro); margin-bottom: 6px; }
+.capa-curso { font-size: 1.8rem; letter-spacing: 1.5px; color: var(--cinza); margin-bottom: 24px; max-width: 680px; margin-left: auto; margin-right: auto; }
+.capa-img { max-width: 100%; margin: 0 auto 28px; border: 1px solid var(--cinza-borda); }
+.capa-img img { max-width: 100%; height: auto; display: block; }
+.capa-trilha { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--verde); margin-bottom: 8px; }
+.capa-titulo { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; font-style: italic; line-height: 1.25; color: var(--branco); margin-bottom: 28px; max-width: 540px; }
+.capa-autores { font-size: 1rem; color: var(--cinza); }
+.capa-autores strong { color: var(--texto); }
+.capa-inst { font-size: 1.0rem; color: var(--cinza); margin-top: 20px; letter-spacing: .5px; line-height: 1.5; max-width: 720px; margin-left: auto; margin-right: auto; }
+.capa-scroll { margin-top: 40px; font-size: .75rem; color: var(--cinza); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.audio-hint { max-width: 720px; margin: -40px auto 40px; padding: 6px 0; text-align: center; font-size: .88rem; line-height: 1.5; color: var(--cinza); cursor: pointer; }
+.audio-hint strong { color: var(--ouro); }
+.audio-hint:hover { color: var(--texto); }
+[data-theme="light"] .audio-hint { background: oklch(0.94 0.03 95); color: oklch(0.30 0 0); }
 
 /* ═══ CREDITOS / CIP SIDEBAR ═══ */
 .creditos-toggle {
@@ -718,14 +689,19 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
   .topico-titulo { font-size: 1.2rem; }
   .equacao-formula { font-size: 1.2rem; }
   .atividade { padding: 14px 16px; }
-  .capa-titulo { font-size: 1.5rem; }
-  .capa-img { max-width: 100%; }
+  .capa-disciplina { font-size: 1.2rem; }
+  .capa-curso { font-size: .85rem; }
+  .capa-trilha { font-size: .95rem; }
+  .capa-titulo { font-size: 2rem; }
+  .capa-img { max-width: 280px; margin: 0 auto; }
+  .audio-hint { margin-left: 32px; }
 }
 
 /* ═══ PRINT ═══ */
 @media print {
   body { background: white !important; color: #1A1A1A !important; padding-bottom: 0 !important; }
-  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .piazzi-bar, .capa { display: none !important; }
+  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .piazzi-bar, .capa-scroll, .audio-hint { display: none !important; }
+  .capa { min-height: auto !important; background: none !important; padding: 30px 20px !important; }
   .header { background: none !important; }
   .ato-titulo { color: #1F3864 !important; border-top-color: #CCC !important; }
   .topico-titulo { color: #8B6914 !important; border-bottom-color: #DDD !important; }
@@ -743,20 +719,11 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
 .musica-sidebar .musica-detail strong { color: var(--ouro); }
 .fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
 .fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 </style>
-<!-- CELULAR:INICIO --><style>
-@media (max-width: 560px) {
-  table { table-layout: fixed; width: 100% !important; max-width: 100%; min-width: 0 !important; }
-  table col { width: auto !important; }
-  th, td { overflow-wrap: anywhere; hyphens: auto; min-width: 0 !important; white-space: normal;
-           padding-left: 5px; padding-right: 5px; }
-  .tabela-rolagem, .quadro { overflow-x: visible; }
-  p, li, a, span, dd, dt, h1, h2, h3, h4, figcaption, blockquote { overflow-wrap: anywhere; }
-  .fase, .fase-oas, .oa-item { flex-wrap: wrap; min-width: 0; }
-  .campo-resultado { flex-wrap: wrap; }
-  .campo-resultado > .rot { flex: 1 1 100%; min-width: 0; }
-}
-</style><!-- CELULAR:FIM -->
 <!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
 @media screen {
 :root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
@@ -845,10 +812,10 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 <!-- FIGURAS SIDEBAR -->
 <aside class="figuras-sidebar" id="figurasSidebar">
   <div class="figuras-titulo">Índice de Figuras</div>
-  <p><span class="figura-num">Capa</span> &mdash; Praça Tiradentes ao amanhecer &mdash; monumento ao Tiradentes sem personagem</p>
+  <p><span class="figura-num">Capa</span> &mdash; Praça Tiradentes ao amanhecer: a luz desce a Serra do Itacolomi e acende, veio a veio, o granito que a noite deixou por ler</p>
   <p><span class="figura-num">Figura 1</span> &mdash; Três órbitas desenham no vazio o primeiro símbolo &mdash; antes de medir, a física precisou imaginar o invisível</p>
-  <p><span class="figura-num">Figura 2</span> &mdash; Dedos no granito &mdash; o toque como primeiro instrumento de medida</p>
-  <p><span class="figura-num">Figura 3</span> &mdash; Sofia cruza o calçamento de quartzito como quem abre um livro antigo</p>
+  <p><span class="figura-num">Figura 2</span> &mdash; Dedos no granito: antes da régua e da balança, a pele é o primeiro instrumento &mdash; e a pedra, a primeira página do livro que Sofia aprende a ler</p>
+  <p><span class="figura-num">Figura 3</span> &mdash; Sofia cruza o calçamento de quartzito como quem abre um livro antigo &mdash; cada pedra assentada é uma frase escrita em força, atrito e tempo</p>
   <p><span class="figura-num">Figura 4</span> &mdash; A Praça se revela como um diagrama vivo: grandezas invisíveis &mdash; massa, comprimento, tempo &mdash; habitam cada pedra, cada sombra, cada eco entre os casarões</p>
   <p><span class="figura-num">Figura 5</span> &mdash; Prof. Julio e Sofia diante do monumento: dois olhares, duas escalas &mdash; o mestre lê a história na pedra, a estudante descobre a física dentro dela</p>
   <p><span class="figura-num">Figura 6</span> &mdash; Quatro ciências giram em torno do mesmo mundo como vozes de uma fuga de Bach &mdash; cada uma revela o que as outras não alcançam sozinhas</p>
@@ -996,29 +963,18 @@ para setembro de 2026.</div>
       <circle cx="60" cy="110" r="4"/>
     </g>
   </svg></div>
-  <div class="capa-disciplina">Física Conceitual</div>
-  <div class="capa-curso">Curso Técnico em Mineração</div>
-  <img class="capa-img" src="../_imagens/_web/T01-IT-00-v22.jpg" alt="Praça Tiradentes ao amanhecer — monumento ao Tiradentes sob luz dourada da Serra do Itacolomi">
-  <div class="capa-label">Trilha de Aprendizagem 01</div>
+  <div class="capa-disciplina">Física Aplicada à Mineração</div>
+  <div class="capa-curso">Física Conceitual 1 - Curso Técnico em Mineração Integrado ao Ensino Médio</div>
+  <div class="capa-img"><img src="../_imagens/_web/T01-IT-00-v22.jpg" alt="Praça Tiradentes ao amanhecer — monumento ao Tiradentes sob luz dourada da Serra do Itacolomi"></div>
+  <div class="capa-trilha">Trilha de Aprendizagem T01</div>
   <div class="capa-titulo">Física, uma Linguagem<br>Básica da Ciência</div>
-  <div class="capa-autores">Julio Azevedo e Felipe Beato</div>
-  <div class="capa-instituicao">IFMG &mdash; Campus Ouro Preto</div>
+  <div class="capa-autores"><strong>Julio Azevedo</strong> &middot; <strong>Felipe Beato</strong></div>
+  <div class="capa-inst">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T01 &middot; Primeira edição &middot; 2026</div>
+  <div class="capa-scroll">&#x25BC; role para ler</div>
 </div>
 
-<!-- ═══════════════════ HEADER ═══════════════════ -->
-<header class="header">
-  <div class="header-inner">
-    <h1><span class="trilha-code">T01</span> &middot; Física, uma linguagem básica da ciência</h1>
-    <span class="badge">Texto Temático (TT)</span>
-  </div>
-  <div class="header-sub">Pré-Aula &middot; ~30 min de leitura</div>
-</header>
-
-<!-- Figura 1 — IT-12 -->
-<figure class="figura">
-  <img class="figura-img" src="../_imagens/_web/T01-IT-12-v22.jpg" alt="Modelo atômico 3D com três órbitas elípticas e núcleo central — símbolo da física" loading="lazy">
-  <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; Três órbitas desenham no vazio o primeiro símbolo &mdash; antes de medir, a física precisou imaginar o invisível</figcaption>
-</figure>
+<!-- AUDIO HINT -->
+<div class="audio-hint" id="audioHint" role="button" tabindex="0">&#9834; <em>Leia ouvindo</em> &mdash; clique aqui ou na aba <strong>MÚSICA</strong> e conheça a recomendação de Piazzi.</div>
 
 <div class="conteudo">
 
@@ -1028,6 +984,12 @@ para setembro de 2026.</div>
   <div class="autor">&mdash; Galileu Galilei (1564&ndash;1642)</div>
   <div class="nota"><strong>Galileu Galilei</strong> (1564&ndash;1642). Matemático, físico e astrônomo italiano, considerado o pai da física moderna e da astronomia observacional. Suas contribuições incluem a descrição matemática do movimento dos corpos, a lei da queda dos graves e o aperfeiçoamento do telescópio. A frase é atribuída à obra <em>Il Saggiatore</em> (O Ensaiador), de 1623, na qual Galileu defende que os fenômenos naturais só podem ser compreendidos por meio da linguagem matemática.</div>
 </div>
+
+<!-- Figura 1 — IT-12 -->
+<figure class="figura">
+  <img class="figura-img" src="../_imagens/_web/T01-IT-12-v22.jpg" alt="Modelo atômico 3D com três órbitas elípticas e núcleo central — símbolo da física" loading="lazy">
+  <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; Três órbitas desenham no vazio o primeiro símbolo &mdash; antes de medir, a física precisou imaginar o invisível.</figcaption>
+</figure>
 
 <!-- ═══════════════════ ATO I ═══════════════════ -->
 <div class="ato" id="ato-i">
@@ -1040,7 +1002,7 @@ para setembro de 2026.</div>
   <!-- Figura 2 — IT-02 (movido para após o 2.º parágrafo) -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T01-IT-02-v22.jpg" alt="Sofia de frente para o pedestal de granito do monumento ao Tiradentes — dedos da mão direita tocando levemente a superfície da pedra" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; Dedos no granito &mdash; o toque como primeiro instrumento de medida</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; Dedos no granito: antes da régua e da balança, a pele é o primeiro instrumento &mdash; e a pedra, a primeira página do livro que Sofia aprende a ler.</figcaption>
   </figure>
 
   <p>Ela parou no centro da praça.</p>
@@ -1102,7 +1064,7 @@ para setembro de 2026.</div>
     <!-- Figura 3 — IT-01 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T01-IT-01-v22.jpg" alt="Sofia cruza o calçamento de quartzito da Praça Tiradentes como quem abre um livro antigo" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; Sofia cruza o calçamento de quartzito como quem abre um livro antigo.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; Sofia cruza o calçamento de quartzito como quem abre um livro antigo &mdash; cada pedra assentada é uma frase escrita em força, atrito e tempo.</figcaption>
     </figure>
 
     <p>A Praça Tiradentes existe exatamente como descrita no texto &mdash; o monumento ao Tiradentes no centro (quase 19 metros de granito e bronze), a Escola de Minas ao norte com sua fachada neoclássica, o Museu da Inconfidência ao sul, a Igreja Nossa Senhora do Carmo junto ao canto leste da praça (Rua Costa Sena), e o perfil da Serra do Itacolomi ao sudeste. O calçamento de pedra-sabão, as juntas de areia, o vento que desce a Rua Conde de Bobadela &mdash; tudo está lá, verificável no Street View.</p>
@@ -1117,6 +1079,7 @@ para setembro de 2026.</div>
 <!-- ═══════════════════ ATO II ═══════════════════ -->
 <div class="ato" id="ato-ii">
   <div class="ato-titulo">Ato II &mdash; O Desenvolvimento</div>
+  <div class="ato-subtitulo">Cinco tópicos, uma linguagem</div>
 
   <!-- ═══ TOPICO 1 ═══ -->
   <div class="topico" id="topico-1">
@@ -1130,21 +1093,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; A Praça se revela como um diagrama vivo: grandezas invisíveis &mdash; massa, comprimento, tempo &mdash; habitam cada pedra, cada sombra, cada eco entre os casarões.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Toda grandeza física é, por definição, uma propriedade do mundo real que pode ser quantificada, comparada e expressa em unidades padronizadas. O Sistema Internacional de Unidades (SI), adotado internacionalmente em 1960 pela Conferência Geral de Pesos e Medidas, estabelece sete grandezas fundamentais: comprimento (metro), massa (quilograma), tempo (segundo), temperatura termodinâmica (kelvin), corrente elétrica (ampère), intensidade luminosa (candela) e quantidade de matéria (mol). Todas as demais grandezas &mdash; velocidade, força, pressão, energia &mdash; são grandezas derivadas, obtidas por combinações dessas sete.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Para o técnico em mineração, a Praça Tiradentes é um catálogo de materiais de engenharia: granito, quartzito, ferro fundido, pedra-sabão. Identificar materiais pelo aspecto visual, estimar volumes por medição direta e calcular massas a partir da densidade são tarefas de rotina em campo &mdash; exigidas antes de qualquer transporte de rocha, qualquer projeto de suporte de galeria e qualquer estimativa de reserva. O raciocínio que Sofia aplica ao pedestal é o mesmo que o técnico aplica ao bloco de minério.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>A Praça Tiradentes é o coração político de Ouro Preto desde a era colonial. Foi nela que os inconfidentes articularam o sonho republicano em 1789 &mdash; e foi a partir dela que Tiradentes caminhou para o enforcamento no Rio de Janeiro em 1792. O granito cinza-escuro da coluna do monumento, inaugurado em 21 de abril de 1894, foi extraído do Morro da Viúva, no Rio de Janeiro &mdash; uma rocha ígnea composta de quartzo, feldspato e biotita. Os engenheiros que projetaram o monumento, um século após a Inconfidência, calcularam forças, volumes e resistências com as mesmas leis que Sofia começou a aprender naquela manhã.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Toda grandeza física é, por definição, uma propriedade do mundo real que pode ser quantificada, comparada e expressa em unidades padronizadas. O Sistema Internacional de Unidades (SI), adotado internacionalmente em 1960 pela Conferência Geral de Pesos e Medidas, estabelece sete grandezas fundamentais: comprimento (metro), massa (quilograma), tempo (segundo), temperatura termodinâmica (kelvin), corrente elétrica (ampère), intensidade luminosa (candela) e quantidade de matéria (mol). Todas as demais grandezas &mdash; velocidade, força, pressão, energia &mdash; são grandezas derivadas, obtidas por combinações dessas sete.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Para o técnico em mineração, a Praça Tiradentes é um catálogo de materiais de engenharia: granito, quartzito, ferro fundido, pedra-sabão. Identificar materiais pelo aspecto visual, estimar volumes por medição direta e calcular massas a partir da densidade são tarefas de rotina em campo &mdash; exigidas antes de qualquer transporte de rocha, qualquer projeto de suporte de galeria e qualquer estimativa de reserva. O raciocínio que Sofia aplica ao pedestal é o mesmo que o técnico aplica ao bloco de minério.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Seu dia já começa medido: o despertador do celular marca o tempo, a previsão do aplicativo anuncia a temperatura, o ônibus para a escola vence os metros de ladeira que você conhece de cor. Antes da primeira aula, você já usou três das sete grandezas fundamentais do SI &mdash; a diferença é que, a partir de hoje, vai saber o nome de cada uma e o que dá para calcular com elas.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>O laboratório de pedra</strong></p>
@@ -1212,21 +1173,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; Prof. Julio e Sofia diante do monumento: dois olhares, duas escalas &mdash; o mestre lê a história na pedra, a estudante descobre a física dentro dela.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>A Física teórica constrói <em>modelos</em> &mdash; representações matemáticas simplificadas da realidade que permitem fazer previsões sem instrumentos. A Física experimental testa esses modelos: mede, compara, ajusta, rejeita ou confirma. Nenhuma das duas funciona sozinha: uma teoria sem experimento é hipótese; um experimento sem teoria é dado bruto sem interpretação. O ciclo de validação &mdash; observação, hipótese, experimento, revisão &mdash; foi sistematizado por Galileu Galilei no século XVII e permanece o núcleo do método científico até hoje. A diferença entre o valor teórico e o valor medido é quantificada pelo <em>erro relativo</em>, expresso em porcentagem.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Na mineração, o ciclo teórico-experimental se repete em cada etapa da operação. O geólogo constrói um modelo de bloco de jazida a partir de perfis de sondagem &mdash; trabalho teórico. O técnico de campo perfura, coleta e pesa amostras para verificar o modelo &mdash; trabalho experimental. Se os valores concordam dentro de uma margem aceitável, o modelo é confiável. Se divergem, o modelo é corrigido. Um erro de 3% na estimativa de massa de um carregamento de 1 000 t representa 30 t a mais ou a menos que o sistema esperava processar &mdash; diferença que afeta contratos, logística e segurança.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>O monumento ao Tiradentes foi inaugurado em 21 de abril de 1894, um ano após a proclamação da República. Antes de posicionar um único bloco de granito, os engenheiros do projeto trabalharam em prancheta: calcularam a resistência do solo da Praça Tiradentes, a distribuição de cargas entre os elementos estruturais, as dimensões de cada componente. Esse foi o trabalho teórico. Depois, no canteiro, cada bloco foi medido, pesado, encaixado e verificado. Esse foi o trabalho experimental. Os dois precisavam concordar &mdash; e quando não concordavam, o projeto era revisto. O monumento que existe hoje é o resultado material desse ciclo.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>A Física teórica constrói <em>modelos</em> &mdash; representações matemáticas simplificadas da realidade que permitem fazer previsões sem instrumentos. A Física experimental testa esses modelos: mede, compara, ajusta, rejeita ou confirma. Nenhuma das duas funciona sozinha: uma teoria sem experimento é hipótese; um experimento sem teoria é dado bruto sem interpretação. O ciclo de validação &mdash; observação, hipótese, experimento, revisão &mdash; foi sistematizado por Galileu Galilei no século XVII e permanece o núcleo do método científico até hoje. A diferença entre o valor teórico e o valor medido é quantificada pelo <em>erro relativo</em>, expresso em porcentagem.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Na mineração, o ciclo teórico-experimental se repete em cada etapa da operação. O geólogo constrói um modelo de bloco de jazida a partir de perfis de sondagem &mdash; trabalho teórico. O técnico de campo perfura, coleta e pesa amostras para verificar o modelo &mdash; trabalho experimental. Se os valores concordam dentro de uma margem aceitável, o modelo é confiável. Se divergem, o modelo é corrigido. Um erro de 3% na estimativa de massa de um carregamento de 1 000 t representa 30 t a mais ou a menos que o sistema esperava processar &mdash; diferença que afeta contratos, logística e segurança.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Você já faz esse ciclo sem perceber: a caixa do celular promete &ldquo;carga completa em 1h30&rdquo; &mdash; essa é a teoria; você cronometra e dá 1h47 &mdash; esse é o experimento. Quando os dois divergem, você faz o que Galileu fazia: mede de novo, confere o carregador, desconfia do modelo. A diferença entre o prometido e o medido tem nome de equação nesta trilha: erro relativo.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>O diálogo na praça</strong></p>
@@ -1291,21 +1250,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; Quatro ciências giram em torno do mesmo mundo como vozes de uma fuga de Bach &mdash; cada uma revela o que as outras não alcançam sozinhas.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>As ciências da natureza &mdash; Física, Química, Biologia e Geologia &mdash; compartilham o mesmo compromisso metodológico: entender o mundo natural por meio de observação sistemática, hipótese, experimento e revisão. O que as diferencia é o <em>objeto de estudo</em> e o <em>tipo de pergunta</em> que cada uma faz ao mundo. A fronteira entre elas é real, mas porosa: um fenômeno de lixiviação em mina envolve, ao mesmo tempo, a Química das reações ácido-base, a Física do fluxo de fluido e a Geologia da estrutura da rocha encaixante. Identificar a qual ciência pertence cada aspecto do problema é o primeiro passo para escolher a ferramenta analítica correta.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>O técnico em mineração opera cotidianamente na interseção dessas quatro ciências. Ele analisa rochas pela cor, textura e clivagem (Geologia), avalia reações de lixiviação e flotação (Química), monitora impactos em corpos d'água (Biologia) e calcula forças, pressões e fluxos de energia (Física). Saber a quem perguntar &mdash; qual ciência, qual equação &mdash; poupa tempo, evita erros e, em ambiente de mina, pode salvar vidas.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>A Escola de Minas de Ouro Preto, fundada em 1876 pelo geólogo francês Henri Gorceix a pedido de D. Pedro II, foi a primeira instituição de ciências aplicadas do Brasil a reunir, sob o mesmo teto, professores de Física, Química, Geologia e Mineralogia &mdash; exigindo que seus alunos dominassem essas linguagens em conjunto. Gorceix partiu de um diagnóstico preciso: o minério está lá com suas propriedades físicas, químicas e geológicas <em>simultaneamente</em>, e o engenheiro precisa falar todas as línguas ao mesmo tempo. Cento e cinquenta anos depois, o IFMG-OP continua esse mesmo projeto formativo &mdash; desta vez no nível técnico, com estudantes de quinze e dezesseis anos.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>As ciências da natureza &mdash; Física, Química, Biologia e Geologia &mdash; compartilham o mesmo compromisso metodológico: entender o mundo natural por meio de observação sistemática, hipótese, experimento e revisão. O que as diferencia é o <em>objeto de estudo</em> e o <em>tipo de pergunta</em> que cada uma faz ao mundo. A fronteira entre elas é real, mas porosa: um fenômeno de lixiviação em mina envolve, ao mesmo tempo, a Química das reações ácido-base, a Física do fluxo de fluido e a Geologia da estrutura da rocha encaixante. Identificar a qual ciência pertence cada aspecto do problema é o primeiro passo para escolher a ferramenta analítica correta.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>O técnico em mineração opera cotidianamente na interseção dessas quatro ciências. Ele analisa rochas pela cor, textura e clivagem (Geologia), avalia reações de lixiviação e flotação (Química), monitora impactos em corpos d'água (Biologia) e calcula forças, pressões e fluxos de energia (Física). Saber a quem perguntar &mdash; qual ciência, qual equação &mdash; poupa tempo, evita erros e, em ambiente de mina, pode salvar vidas.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>No intervalo da escola, as quatro ciências dividem a mesma mesa de lanche: a Química explica por que o refrigerante perde o gás depois de aberto, a Biologia diz o que o açúcar faz no seu corpo antes da próxima aula, a Física calcula por que a garrafa gelada &ldquo;sua&rdquo; no calor &mdash; e a Geologia lembra que o alumínio da latinha começou como minério numa mina como as daqui da região. Quatro perguntas diferentes sobre o mesmo lanche.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>A pergunta de cada ciência</strong></p>
@@ -1372,21 +1329,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; Ouro Preto vista de cima: raios, chamas, átomos e lentes brotam do mapa como flores invisíveis &mdash; a física mora em cada esquina, esperando ser nomeada.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>A Física se organiza em cinco grandes áreas, cada uma especializada em uma classe de fenômenos: Mecânica (movimento, força e equilíbrio), Termologia e Termodinâmica (calor, temperatura e fluxo de energia térmica), Óptica (luz, visão e radiação eletromagnética visível), Eletromagnetismo (campos elétricos, magnéticos e correntes elétricas) e Física Moderna (estrutura atômica, nuclear, relatividade e mecânica quântica). Essa divisão é uma estratégia analítica &mdash; a natureza não respeita as fronteiras entre as áreas, e um fenômeno real frequentemente envolve duas ou mais delas simultaneamente.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Em uma mina, os fenômenos físicos são simultaneamente riscos e recursos. A queda de um bloco de rocha é risco de Mecânica &mdash; calculável pela Segunda Lei de Newton e pela energia cinética. O calor das galerias profundas é risco de Termologia &mdash; monitorável pelo gradiente geotérmico. A corrente elétrica nas bombas de drenagem é recurso de Eletromagnetismo &mdash; dimensionável pela lei de Ohm e pela potência elétrica. O técnico que identifica a área da Física envolvida sabe qual equação aplicar, qual instrumento usar e qual norma consultar &mdash; especialmente a NR-22 (Segurança e Saúde Ocupacional na Mineração).</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Ouro Preto foi erguida sobre o Quadrilátero Ferrífero, uma das formações geológicas mais ricas do planeta. Os colonizadores do século XVIII não conseguiam explicar os tremores de terra ocasionais, as correntes de ar frio que emergiam das galerias profundas, o brilho dourado das veias de quartzo à luz das tochas. Hoje, cada um desses fenômenos tem um endereço preciso dentro da Física &mdash; e uma equação que o descreve com exatidão. A história da Física é, em parte, a história de dar endereço e nome a fenômenos que antes eram apenas assombrosos ou sobrenaturais.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>A Física se organiza em cinco grandes áreas, cada uma especializada em uma classe de fenômenos: Mecânica (movimento, força e equilíbrio), Termologia e Termodinâmica (calor, temperatura e fluxo de energia térmica), Óptica (luz, visão e radiação eletromagnética visível), Eletromagnetismo (campos elétricos, magnéticos e correntes elétricas) e Física Moderna (estrutura atômica, nuclear, relatividade e mecânica quântica). Essa divisão é uma estratégia analítica &mdash; a natureza não respeita as fronteiras entre as áreas, e um fenômeno real frequentemente envolve duas ou mais delas simultaneamente.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Em uma mina, os fenômenos físicos são simultaneamente riscos e recursos. A queda de um bloco de rocha é risco de Mecânica &mdash; calculável pela Segunda Lei de Newton e pela energia cinética. O calor das galerias profundas é risco de Termologia &mdash; monitorável pelo gradiente geotérmico. A corrente elétrica nas bombas de drenagem é recurso de Eletromagnetismo &mdash; dimensionável pela lei de Ohm e pela potência elétrica. O técnico que identifica a área da Física envolvida sabe qual equação aplicar, qual instrumento usar e qual norma consultar &mdash; especialmente a NR-22 (Segurança e Saúde Ocupacional na Mineração).</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>As cinco áreas da Física cabem no seu bolso: a tela do celular que você lê agora é Óptica, a bateria que carrega à noite é Eletromagnetismo, o aparelho esquentando no meio do jogo é Termologia, o tombo que ele leva quando escorrega da mão é Mecânica &mdash; e o GPS só acerta a sua rua porque a Física Moderna corrige o relógio dos satélites. Você carrega o mapa inteiro da disciplina no bolso da calça.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>Mapa: fenômenos &rarr; áreas da Física</strong></p>
@@ -1446,21 +1401,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; Cinco máquinas da mineração contam a mesma história em dialetos diferentes &mdash; perfurar, transportar, drenar, ventilar, escavar: verbos da linguagem que Sofia aprende.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>A mineração moderna é, em grande medida, Física aplicada em escala industrial. Prospecção geofísica por ondas sísmicas e campos magnéticos, fragmentação de rocha por explosivos (termodinâmica e ondas de choque), transporte de minério por correias e polpas em tubulações (mecânica dos fluidos e potência mecânica), ventilação de galerias (dinâmica dos fluidos e termodinâmica) e estabilidade de taludes (mecânica dos sólidos e critérios de resistência de materiais) &mdash; cada processo obedece a leis físicas identificáveis, calculáveis e verificáveis. A Física não é pano de fundo da mineração: é a engenharia que a sustenta.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>O Técnico em Mineração formado pelo IFMG-OP vai trabalhar em ambientes onde a Física não é disciplina escolar: é ferramenta de trabalho diário. Reconhecer os fenômenos físicos em campo, associá-los às equações corretas e tomar decisões baseadas em dados quantitativos é a diferença entre um técnico mediano e um técnico de referência. A NR-22 (Segurança e Saúde Ocupacional na Mineração) exige que projetos de ventilação, drenagem e estabilidade sejam fundamentados em cálculos físicos documentados &mdash; e o técnico precisa compreender esses cálculos para aplicá-los com autonomia.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>O ouro de Minas Gerais financiou as igrejas barrocas de Aleijadinho, os chafarizes de bronze, a própria cidade de Ouro Preto &mdash; e virou o principal produto de exportação do Império Português no século XVIII. Por trás de toda essa riqueza havia técnica &mdash; e técnica é Física aplicada. Os capitães-de-mina e engenheiros coloniais calculavam pressões de água nas galerias, ângulos de estabilidade dos taludes, resistências das vigas de madeira nos suportes subterrâneos. Não conheciam o nome &ldquo;Física Clássica&rdquo; &mdash; mas aplicavam suas leis o tempo todo, com instrumentos rudimentares e conhecimento acumulado ao longo de gerações de mineradores.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>A mineração moderna é, em grande medida, Física aplicada em escala industrial. Prospecção geofísica por ondas sísmicas e campos magnéticos, fragmentação de rocha por explosivos (termodinâmica e ondas de choque), transporte de minério por correias e polpas em tubulações (mecânica dos fluidos e potência mecânica), ventilação de galerias (dinâmica dos fluidos e termodinâmica) e estabilidade de taludes (mecânica dos sólidos e critérios de resistência de materiais) &mdash; cada processo obedece a leis físicas identificáveis, calculáveis e verificáveis. A Física não é pano de fundo da mineração: é a engenharia que a sustenta.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>O Técnico em Mineração formado pelo IFMG-OP vai trabalhar em ambientes onde a Física não é disciplina escolar: é ferramenta de trabalho diário. Reconhecer os fenômenos físicos em campo, associá-los às equações corretas e tomar decisões baseadas em dados quantitativos é a diferença entre um técnico mediano e um técnico de referência. A NR-22 (Segurança e Saúde Ocupacional na Mineração) exige que projetos de ventilação, drenagem e estabilidade sejam fundamentados em cálculos físicos documentados &mdash; e o técnico precisa compreender esses cálculos para aplicá-los com autonomia.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>A mineração já está no seu dia antes de você pensar nela: o grafite do lápis, o metal da tela do celular, o ferro do portão da escola e a brita do campinho de futebol saíram todos de uma mina. Escolher o curso técnico é atravessar o balcão &mdash; passar do lado de quem usa para o lado de quem entende como se extrai. E a Física é a língua oficial desse lado.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>Cinco processos, cinco leis</strong></p>
@@ -1801,7 +1754,7 @@ para setembro de 2026.</div>
 <div class="encerramento">
   <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
 </div>
-<div class="footer-line"><div class="fecho-marcas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T01 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
+<div class="footer-line"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T01 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
 
 <!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
 <script>
@@ -1940,15 +1893,26 @@ document.addEventListener('click', function(e) {
     figurasSidebar.classList.remove('open');
   }
 });
+var audioHint = document.getElementById('audioHint');
+if (audioHint) {
+  audioHint.addEventListener('click', function(e) {
+    e.stopPropagation();
+    tocSidebar.classList.remove('open');
+    creditosSidebar.classList.remove('open');
+    ineditismoSidebar.classList.remove('open');
+    figurasSidebar.classList.remove('open');
+    musicaSidebar.classList.add('open');
+  });
+}
 </script>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
-.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
 .aba-site-toggle:hover { color: #C8A84B; }
-.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
 .aba-site-painel.open { transform: translateX(0); }
-.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
-.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
 .aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
 /* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
 .musica-toggle { top: 128px !important; }

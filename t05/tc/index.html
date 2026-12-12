@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>T05 · Notação Científica — Estudante</title>
 <style>
+  input, button, select, textarea { font-family: inherit; }
 :root {
   --azul: oklch(0.65 0.22 45);
   --azul-claro: oklch(0.72 0.19 45);
@@ -25,7 +26,7 @@
   --hover-bg: oklch(0.22 0.02 260);
   --r: 0px;
   --r-sm: 0px;
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Courier New', Courier, monospace;
   --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
   --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
 }
@@ -380,9 +381,19 @@ body {
 .coleta-status.ok { border-color: var(--verde, #4CAF7D); color: var(--verde, #4CAF7D); }
 .coleta-status.falha { border-color: var(--erro, #E05252); color: var(--erro, #E05252); }
 .coleta-retry { background: transparent; border: 1px solid var(--erro, #E05252); color: var(--erro, #E05252); font-family: var(--mono, monospace); font-size: 0.8rem; padding: 6px 12px; cursor: pointer; }
+.coleta-pend { flex-basis: 100%; font-family: var(--mono, monospace); font-size: 0.85rem; line-height: 1.5; color: #ddd; border-top: 1px solid #333; padding-top: 10px; }
+.coleta-pend p { margin: 0 0 8px; }
+.coleta-pend-lista { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; }
+.coleta-pend-lista span, .coleta-pend-lista a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border: 1px solid #555; text-decoration: none; font-weight: 700; }
+.coleta-pend-lista span { color: var(--verde, #4CAF7D); border-color: var(--verde, #4CAF7D); }
+.coleta-pend-lista a { color: #000; background: var(--ouro, #C8A84B); border-color: var(--ouro, #C8A84B); }
 @media print { .coleta-overlay, .coleta-status { display: none !important; } }
 .fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
 .fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 </style>
 <!-- TOPO-FC1-CABECA:INICIO -->
 <script data-fc1-tema="fixo">(function () {
@@ -688,7 +699,7 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 <div class="encerramento">
   <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
   <div class="fecho-acao">Você foi além do mínimo — excelente! O <strong>Trabalho (TR)</strong> fecha a Pós-Aula desta trilha.</div>
-  <div class="fecho-nidec"><div class="fecho-marcas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>Trilhas de Aprendizagem em Física é uma metodologia que faz parte de um esforço do NIDEC+CODAFIS em inovar no ensino de física aplicada ao ensino técnico em Mineração.</div>
+  <div class="fecho-nidec"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>Trilhas de Aprendizagem em Física é uma metodologia que faz parte de um esforço do NIDEC+CODAFIS em inovar no ensino de física aplicada ao ensino técnico em Mineração.</div>
 </div>
 
 <div class="footer-line">
@@ -1766,6 +1777,108 @@ function aplicarAluno() {
   });
   /* CFG-OA v1: pre-carga da versao A/B/C apos identificar o RA */
   if (typeof aplicarPrecargaOA === 'function') { try { aplicarPrecargaOA(aluno); } catch (e) {} }
+  verificarEnvioServidor();
+}
+
+/* JA ENVIADO PELO SERVIDOR (briefing PRE-site-oa-ja-enviado-pelo-servidor-fc1-2026-10-28).
+   O estado "enviado" do OA mora no navegador; em outro aparelho, outro navegador ou
+   depois de limpar os dados, o OA parecia pendente. Apos o login, pergunta ao coletor
+   (?entregas=1&ra=) se este OA ja foi enviado. So o aviso: as respostas nao voltam.
+   Sem rede, coletor fora do ar ou RA da equipe: o OA fica como era. */
+var ENVIO_SRV_KEY = PREFIX + 'enviado_srv';
+function envioServidorVale_() {
+  if (typeof OA_ID === 'undefined' || !OA_ID || !OA_ID.trilha) return false;
+  var n = parseInt(String(OA_ID.trilha).replace(/\D/g, ''), 10);
+  return n >= 7;
+}
+function fmtPontos_(x) {
+  return String(Math.round(Number(x) * 10) / 10).replace('.', ',');
+}
+function avisoEnvioServidor_(e, segunda) {
+  var txt = (segunda ? '1ª tentativa enviada em ' : '✓ Esta atividade já foi enviada em ') + e.quando +
+    (e.total ? ' · ' + fmtPontos_(e.pontos) + ' / ' + fmtPontos_(e.total) + ' pontos' : '') +
+    (segunda ? '. Esta é a 2ª tentativa.'
+             : '. Ela já está registrada e conta na sua nota: não é preciso enviar de novo. Você pode rever as questões para estudar.');
+  coletaStatusUI('ok', txt);
+  if (segunda) return;
+  var b = document.getElementById('btnSubmit');
+  if (b) { b.disabled = true; b.style.opacity = '0.45'; b.textContent = 'Já enviado'; }
+  if (aluno && aluno.ra) pendenciasTrilha_();
+}
+/* O QUE FALTA NA TRILHA (contestacao MIN2, 2026-11-23): o "Ja enviado" sozinho nao dizia
+   o que fazer. Mostra as 5 atividades do site da trilha (PP, TN, PR, TM, TC): feitas com ✓,
+   pendentes como botao para abrir. So nas trilhas que tem as 5 (T07-T10). */
+var OAS_TRILHA_ = ['PP', 'TN', 'PR', 'TM', 'TC'];
+var NOMES_OA_ = { PP: 'Ponto de Partida', TN: 'Testinho', PR: 'Provinha', TM: 'Tarefa Mínima', TC: 'Tarefa Complementar' };
+function pendenciasTrilha_() {
+  var n = parseInt(String(OA_ID.trilha).replace(/\D/g, ''), 10);
+  if (!(n >= 7 && n <= 10)) return;
+  fetch(COLETA_URL + '?entregas=1&ra=' + encodeURIComponent(aluno.ra))
+    .then(function (r) { return r.json(); })
+    .then(function (res) { if (res && res.ok && res.entregas) mostrarPendencias_(res.entregas); })
+    .catch(function () {});
+}
+function mostrarPendencias_(lista) {
+  var feitos = {};
+  for (var i = 0; i < lista.length; i++)
+    if (String(lista[i].trilha) === String(OA_ID.trilha)) feitos[String(lista[i].oa).toUpperCase()] = true;
+  var falta = OAS_TRILHA_.filter(function (o) { return !feitos[o]; });
+  var box = document.getElementById('coletaStatus');
+  var el = document.getElementById('coletaPend');
+  if (!el) { el = document.createElement('div'); el.id = 'coletaPend'; el.className = 'coleta-pend'; box.appendChild(el); }
+  var t = String(OA_ID.trilha);
+  var h = '<p>A nota da ' + t + ' no site vale até 3,0 pontos: são 5 atividades (PP, TN, PR, TM, TC) e cada uma vale até 0,6. Os pontos acima são só desta atividade.</p>' +
+    '<div class="coleta-pend-lista">';
+  OAS_TRILHA_.forEach(function (o) {
+    h += feitos[o] ? '<span title="' + NOMES_OA_[o] + ' enviada">✓ ' + o + '</span>'
+                   : '<a href="../' + o.toLowerCase() + '/" title="Abrir ' + NOMES_OA_[o] + '">' + o + ' →</a>';
+  });
+  h += '</div>';
+  h += falta.length
+    ? '<p><strong>Próximo passo:</strong> toque em ' + falta.join(', ') + ' para fazer o que ainda falta nesta trilha.</p>'
+    : '<p><strong>Trilha completa no site.</strong> Nada mais a enviar aqui.</p>';
+  el.innerHTML = h;
+}
+/* Bloqueia o envio repetido mesmo que o OA reabilite o botao por conta propria. */
+document.addEventListener('click', function (ev) {
+  var alvo = ev.target && ev.target.closest ? ev.target.closest('#btnSubmit') : null;
+  if (!alvo || !localStorage.getItem(ENVIO_SRV_KEY)) return;
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  if (typeof toast === 'function') { try { toast('info', 'Este objeto já foi enviado.'); } catch (x) {} }
+}, true);
+function verificarEnvioServidor() {
+  if (!COLETA_URL || !aluno || !aluno.ra || !envioServidorVale_()) return;
+  if (/^9000/.test(aluno.ra)) return;                        /* equipe testa sem bloqueio */
+  var salvo = null;
+  try { salvo = JSON.parse(localStorage.getItem(ENVIO_SRV_KEY)); } catch (x) {}
+  var tent = (typeof oaTentativaAtual === 'function') ? oaTentativaAtual() : 1;
+  if (salvo && tent < 2) { avisoEnvioServidor_(salvo, false); return; }
+  if (localStorage.getItem(comprovanteKey_())) return;      /* enviado neste aparelho */
+  if (typeof submitted !== 'undefined' && submitted) return;
+  var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+  var tmo = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+  fetch(COLETA_URL + '?entregas=1&ra=' + encodeURIComponent(aluno.ra), ctl ? { signal: ctl.signal } : {})
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res || !res.ok || !res.entregas) return;
+      var e = null;
+      for (var i = 0; i < res.entregas.length; i++) {
+        var x = res.entregas[i];
+        if (String(x.trilha) === String(OA_ID.trilha) && String(x.oa).toUpperCase() === String(OA_ID.oa).toUpperCase()) { e = x; break; }
+      }
+      if (!e) return;
+      var max = (typeof OA_CFG !== 'undefined' && OA_CFG && OA_CFG.tentativas) ? OA_CFG.tentativas : 1;
+      if (tent >= 2) { avisoEnvioServidor_(e, true); return; }
+      if (max >= 2) {                                          /* professor liberou 2 envios */
+        try { localStorage.setItem(PREFIX + 'tentativa', '2'); } catch (x) {}
+        location.reload();
+        return;
+      }
+      try { localStorage.setItem(ENVIO_SRV_KEY, JSON.stringify(e)); } catch (x) {}
+      avisoEnvioServidor_(e, false);
+    })
+    .catch(function () {})
+    .finally(function () { clearTimeout(tmo); });
 }
 
 function coletaStatusUI(estado, msg) {
@@ -1786,6 +1899,7 @@ function restaurarComprovante() {
 function enviarColeta(isRetry) {
   if (!COLETA_URL || coletaEnviando) return;
   if (localStorage.getItem(comprovanteKey_())) { restaurarComprovante(); return; }
+  if (localStorage.getItem(ENVIO_SRV_KEY) && ((typeof oaTentativaAtual === 'function') ? oaTentativaAtual() : 1) < 2) { verificarEnvioServidor(); return; }
   coletaEnviando = true;
   coletaStatusUI(null, 'Enviando respostas ao professor...');
 
@@ -1867,12 +1981,12 @@ function enviarColeta(isRetry) {
 </script>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
-.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
 .aba-site-toggle:hover { color: #C8A84B; }
-.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
 .aba-site-painel.open { transform: translateX(0); }
-.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
-.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
 .aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
 /* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
 .musica-toggle { top: 128px !important; }

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>T06 · Ordem de Grandeza — Texto Temático v11</title>
 <style>
+  input, button, select, textarea { font-family: inherit; }
 /* ═══ DESIGN SYSTEM: BRUTALISMO CIENTIFICO ═══ */
 :root {
   --azul: oklch(0.65 0.22 45);
@@ -23,7 +24,7 @@
   --superficie: oklch(0.24 0.02 260);
   --fundo: oklch(0.12 0.02 260);
   --input-bg: oklch(0.2 0.02 260);
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Courier New', Courier, monospace;
   --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
   --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
   --fs-base: 1.15rem;
@@ -150,14 +151,14 @@ body {
 }
 .epigrafe blockquote {
   font-family: var(--serif); font-style: italic; font-size: 1.4rem;
-  line-height: 1.7; color: oklch(0.78 0 0); max-width: 540px; margin: 0 auto;
+  line-height: 1.7; color: oklch(0.78 0 0); max-width: 520px; margin: 0 auto;
 }
 [data-theme="light"] .epigrafe blockquote { color: oklch(0.35 0 0); }
-.epigrafe .autor { font-size: 0.9rem; color: var(--ouro); margin-top: 12px; font-style: normal; }
+.epigrafe .autor { font-size: 0.9rem; color: var(--verde); margin-top: 12px; font-style: normal; }
 .epigrafe .nota {
-  font-size: 0.8rem; color: var(--cinza); margin-top: 10px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-  font-style: normal; line-height: 1.6; text-align: left;
+  font-size: 0.8rem; color: var(--cinza); margin-top: 8px;
+  max-width: 480px; margin-left: auto; margin-right: auto;
+  font-style: normal;
 }
 
 /* ═══ ATO / TOPICO ═══ */
@@ -167,12 +168,16 @@ body {
   letter-spacing: 3px; color: var(--ouro); padding: 16px 0;
   border-top: 2px solid var(--ouro-claro); margin-bottom: 24px;
 }
+.ato-subtitulo {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+  font-style: italic; color: var(--branco); margin-bottom: 20px;
+}
 
 .topico { margin-bottom: 36px; }
 .topico-titulo {
-  font-size: 1.5rem; font-weight: 700; color: var(--azul);
+  font-size: 1.5rem; font-weight: 700; color: var(--verde);
   margin-bottom: 16px; padding-bottom: 6px;
-  border-bottom: 1px solid var(--azul-bg);
+  border-bottom: 1px solid var(--verde-claro);
 }
 
 /* ═══ PARAGRAPHS ═══ */
@@ -186,19 +191,16 @@ p .citacao { font-style: italic; color: var(--azul-claro); }
 p strong { color: var(--branco); }
 [data-theme="light"] p strong { color: oklch(0.15 0 0); }
 
-/* ═══ CONTEXT AXES ═══ */
-.contextualizacao-titulo {
-  font-size: 1.05rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 1px; color: var(--cinza); margin: 24px 0 12px;
-}
-.contexto { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
-.contexto-label {
+/* ═══ CONTEXT AXES (padrao FE-T04) ═══ */
+.eixo { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
+.eixo-label {
   font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: 1px; margin-bottom: 4px; font-family: var(--font);
 }
-.ctx-historico .contexto-label { color: var(--ouro); }
-.ctx-cientifico .contexto-label { color: var(--azul); }
-.ctx-profissional .contexto-label { color: var(--verde); }
+.eixo-tecnico .eixo-label { color: var(--ouro); }
+.eixo-historico .eixo-label { color: var(--verde); }
+.eixo-cotidiano .eixo-label { color: var(--azul); }
+.eixo p { font-size: 1.1rem; }
 
 /* ═══ EQUACAO ═══ */
 .equacao {
@@ -275,46 +277,24 @@ p strong { color: var(--branco); }
   font-weight: 700; color: var(--ouro); text-transform: uppercase; letter-spacing: 0.5px;
 }
 
-/* ═══ COVER / CAPA ═══ */
-.capa {
-  text-align: center; padding: 40px 20px 32px;
-  background: linear-gradient(180deg, oklch(0.10 0.02 260) 0%, var(--fundo) 100%);
-}
-[data-theme="light"] .capa {
-  background: linear-gradient(180deg, oklch(0.96 0.01 260) 0%, var(--fundo) 100%);
-}
-.capa-img {
-  width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto 20px;
-  border: 1px solid var(--cinza-borda);
-}
-.capa-label {
-  font-family: var(--font); font-size: 1.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 8px;
-}
-.capa-titulo {
-  font-family: var(--serif); font-size: 2.2rem; font-weight: 400;
-  color: var(--branco); line-height: 1.3; margin-bottom: 16px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-}
-.capa-disciplina {
-  font-family: var(--font); font-size: 2.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 4px; color: var(--ouro);
-  margin-bottom: 4px;
-}
-.capa-curso {
-  font-family: var(--font); font-size: 2.0rem; font-weight: 400;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 20px;
-}
-.capa-autores {
-  font-family: var(--font); font-size: 1.0rem; color: var(--cinza);
-  letter-spacing: 0.5px;
-}
-.capa-instituicao {
-  font-family: var(--font); font-size: 0.9rem; color: var(--cinza);
-  letter-spacing: 0.5px; margin-top: 12px;
-}
+/* ═══ COVER / CAPA (padrao FE-T04-TT-v5-digital) ═══ */
+.capa { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; background: linear-gradient(180deg, oklch(0.14 0.03 95) 0%, oklch(0.12 0.02 260) 100%); }
+[data-theme="light"] .capa { background: linear-gradient(180deg, oklch(0.93 0.03 95) 0%, var(--fundo) 100%); }
+.capa-disciplina { font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--ouro); margin-bottom: 6px; }
+.capa-curso { font-size: 1.8rem; letter-spacing: 1.5px; color: var(--cinza); margin-bottom: 24px; max-width: 680px; margin-left: auto; margin-right: auto; }
+.capa-img { max-width: 100%; margin: 0 auto 28px; border: 1px solid var(--cinza-borda); }
+.capa-img img { max-width: 100%; height: auto; display: block; }
+.capa-trilha { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--verde); margin-bottom: 8px; }
+.capa-titulo { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; font-style: italic; line-height: 1.25; color: var(--branco); margin-bottom: 28px; max-width: 540px; }
+.capa-autores { font-size: 1rem; color: var(--cinza); }
+.capa-autores strong { color: var(--texto); }
+.capa-inst { font-size: 1.0rem; color: var(--cinza); margin-top: 20px; letter-spacing: .5px; line-height: 1.5; max-width: 720px; margin-left: auto; margin-right: auto; }
+.capa-scroll { margin-top: 40px; font-size: .75rem; color: var(--cinza); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.audio-hint { max-width: 720px; margin: -40px auto 40px; padding: 6px 0; text-align: center; font-size: .88rem; line-height: 1.5; color: var(--cinza); cursor: pointer; }
+.audio-hint strong { color: var(--ouro); }
+.audio-hint:hover { color: var(--texto); }
+[data-theme="light"] .audio-hint { background: oklch(0.94 0.03 95); color: oklch(0.30 0 0); }
 
 /* ═══ CREDITOS / CIP SIDEBAR ═══ */
 .creditos-toggle {
@@ -651,14 +631,19 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
   .topico-titulo { font-size: 1.2rem; }
   .equacao-formula { font-size: 1.2rem; }
   .atividade { padding: 14px 16px; }
-  .capa-titulo { font-size: 1.5rem; }
-  .capa-img { max-width: 100%; }
+  .capa-disciplina { font-size: 1.2rem; }
+  .capa-curso { font-size: .85rem; }
+  .capa-trilha { font-size: .95rem; }
+  .capa-titulo { font-size: 2rem; }
+  .capa-img { max-width: 280px; margin: 0 auto; }
+  .audio-hint { margin-left: 32px; }
 }
 
 /* ═══ PRINT ═══ */
 @media print {
   body { background: white !important; color: #1A1A1A !important; padding-bottom: 0 !important; }
-  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa { display: none !important; }
+  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa-scroll, .audio-hint { display: none !important; }
+  .capa { min-height: auto !important; background: none !important; padding: 30px 20px !important; }
   .header { background: none !important; }
   .ato-titulo { color: #1F3864 !important; border-top-color: #CCC !important; }
   .topico-titulo { color: #8B6914 !important; border-bottom-color: #DDD !important; }
@@ -676,20 +661,11 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
 .musica-sidebar .musica-detail strong { color: var(--ouro); }
 .fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
 .fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 </style>
-<!-- CELULAR:INICIO --><style>
-@media (max-width: 560px) {
-  table { table-layout: fixed; width: 100% !important; max-width: 100%; min-width: 0 !important; }
-  table col { width: auto !important; }
-  th, td { overflow-wrap: anywhere; hyphens: auto; min-width: 0 !important; white-space: normal;
-           padding-left: 5px; padding-right: 5px; }
-  .tabela-rolagem, .quadro { overflow-x: visible; }
-  p, li, a, span, dd, dt, h1, h2, h3, h4, figcaption, blockquote { overflow-wrap: anywhere; }
-  .fase, .fase-oas, .oa-item { flex-wrap: wrap; min-width: 0; }
-  .campo-resultado { flex-wrap: wrap; }
-  .campo-resultado > .rot { flex: 1 1 100%; min-width: 0; }
-}
-</style><!-- CELULAR:FIM -->
 <!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
 @media screen {
 :root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
@@ -778,18 +754,18 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 <!-- FIGURAS SIDEBAR -->
 <aside class="figuras-sidebar" id="figurasSidebar">
   <div class="figuras-titulo">Índice de Figuras</div>
-  <p><span class="figura-num">Capa</span> &mdash; Lucas na friagem de maio &mdash; onde cada pedra do calçamento guarda uma ordem de grandeza em silêncio</p>
-  <p><span class="figura-num">Figura 1</span> &mdash; Espiral de Fibonacci &mdash; cada quarto de arco cresce em razão áurea, como cada ordem de grandeza cresce por fator dez</p>
-  <p><span class="figura-num">Figura 2</span> &mdash; O trio na Praça Tiradentes &mdash; três modos de pensar a caminho de uma única resposta</p>
-  <p><span class="figura-num">Figura 3</span> &mdash; Prof. Julio e o compasso de escalas &mdash; o instrumento que mede em quantas vezes uma coisa cabe dentro de outra</p>
-  <p><span class="figura-num">Figura 4</span> &mdash; Sofia estimando cristais pela mão &mdash; a palma como régua, o olhar como logaritmo</p>
-  <p><span class="figura-num">Figura 5</span> &mdash; Pedro com hematita e mica &mdash; mesmo volume, massas que diferem por ordens de grandeza</p>
-  <p><span class="figura-num">Figura 6</span> &mdash; Do núcleo atômico ao cosmos &mdash; quarenta e uma ordens de grandeza numa única linha que só a escala logarítmica desenha</p>
-  <p><span class="figura-num">Figura 7</span> &mdash; Pedro e o britador de mandíbulas &mdash; onde bilhões de anos de geologia encontram décadas de engenharia</p>
-  <p><span class="figura-num">Figura 8</span> &mdash; Do minério bruto ao pó refinado &mdash; cada etapa muda a ordem de grandeza da concentração</p>
-  <p><span class="figura-num">Figura 9</span> &mdash; Lucas na porta do Museu ao pôr do sol &mdash; o mesmo limiar entre a escala humana e a escala geológica</p>
-  <p><span class="figura-num">Figura 10</span> &mdash; Cinco disciplinas em órbita &mdash; a ordem de grandeza como lingua franca da Matemática, História, Geografia, Português e Artes</p>
-  <p><span class="figura-num">Figura 11</span> &mdash; Ataíde e a cúpula impossível &mdash; duas ordens de grandeza de profundidade criadas por pigmentos minerais sobre reboco de cal</p>
+  <p><span class="figura-num">Capa</span> &mdash; A friagem de maio molha o quartzito da Praça Tiradentes: cada pedra do calçamento guarda, em silêncio, uma ordem de grandeza</p>
+  <p><span class="figura-num">Figura 1</span> &mdash; A espiral que cresce sem pressa: cada quarto de volta em razão áurea, como cada casa decimal que sobe por fator dez</p>
+  <p><span class="figura-num">Figura 2</span> &mdash; Três mochilas cruzam a Praça Tiradentes: três modos de pensar a caminho de uma única pergunta</p>
+  <p><span class="figura-num">Figura 3</span> &mdash; O compasso que não mede tamanhos: mede em quantas vezes uma coisa cabe dentro da outra &mdash; casas decimais gravadas em bronze</p>
+  <p><span class="figura-num">Figura 4</span> &mdash; A palma vira régua, o olhar vira logaritmo: Sofia estima o que a vitrine não deixa medir</p>
+  <p><span class="figura-num">Figura 5</span> &mdash; Hematita numa mão, mica na outra: o mesmo volume, e ordens de grandeza de diferença penduradas nos braços de Pedro</p>
+  <p><span class="figura-num">Figura 6</span> &mdash; Do núcleo atômico ao cosmos numa única linha: quarenta e uma casas decimais que só a escala logarítmica consegue desenhar</p>
+  <p><span class="figura-num">Figura 7</span> &mdash; Diante do britador, dois tempos se cumprimentam: bilhões de anos de geologia entregues a décadas de engenharia</p>
+  <p><span class="figura-num">Figura 8</span> &mdash; Do minério bruto ao pó refinado: cada bandeja muda a casa decimal da concentração &mdash; o ouro se revela por potências de dez</p>
+  <p><span class="figura-num">Figura 9</span> &mdash; O pôr do sol devolve Lucas à porta do Museu: o mesmo limiar entre a escala de uma tarde e a escala de dois bilhões de anos</p>
+  <p><span class="figura-num">Figura 10</span> &mdash; Cinco disciplinas em órbita de um único expoente: a ordem de grandeza como língua comum dos saberes</p>
+  <p><span class="figura-num">Figura 11</span> &mdash; A cúpula que não existe: duas ordens de grandeza de profundidade, fabricadas com pigmentos minerais sobre um palmo de reboco</p>
 </aside>
 
 <!-- MUSICA SIDEBAR -->
@@ -924,29 +900,18 @@ para setembro de 2026.</div>
       <circle cx="60" cy="110" r="4"/>
     </g>
   </svg></div>
-  <div class="capa-disciplina">Física Conceitual</div>
-  <div class="capa-curso">Curso Técnico em Mineração</div>
-  <img class="capa-img" src="../_imagens/_web/T06-IT-00.jpg" alt="Lucas chegando ao Museu de Ciência e Técnica pela Praça Tiradentes">
-  <div class="capa-label">Trilha de Aprendizagem 06</div>
+  <div class="capa-disciplina">Física Aplicada à Mineração</div>
+  <div class="capa-curso">Física Conceitual 1 - Curso Técnico em Mineração Integrado ao Ensino Médio</div>
+  <div class="capa-img"><img src="../_imagens/_web/T06-IT-00.jpg" alt="Lucas chegando ao Museu de Ciência e Técnica pela Praça Tiradentes"></div>
+  <div class="capa-trilha">Trilha de Aprendizagem T06</div>
   <div class="capa-titulo">Ordem de Grandeza</div>
-  <div class="capa-autores">Julio Azevedo e Felipe Beato</div>
-  <div class="capa-instituicao">IFMG &mdash; Campus Ouro Preto</div>
+  <div class="capa-autores"><strong>Julio Azevedo</strong> &middot; <strong>Felipe Beato</strong></div>
+  <div class="capa-inst">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T06 &middot; Primeira edição &middot; 2026</div>
+  <div class="capa-scroll">&#x25BC; role para ler</div>
 </div>
 
-<!-- ═══════════════════ HEADER ═══════════════════ -->
-<header class="header">
-  <div class="header-inner">
-    <h1><span class="trilha-code">T06</span> &middot; Ordem de Grandeza</h1>
-    <span class="badge">Texto Temático (TT)</span>
-  </div>
-  <div class="header-sub">Pré-Aula &middot; ~40 min de leitura</div>
-</header>
-
-<!-- Figura 1 — IT-11 -->
-<figure class="figura">
-  <img class="figura-img" style="border:none" src="../_imagens/_web/T06-IT-11.png" alt="Espiral de Fibonacci 3D azul-profundo — símbolo da Trilha 06" loading="lazy">
-  <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; Espiral de Fibonacci &mdash; cada quarto de arco cresce em razão áurea, como cada ordem de grandeza cresce por fator dez.</figcaption>
-</figure>
+<!-- AUDIO HINT -->
+<div class="audio-hint" id="audioHint" role="button" tabindex="0">&#9834; <em>Leia ouvindo</em> &mdash; clique aqui ou na aba <strong>MÚSICA</strong> e conheça a recomendação de Piazzi.</div>
 
 <div class="conteudo">
 
@@ -956,6 +921,12 @@ para setembro de 2026.</div>
   <div class="autor">&mdash; Enrico Fermi (1901&ndash;1954)</div>
   <div class="nota"><strong>Enrico Fermi</strong> (1901&ndash;1954). Físico italiano-americano (Roma, 1901 &mdash; Chicago, 1954), Nobel de Física de 1938. Pioneiro da física nuclear, responsável pela primeira reação nuclear artificial controlada (Chicago, 1942). Ficou famoso pelos chamados &ldquo;problemas de Fermi&rdquo; &mdash; estimativas de ordem de grandeza feitas com dados mínimos e raciocínio físico rigoroso, exatamente o método explorado nesta trilha.</div>
 </div>
+
+<!-- Figura 1 — IT-11 -->
+<figure class="figura">
+  <img class="figura-img" style="border:none" src="../_imagens/_web/T06-IT-11.png" alt="Espiral de Fibonacci 3D azul-profundo — símbolo da Trilha 06" loading="lazy">
+  <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; A espiral que cresce sem pressa: cada quarto de volta em razão áurea, como cada casa decimal que sobe por fator dez.</figcaption>
+</figure>
 
 <!-- ═══════════════════ ATO I ═══════════════════ -->
 <div class="ato" id="ato-i">
@@ -970,7 +941,7 @@ para setembro de 2026.</div>
   <!-- Figura 2 — IT-01 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T06-IT-01.jpg" alt="Lucas, Sofia e Pedro na Praça Tiradentes a caminho do Museu" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; O trio na Praça Tiradentes &mdash; três modos de pensar a caminho de uma única resposta.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; Três mochilas cruzam a Praça Tiradentes: três modos de pensar a caminho de uma única pergunta.</figcaption>
   </figure>
 
   <p>O Prof.&nbsp;Julio os esperava no centro da sala principal, diante de uma vitrine que exibia o que o cartaz interno chamava de <em>Coleção de Instrumentos de Estimativa &mdash; Séc.&nbsp;XVIII&ndash;XIX</em>: um gnômon portátil de madeira e bronze, uma régua de proporção com divisões logarítmicas marcadas a buril, e um instrumento de aspecto misterioso que parecia um compasso gigante com escalas gravadas nos braços.</p>
@@ -1004,7 +975,7 @@ para setembro de 2026.</div>
   <!-- Figura 3 — IT-02 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T06-IT-02.jpg" alt="Prof. Julio demonstra ordem de grandeza com o compasso de escalas" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; Prof. Julio e o compasso de escalas &mdash; o instrumento que mede em quantas vezes uma coisa cabe dentro de outra.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; O compasso que não mede tamanhos: mede em quantas vezes uma coisa cabe dentro da outra &mdash; casas decimais gravadas em bronze.</figcaption>
   </figure>
 
   <!-- EXPLORE -->
@@ -1022,6 +993,7 @@ para setembro de 2026.</div>
 <!-- ═══════════════════ ATO II ═══════════════════ -->
 <div class="ato" id="ato-ii">
   <div class="ato-titulo">Ato II &mdash; O Desenvolvimento</div>
+  <div class="ato-subtitulo">Cinco tópicos, uma escala</div>
 
   <!-- ═══ TOPICO 1 ═══ -->
   <div class="topico" id="topico-1">
@@ -1030,24 +1002,22 @@ para setembro de 2026.</div>
     <!-- Figura 4 — IT-03 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T06-IT-03.jpg" alt="Sofia usa a mão como referência para estimar cristais de topázio" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; Sofia estimando cristais pela mão &mdash; a palma como régua, o olhar como logaritmo.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; A palma vira régua, o olhar vira logaritmo: Sofia estima o que a vitrine não deixa medir.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Uma <em>ordem de grandeza</em> é a potência de dez mais próxima de um número. Para um número positivo x, a ordem de grandeza n é o inteiro mais próximo de log<sub>10</sub>(x). Assim, 350 metros tem ordem de grandeza 10<sup>2</sup> (porque log<sub>10</sub>(350) &asymp; 2,54, que arredonda para 3 em alguns contextos, mas a convenção física toma n = 2 pois 350 está mais próximo de 10<sup>2</sup> = 100 do que de 10<sup>3</sup> = 1&thinsp;000). Uma <em>estimativa de Fermi</em> é uma técnica de resolução que decompõe uma grandeza desconhecida em um produto de fatores estimáveis. O resultado pode errar por um fator 2 ou 3 em cada etapa, mas raramente erra por um fator 10 completo &mdash; os erros tendem a se compensar. Enrico Fermi ficou célebre por estimar a energia da primeira bomba atômica em Los Alamos (1945) soltando pedaços de papel picado ao ver o clarão e medindo seu deslocamento &mdash; com erro inferior a um fator 2 em relação às medições instrumentais.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Na mineração cotidiana, as estimativas de Fermi antecedem qualquer levantamento formal. Antes de investir em topografia completa &mdash; que pode custar dezenas de horas-homem e equipamentos especializados &mdash; o técnico de campo estima rapidamente a tonelagem de uma pilha, o volume de rejeito em uma bacia de decantação ou a extensão de uma veia exposta. Se a estimativa indicar quantidade abaixo do limiar econômico, o levantamento detalhado sequer é iniciado. A NR-22 (item 22.3.2) exige metodologia explícita nas estimativas de reservas; o técnico que sabe trabalhar com ordens de grandeza preenche esse requisito de forma rápida e documentável.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Nas galerias de mineração do século XVIII em Ouro Preto, os mestres-de-mina coloniais &mdash; muitos deles escravizados, com conhecimento técnico transmitido oralmente &mdash; operavam por estimativa sistemática: mediam galerias com passos calibrados, estimavam espessuras de filões pela palma da mão, calculavam carga de engenhos pela altura da roda d&rsquo;água. Não tinham o nome formal, mas praticavam com mestria o que Enrico Fermi formalizaria dois séculos depois: decompor o desconhecido em fatores estimáveis, multiplicá-los e aceitar a resposta aproximada como suficiente para decidir. Os registros da Casa dos Contos de Ouro Preto (séc.&nbsp;XVIII) mostram contratos de arrendamento de engenhos cotados por &ldquo;prazo de esgotamento estimado da veia&rdquo; &mdash; previsão de vida útil por ordem de grandeza, sem formalismo matemático.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Uma <em>ordem de grandeza</em> é a potência de dez mais próxima de um número. Para um número positivo x, a ordem de grandeza n é o inteiro mais próximo de log<sub>10</sub>(x). Assim, 350 metros tem ordem de grandeza 10<sup>2</sup> (porque log<sub>10</sub>(350) &asymp; 2,54, que arredonda para 3 em alguns contextos, mas a convenção física toma n = 2 pois 350 está mais próximo de 10<sup>2</sup> = 100 do que de 10<sup>3</sup> = 1&thinsp;000). Uma <em>estimativa de Fermi</em> é uma técnica de resolução que decompõe uma grandeza desconhecida em um produto de fatores estimáveis. O resultado pode errar por um fator 2 ou 3 em cada etapa, mas raramente erra por um fator 10 completo &mdash; os erros tendem a se compensar. Enrico Fermi ficou célebre por estimar a energia da primeira bomba atômica em Los Alamos (1945) soltando pedaços de papel picado ao ver o clarão e medindo seu deslocamento &mdash; com erro inferior a um fator 2 em relação às medições instrumentais.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Na mineração cotidiana, as estimativas de Fermi antecedem qualquer levantamento formal. Antes de investir em topografia completa &mdash; que pode custar dezenas de horas-homem e equipamentos especializados &mdash; o técnico de campo estima rapidamente a tonelagem de uma pilha, o volume de rejeito em uma bacia de decantação ou a extensão de uma veia exposta. Se a estimativa indicar quantidade abaixo do limiar econômico, o levantamento detalhado sequer é iniciado. A NR-22 (item 22.3.2) exige metodologia explícita nas estimativas de reservas; o técnico que sabe trabalhar com ordens de grandeza preenche esse requisito de forma rápida e documentável.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Quantas mensagens você manda por dia no celular &mdash; umas dez, umas cem, umas mil? Você não precisa contar uma a uma: escolhe a casa decimal certa e pronto. Toda vez que estima &ldquo;uns 40 minutos de ônibus até a escola&rdquo; ou &ldquo;umas 200 fotos na galeria&rdquo;, você já faz estimativas de Fermi sem saber o nome.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>A Definição Formal e a Lógica das Casas Decimais.</strong></p>
@@ -1164,24 +1134,22 @@ para setembro de 2026.</div>
     <!-- Figura 5 — IT-04 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T06-IT-04.jpg" alt="Pedro compara densidade de hematita e mica" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; Pedro com hematita e mica &mdash; mesmo volume, massas que diferem por ordens de grandeza.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; Hematita numa mão, mica na outra: o mesmo volume, e ordens de grandeza de diferença penduradas nos braços de Pedro.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Quando dois valores diferem em ordens de grandeza, a média aritmética (a+b)/2 é dominada pelo maior valor e não representa o &ldquo;centro&rdquo; do intervalo. A média geométrica G = &radic;(a &middot; b) posiciona-se exatamente no ponto médio do eixo logarítmico: G = &radic;(10<sup>&minus;3</sup> &times; 10<sup>0</sup>) = 10<sup>&minus;1,5</sup> &asymp; 0,032&nbsp;m = 32&nbsp;mm &mdash; que está equidistante de 10<sup>&minus;3</sup> e 10<sup>0</sup> na escala logarítmica. A regra prática: se os dois extremos diferem por menos de um fator 10 (mesma ordem de grandeza), use a aritmética; se diferem por duas ou mais ordens de grandeza, use a geométrica. A escolha errada pode introduzir erro de uma ordem de grandeza inteira na estimativa final.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>A norma de estimativa de recursos minerais (ABNT NBR 14853) e os guias da ANM recomendam a média geométrica em situações de alta variância amostral &mdash; como quando dois furos de sondagem em uma mesma veia indicam teores de ouro tão diferentes que a média aritmética produziria um valor economicamente absurdo como base de projeto de lavra. A NR-22 (item 22.3.2) exige metodologia explícita nas estimativas de reservas, e a escolha entre média aritmética e geométrica é parte obrigatória dessa documentação técnica.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>A média geométrica era conhecida dos pitagóricos no século V a.C. como a &ldquo;média proporcional&rdquo; &mdash; o valor que divide uma razão em escala logarítmica. Na Escola de Minas de Ouro Preto, fundada em 1876 por Henri Gorceix com manuais técnicos vindos da École des Mines de Paris, os engenheiros aprendiam a interpolar entre amostras de sondagem espaçadas usando médias geométricas. O instrumento de proporção logarítmica na vitrine do Museu realizava graficamente essa média: o ponto equidistante no braço logarítmico era a resposta visual. Não era magia nem aproximação grosseira &mdash; era a ferramenta padrão de quem precisava tomar decisões entre dois extremos de incerteza muito diferente.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Quando dois valores diferem em ordens de grandeza, a média aritmética (a+b)/2 é dominada pelo maior valor e não representa o &ldquo;centro&rdquo; do intervalo. A média geométrica G = &radic;(a &middot; b) posiciona-se exatamente no ponto médio do eixo logarítmico: G = &radic;(10<sup>&minus;3</sup> &times; 10<sup>0</sup>) = 10<sup>&minus;1,5</sup> &asymp; 0,032&nbsp;m = 32&nbsp;mm &mdash; que está equidistante de 10<sup>&minus;3</sup> e 10<sup>0</sup> na escala logarítmica. A regra prática: se os dois extremos diferem por menos de um fator 10 (mesma ordem de grandeza), use a aritmética; se diferem por duas ou mais ordens de grandeza, use a geométrica. A escolha errada pode introduzir erro de uma ordem de grandeza inteira na estimativa final.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>A norma de estimativa de recursos minerais (ABNT NBR 14853) e os guias da ANM recomendam a média geométrica em situações de alta variância amostral &mdash; como quando dois furos de sondagem em uma mesma veia indicam teores de ouro tão diferentes que a média aritmética produziria um valor economicamente absurdo como base de projeto de lavra. A NR-22 (item 22.3.2) exige metodologia explícita nas estimativas de reservas, e a escolha entre média aritmética e geométrica é parte obrigatória dessa documentação técnica.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Se um mesmo jogo aparece por R$&nbsp;10 num site e por R$&nbsp;500 noutro, o &ldquo;preço do meio&rdquo; não é R$&nbsp;255 &mdash; seu instinto já desconfia dessa conta. Entre valores tão diferentes, o centro honesto é o da média geométrica: &radic;(10 &times; 500) &asymp; R$&nbsp;70. É o mesmo faro que você usa para farejar promoção boa demais para ser verdade.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>O Centro Logarítmico.</strong></p>
@@ -1251,24 +1219,22 @@ para setembro de 2026.</div>
     <!-- Figura 6 — IT-05 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T06-IT-05.jpg" alt="Sofia e a linha logarítmica do núcleo atômico ao cosmos" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; Do núcleo atômico ao cosmos &mdash; quarenta e uma ordens de grandeza numa única linha que só a escala logarítmica desenha.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; Do núcleo atômico ao cosmos numa única linha: quarenta e uma casas decimais que só a escala logarítmica consegue desenhar.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>O universo físico se organiza em escalas que vão de 10<sup>&minus;15</sup>&nbsp;m (diâmetro do núcleo atômico) a 10<sup>26</sup>&nbsp;m (raio do universo observável) &mdash; amplitude de 41 ordens de grandeza. A física quântica domina abaixo de 10<sup>&minus;9</sup>&nbsp;m; a física clássica (mecânica, fluidos, termodinâmica) governa entre 10<sup>&minus;6</sup>&nbsp;m e 10<sup>7</sup>&nbsp;m; a gravitação relativista torna-se relevante acima de 10<sup>22</sup>&nbsp;m. A razão entre o tamanho de um grão de quartzo (10<sup>&minus;3</sup>&nbsp;m) e o diâmetro do universo observável (10<sup>26</sup>&nbsp;m) é 10<sup>29</sup> &mdash; um número que não cabe em nenhuma régua convencional, mas que a notação de potências de 10 expressa com três caracteres.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>A prospecção mineral moderna exige que o técnico navegue conscientemente entre pelo menos cinco escalas de observação: atômica (composição química, analisada por espectrometria), microscópica (textura da rocha, vista em lupa), de afloramento (estrutura da veia, mapeada a campo), de depósito (geometria da jazida, modelada em software 3D) e regional (contexto geotectônico, interpretado por imagens de satélite). Cada escala exige instrumentos diferentes, mas a <em>razão entre escalas</em> &mdash; calculada pela diferença de expoentes de base 10 &mdash; é sempre a mesma pergunta: quantas ordens de grandeza separam o que estou vendo do que preciso entender?</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>A ideia de uma hierarquia de escalas ligadas por potências de 10 remonta ao cosmógrafo Andreas Cellarius (<em>Harmonia Macrocosmica</em>, 1660), que tentou mapear distâncias planetárias de forma proporcional. Mas foi apenas com a geocronologia quantitativa das primeiras datações radiométricas de rochas do Quadrilátero Ferrífero (anos 1950&ndash;1960) que os geólogos mineiros perceberam concretamente a amplitude física do seu trabalho: do tamanho de um átomo de ferro em um cristal de hematita ao tamanho do Quadrilátero Ferrífero como estrutura geotectônica &mdash; uma amplitude de dezessete ordens de grandeza no mesmo objeto de estudo. A UFOP participou diretamente dessas datações a partir dos anos 1970, cruzando a história da instituição com a história do cosmos.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>O universo físico se organiza em escalas que vão de 10<sup>&minus;15</sup>&nbsp;m (diâmetro do núcleo atômico) a 10<sup>26</sup>&nbsp;m (raio do universo observável) &mdash; amplitude de 41 ordens de grandeza. A física quântica domina abaixo de 10<sup>&minus;9</sup>&nbsp;m; a física clássica (mecânica, fluidos, termodinâmica) governa entre 10<sup>&minus;6</sup>&nbsp;m e 10<sup>7</sup>&nbsp;m; a gravitação relativista torna-se relevante acima de 10<sup>22</sup>&nbsp;m. A razão entre o tamanho de um grão de quartzo (10<sup>&minus;3</sup>&nbsp;m) e o diâmetro do universo observável (10<sup>26</sup>&nbsp;m) é 10<sup>29</sup> &mdash; um número que não cabe em nenhuma régua convencional, mas que a notação de potências de 10 expressa com três caracteres.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>A prospecção mineral moderna exige que o técnico navegue conscientemente entre pelo menos cinco escalas de observação: atômica (composição química, analisada por espectrometria), microscópica (textura da rocha, vista em lupa), de afloramento (estrutura da veia, mapeada a campo), de depósito (geometria da jazida, modelada em software 3D) e regional (contexto geotectônico, interpretado por imagens de satélite). Cada escala exige instrumentos diferentes, mas a <em>razão entre escalas</em> &mdash; calculada pela diferença de expoentes de base 10 &mdash; é sempre a mesma pergunta: quantas ordens de grandeza separam o que estou vendo do que preciso entender?</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Dê dois dedos na tela do celular e o aplicativo de mapas salta da sua rua para o bairro, da cidade para o continente: cada gesto de zoom atravessa ordens de grandeza. O &ldquo;pinça&rdquo; que você faz sem pensar é a escala logarítmica na ponta dos dedos &mdash; do quarteirão da escola ao planeta inteiro em meia dúzia de gestos.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>Do Grão ao Cosmos &mdash; Passando por Ouro Preto.</strong></p>
@@ -1334,24 +1300,22 @@ para setembro de 2026.</div>
     <!-- Figura 7 — IT-06 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T06-IT-06.jpg" alt="Pedro analisa modelo de britador de mandíbulas na sala de engenharia" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; Pedro e o britador de mandíbulas &mdash; onde bilhões de anos de geologia encontram décadas de engenharia.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; Diante do britador, dois tempos se cumprimentam: bilhões de anos de geologia entregues a décadas de engenharia.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>A escala de tempo geológico organiza-se em Éons, Eras, Períodos e Épocas. O instrumento quantitativo que a sustenta é a datação radiométrica: medição da razão entre isótopos radioativos e seus produtos de decaimento. As unidades mais usadas são Ma (megaano = 10<sup>6</sup> anos) e Ga (gigaano = 10<sup>9</sup> anos). Uma analogia concreta: se a idade da Terra (4,6&nbsp;Ga) fosse comprimida em 1 ano (365 dias), os primeiros seres multicelulares complexos apareceriam em 17 de novembro; os dinossauros surgiriam em 13 de dezembro e se extinguiriam em 26 de dezembro; o ser humano moderno apareceria em 31 de dezembro às 23h37 &mdash; e toda a história registrada da humanidade caberia nos últimos 10 segundos do ano.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>O técnico em mineração precisa compreender escalas de tempo geológico por razão prática imediata: as reservas de uma mina foram geradas em escala de milhões a bilhões de anos &mdash; na escala humana, são não-renováveis, com vida útil calculável. A datação de reservas (ANM, Guia de Recursos e Reservas Minerais, 2020) exige que os projetos de lavra incluam estimativas de esgotamento que cruzam obrigatoriamente a escala geológica com a escala industrial. Pedro compreendia isso instintivamente: o que leva bilhões de anos para se formar e décadas para se extrair exige planejamento que nenhum prazo eleitoral ou contrato de arrendamento consegue abarcar sozinho.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Em 1876, Henri Gorceix fundou a Escola de Minas de Ouro Preto trazendo a geologia científica francesa. Um dos primeiros choques de seus alunos era a escala do tempo geológico: jovens acostumados ao tempo humano das igrejas barrocas deparavam-se com rochas cuja idade era dezenas de milhares de vezes maior do que qualquer civilização. Gorceix insistia: &ldquo;Para entender uma mina, é preciso primeiro entender que ela é mais antiga do que qualquer civilização.&rdquo; As formações de itabirito e quartzito ferrífero do Quadrilátero Ferrífero &mdash; cujos afloramentos são visíveis da Praça Tiradentes em dias claros na silhueta do Itacolomi &mdash; foram depositadas no Paleoproterozoico, entre 2,5&nbsp;Ga e 1,8&nbsp;Ga (gigaanos). A datação radiométrica que confirmou essas idades foi feita, em parte, em laboratórios da própria UFOP a partir dos anos 1970.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>A escala de tempo geológico organiza-se em Éons, Eras, Períodos e Épocas. O instrumento quantitativo que a sustenta é a datação radiométrica: medição da razão entre isótopos radioativos e seus produtos de decaimento. As unidades mais usadas são Ma (megaano = 10<sup>6</sup> anos) e Ga (gigaano = 10<sup>9</sup> anos). Uma analogia concreta: se a idade da Terra (4,6&nbsp;Ga) fosse comprimida em 1 ano (365 dias), os primeiros seres multicelulares complexos apareceriam em 17 de novembro; os dinossauros surgiriam em 13 de dezembro e se extinguiriam em 26 de dezembro; o ser humano moderno apareceria em 31 de dezembro às 23h37 &mdash; e toda a história registrada da humanidade caberia nos últimos 10 segundos do ano.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>O técnico em mineração precisa compreender escalas de tempo geológico por razão prática imediata: as reservas de uma mina foram geradas em escala de milhões a bilhões de anos &mdash; na escala humana, são não-renováveis, com vida útil calculável. A datação de reservas (ANM, Guia de Recursos e Reservas Minerais, 2020) exige que os projetos de lavra incluam estimativas de esgotamento que cruzam obrigatoriamente a escala geológica com a escala industrial. Pedro compreendia isso instintivamente: o que leva bilhões de anos para se formar e décadas para se extrair exige planejamento que nenhum prazo eleitoral ou contrato de arrendamento consegue abarcar sozinho.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Seus 15 anos parecem uma vida inteira &mdash; e são, na sua escala. Mas a pedra do calçamento que você pisa a caminho da escola tem cerca de 2 bilhões de anos: se a idade dela fosse um filme de duas horas, toda a sua vida caberia em menos de um milésimo de segundo do último quadro. Pensar em ordens de grandeza é aprender a conviver com essas duas escalas ao mesmo tempo.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>Tempo que Não Cabe no Relógio.</strong></p>
@@ -1409,24 +1373,22 @@ para setembro de 2026.</div>
     <!-- Figura 8 — IT-07 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T06-IT-07.jpg" alt="Sofia, Lucas e Prof. Julio comparam concentrações de ouro" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; Do minério bruto ao pó refinado &mdash; cada etapa muda a ordem de grandeza da concentração.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; Do minério bruto ao pó refinado: cada bandeja muda a casa decimal da concentração &mdash; o ouro se revela por potências de dez.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>A carga elétrica Q de uma pilha, a corrente I que ela fornece e o tempo t de funcionamento relacionam-se pela equação fundamental t = Q/I. Uma pilha AA armazena aproximadamente 3&thinsp;000&nbsp;mAh = 3&nbsp;Ah = 3 &times; 3&thinsp;600&nbsp;C &asymp; 10&thinsp;800&nbsp;C &asymp; 10<sup>4</sup>&nbsp;C. Uma lanterna de mineração LED moderna consome cerca de 0,5&nbsp;A. A vida útil esperada é t = 10&thinsp;800&nbsp;C / 0,5&nbsp;A = 21&thinsp;600&nbsp;s &asymp; 6 horas. Essa conta &mdash; que usa apenas a definição de carga e corrente &mdash; é estruturalmente idêntica à previsão de vida de uma mina: volume de reserva dividido pela taxa de extração resulta no tempo de vida útil. As constantes físicas que tornam essa analogia precisa incluem a carga do elétron (e = 1,6 &times; 10<sup>&minus;19</sup>&nbsp;C) e o número de Avogadro (N<sub>A</sub> = 6,02 &times; 10<sup>23</sup>), que conectam a escala microscópica da eletricidade com a escala macroscópica da operação.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>O cálculo de vida útil de uma mina pela ANM (Resolução n.&ordm; 68/1995) segue a mesma estrutura da equação elétrica: Vida Útil (anos) = Reservas totais (t) / Taxa de lavra anual (t/ano). Uma jazida de minério de ferro com 50&nbsp;Mt de reserva provada, lavrada a 5&nbsp;Mt/ano, tem vida útil estimada de 10 anos &mdash; OG = 10<sup>1</sup>. Uma jazida com 500&nbsp;Mt lavrada à mesma taxa tem vida de 100 anos &mdash; OG = 10<sup>2</sup>. A diferença é de uma ordem de grandeza nas reservas, que se traduz em uma ordem de grandeza na vida útil. A NR-22 exige que esse cálculo conste explicitamente no Plano de Aproveitamento Econômico (PAE) de qualquer lavra.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Os engenhos coloniais de mineração em Ouro Preto tinham &ldquo;vidas úteis&rdquo; estimadas por ordem de grandeza muito antes de qualquer formalismo técnico. Os registros da Casa dos Contos (séc.&nbsp;XVIII) mostram que contratos de arrendamento de engenhos eram feitos por &ldquo;prazo de esgotamento estimado da veia&rdquo; &mdash; previsão de vida útil por ordem de grandeza feita por mestres-de-mina sem formalismo estatístico. A lógica era idêntica à de qualquer estimativa de Fermi: volume disponível dividido pela taxa de extração estimada. Do engenho colonial à mina moderna, a estrutura do cálculo não mudou; mudaram apenas as unidades e a precisão exigida.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>A carga elétrica Q de uma pilha, a corrente I que ela fornece e o tempo t de funcionamento relacionam-se pela equação fundamental t = Q/I. Uma pilha AA armazena aproximadamente 3&thinsp;000&nbsp;mAh = 3&nbsp;Ah = 3 &times; 3&thinsp;600&nbsp;C &asymp; 10&thinsp;800&nbsp;C &asymp; 10<sup>4</sup>&nbsp;C. Uma lanterna de mineração LED moderna consome cerca de 0,5&nbsp;A. A vida útil esperada é t = 10&thinsp;800&nbsp;C / 0,5&nbsp;A = 21&thinsp;600&nbsp;s &asymp; 6 horas. Essa conta &mdash; que usa apenas a definição de carga e corrente &mdash; é estruturalmente idêntica à previsão de vida de uma mina: volume de reserva dividido pela taxa de extração resulta no tempo de vida útil. As constantes físicas que tornam essa analogia precisa incluem a carga do elétron (e = 1,6 &times; 10<sup>&minus;19</sup>&nbsp;C) e o número de Avogadro (N<sub>A</sub> = 6,02 &times; 10<sup>23</sup>), que conectam a escala microscópica da eletricidade com a escala macroscópica da operação.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>O cálculo de vida útil de uma mina pela ANM (Resolução n.&ordm; 68/1995) segue a mesma estrutura da equação elétrica: Vida Útil (anos) = Reservas totais (t) / Taxa de lavra anual (t/ano). Uma jazida de minério de ferro com 50&nbsp;Mt de reserva provada, lavrada a 5&nbsp;Mt/ano, tem vida útil estimada de 10 anos &mdash; OG = 10<sup>1</sup>. Uma jazida com 500&nbsp;Mt lavrada à mesma taxa tem vida de 100 anos &mdash; OG = 10<sup>2</sup>. A diferença é de uma ordem de grandeza nas reservas, que se traduz em uma ordem de grandeza na vida útil. A NR-22 exige que esse cálculo conste explicitamente no Plano de Aproveitamento Econômico (PAE) de qualquer lavra.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>A porcentagem de bateria do celular é a sua equação t = Q/I de bolso: a carga que resta, dividida pelo consumo, diz quanto tempo falta para o aparelho apagar. Quando você fecha aplicativos para esticar os últimos 10% até o fim da aula, está diminuindo o I para aumentar o t &mdash; a mesma conta que prevê a vida útil de uma mina.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>A Equação que Prevê o Futuro.</strong></p>
@@ -1488,7 +1450,7 @@ para setembro de 2026.</div>
   <!-- Figura 9 — IT-08 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T06-IT-08.jpg" alt="Lucas na porta de saída do Museu ao pôr do sol com Sofia e Pedro nos degraus" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 9</span> &mdash; Lucas na porta do Museu ao pôr do sol &mdash; o mesmo limiar entre a escala humana e a escala geológica.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 9</span> &mdash; O pôr do sol devolve Lucas à porta do Museu: o mesmo limiar entre a escala de uma tarde e a escala de dois bilhões de anos.</figcaption>
   </figure>
 
   <p>Quando o sino de São Francisco bateu dez horas, Lucas, Sofia e Pedro estavam no jardim interno do Museu, sentados em um banco de pedra entre espécies de Mata Atlântica que cresciam tão silenciosamente quanto as ideias que os três acabavam de conectar. A friagem havia cedido ao sol que entrava pelos vãos entre as copas. Cheiro de terra úmida e musgo &mdash; a versão botânica de dois bilhões de anos de história.</p>
@@ -1521,7 +1483,7 @@ para setembro de 2026.</div>
   <!-- Figura 10 — IT-09 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T06-IT-09.jpg" alt="Mapa radial de cinco conexões disciplinares" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 10</span> &mdash; Cinco disciplinas em órbita &mdash; a ordem de grandeza como lingua franca da Matemática, História, Geografia, Português e Artes.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 10</span> &mdash; Cinco disciplinas em órbita de um único expoente: a ordem de grandeza como língua comum dos saberes.</figcaption>
   </figure>
 
   <p>Quando a Física se encontra com outra disciplina, o caminho até a resposta segue oito etapas &mdash; sempre as mesmas. Esse protocolo chama-se <strong>Componente 5</strong> e é o método que técnicos de mineração usam para resolver problemas reais. Pratique-o aqui: você vai reaplicá-lo integralmente no <strong>Trabalho (TR)</strong> desta trilha.</p>
@@ -1646,7 +1608,7 @@ para setembro de 2026.</div>
   <!-- Figura 11 — IT-10 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T06-IT-10.jpg" alt="Teto ilusionista de Ataíde na Igreja São Francisco de Assis" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 11</span> &mdash; Ataíde e a cúpula impossível &mdash; duas ordens de grandeza de profundidade criadas por pigmentos minerais sobre reboco de cal.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 11</span> &mdash; A cúpula que não existe: duas ordens de grandeza de profundidade, fabricadas com pigmentos minerais sobre um palmo de reboco.</figcaption>
   </figure>
 
   <p style="margin-top:20px;">A Física ensina a medir o mensurável. A arte de Manuel da Costa Ataíde ensina a <em>criar</em> o imensurável &mdash; uma profundidade que não existe no suporte, fabricada por pigmentos minerais sobre reboco de cal e areia. O teto da nave central da Igreja São Francisco de Assis, em Ouro Preto, é uma obra de ilusionismo pictórico: Ataíde simulou uma cúpula aberta para o céu onde há apenas superfície plana, usando perspectiva aérea, escorço de figuras humanas e gradação de cor que engana o sistema visual do observador posicionado na nave. A técnica &mdash; chamada <em>quadratura</em> ou <em>sotto in su</em> (&ldquo;de baixo para cima&rdquo;) &mdash; era conhecida dos mestres italianos do Renascimento e do Barroco (Andrea Pozzo, 1642&ndash;1709, é a referência canônica), mas Ataíde a adaptou ao contexto colonial mineiro: os pigmentos eram minerais locais (ocres, óxidos de ferro do Quadrilátero Ferrífero), e os anjos da cena central têm traços mestiços &mdash; rompendo com a tradição europeia branca e inserindo a realidade étnica de Ouro Preto na obra sacra. A razão entre a profundidade ilusória percebida (&sim;8&nbsp;m) e a espessura real do suporte (&sim;5&nbsp;cm) é da ordem de 10<sup>2</sup> &mdash; duas ordens de grandeza criadas por geometria, cor e conhecimento empírico da percepção humana. Ataíde não sabia calcular log<sub>10</sub>; mas sabia, com precisão de mestre, quanto o olho humano pode ser convencido a ver além da superfície.</p>
@@ -1682,7 +1644,7 @@ para setembro de 2026.</div>
 <div class="encerramento">
   <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
 </div>
-<div class="footer-line"><div class="fecho-marcas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T06 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
+<div class="footer-line"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T06 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
 
 <!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
 <script>
@@ -1821,15 +1783,26 @@ document.addEventListener('click', function(e) {
     figurasSidebar.classList.remove('open');
   }
 });
+var audioHint = document.getElementById('audioHint');
+if (audioHint) {
+  audioHint.addEventListener('click', function(e) {
+    e.stopPropagation();
+    tocSidebar.classList.remove('open');
+    creditosSidebar.classList.remove('open');
+    ineditismoSidebar.classList.remove('open');
+    figurasSidebar.classList.remove('open');
+    musicaSidebar.classList.add('open');
+  });
+}
 </script>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
-.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
 .aba-site-toggle:hover { color: #C8A84B; }
-.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
 .aba-site-painel.open { transform: translateX(0); }
-.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
-.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
 .aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
 /* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
 .musica-toggle { top: 128px !important; }

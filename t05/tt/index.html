@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>T05 · Notação Científica: A Linguagem da Escala — Texto Temático v9</title>
 <style>
+  input, button, select, textarea { font-family: inherit; }
 /* ═══ DESIGN SYSTEM: BRUTALISMO CIENTIFICO ═══ */
 :root {
   --azul: oklch(0.65 0.22 45);
@@ -23,7 +24,7 @@
   --superficie: oklch(0.24 0.02 260);
   --fundo: oklch(0.12 0.02 260);
   --input-bg: oklch(0.2 0.02 260);
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Courier New', Courier, monospace;
   --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
   --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
   --fs-base: 1.15rem;
@@ -150,14 +151,14 @@ body {
 }
 .epigrafe blockquote {
   font-family: var(--serif); font-style: italic; font-size: 1.4rem;
-  line-height: 1.7; color: oklch(0.78 0 0); max-width: 540px; margin: 0 auto;
+  line-height: 1.7; color: oklch(0.78 0 0); max-width: 520px; margin: 0 auto;
 }
 [data-theme="light"] .epigrafe blockquote { color: oklch(0.35 0 0); }
-.epigrafe .autor { font-size: 0.9rem; color: var(--ouro); margin-top: 12px; font-style: normal; }
+.epigrafe .autor { font-size: 0.9rem; color: var(--verde); margin-top: 12px; font-style: normal; }
 .epigrafe .nota {
-  font-size: 0.8rem; color: var(--cinza); margin-top: 10px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-  font-style: normal; line-height: 1.6; text-align: left;
+  font-size: 0.8rem; color: var(--cinza); margin-top: 8px;
+  max-width: 480px; margin-left: auto; margin-right: auto;
+  font-style: normal;
 }
 
 /* ═══ ATO / TOPICO ═══ */
@@ -167,12 +168,16 @@ body {
   letter-spacing: 3px; color: var(--ouro); padding: 16px 0;
   border-top: 2px solid var(--ouro-claro); margin-bottom: 24px;
 }
+.ato-subtitulo {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+  font-style: italic; color: var(--branco); margin-bottom: 20px;
+}
 
 .topico { margin-bottom: 36px; }
 .topico-titulo {
-  font-size: 1.5rem; font-weight: 700; color: var(--azul);
+  font-size: 1.5rem; font-weight: 700; color: var(--verde);
   margin-bottom: 16px; padding-bottom: 6px;
-  border-bottom: 1px solid var(--azul-bg);
+  border-bottom: 1px solid var(--verde-claro);
 }
 
 /* ═══ PARAGRAPHS ═══ */
@@ -186,19 +191,16 @@ p .citacao { font-style: italic; color: var(--azul-claro); }
 p strong { color: var(--branco); }
 [data-theme="light"] p strong { color: oklch(0.15 0 0); }
 
-/* ═══ CONTEXT AXES ═══ */
-.contextualizacao-titulo {
-  font-size: 1.05rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 1px; color: var(--cinza); margin: 24px 0 12px;
-}
-.contexto { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
-.contexto-label {
+/* ═══ CONTEXT AXES (padrao FE-T04) ═══ */
+.eixo { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
+.eixo-label {
   font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: 1px; margin-bottom: 4px; font-family: var(--font);
 }
-.ctx-historico .contexto-label { color: var(--ouro); }
-.ctx-cientifico .contexto-label { color: var(--azul); }
-.ctx-profissional .contexto-label { color: var(--verde); }
+.eixo-tecnico .eixo-label { color: var(--ouro); }
+.eixo-historico .eixo-label { color: var(--verde); }
+.eixo-cotidiano .eixo-label { color: var(--azul); }
+.eixo p { font-size: 1.1rem; }
 
 /* ═══ EQUACAO ═══ */
 .equacao {
@@ -275,46 +277,24 @@ p strong { color: var(--branco); }
   font-weight: 700; color: var(--ouro); text-transform: uppercase; letter-spacing: 0.5px;
 }
 
-/* ═══ COVER / CAPA ═══ */
-.capa {
-  text-align: center; padding: 40px 20px 32px;
-  background: linear-gradient(180deg, oklch(0.10 0.02 260) 0%, var(--fundo) 100%);
-}
-[data-theme="light"] .capa {
-  background: linear-gradient(180deg, oklch(0.96 0.01 260) 0%, var(--fundo) 100%);
-}
-.capa-img {
-  width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto 20px;
-  border: 1px solid var(--cinza-borda);
-}
-.capa-label {
-  font-family: var(--font); font-size: 1.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 8px;
-}
-.capa-titulo {
-  font-family: var(--serif); font-size: 2.2rem; font-weight: 400;
-  color: var(--branco); line-height: 1.3; margin-bottom: 16px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-}
-.capa-disciplina {
-  font-family: var(--font); font-size: 2.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 4px; color: var(--ouro);
-  margin-bottom: 4px;
-}
-.capa-curso {
-  font-family: var(--font); font-size: 2.0rem; font-weight: 400;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 20px;
-}
-.capa-autores {
-  font-family: var(--font); font-size: 1.0rem; color: var(--cinza);
-  letter-spacing: 0.5px;
-}
-.capa-instituicao {
-  font-family: var(--font); font-size: 0.9rem; color: var(--cinza);
-  letter-spacing: 0.5px; margin-top: 12px;
-}
+/* ═══ COVER / CAPA (padrao FE-T04-TT-v5-digital) ═══ */
+.capa { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; background: linear-gradient(180deg, oklch(0.14 0.03 95) 0%, oklch(0.12 0.02 260) 100%); }
+[data-theme="light"] .capa { background: linear-gradient(180deg, oklch(0.93 0.03 95) 0%, var(--fundo) 100%); }
+.capa-disciplina { font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--ouro); margin-bottom: 6px; }
+.capa-curso { font-size: 1.8rem; letter-spacing: 1.5px; color: var(--cinza); margin-bottom: 24px; max-width: 680px; margin-left: auto; margin-right: auto; }
+.capa-img { max-width: 100%; margin: 0 auto 28px; border: 1px solid var(--cinza-borda); }
+.capa-img img { max-width: 100%; height: auto; display: block; }
+.capa-trilha { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--verde); margin-bottom: 8px; }
+.capa-titulo { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; font-style: italic; line-height: 1.25; color: var(--branco); margin-bottom: 28px; max-width: 540px; }
+.capa-autores { font-size: 1rem; color: var(--cinza); }
+.capa-autores strong { color: var(--texto); }
+.capa-inst { font-size: 1.0rem; color: var(--cinza); margin-top: 20px; letter-spacing: .5px; line-height: 1.5; max-width: 720px; margin-left: auto; margin-right: auto; }
+.capa-scroll { margin-top: 40px; font-size: .75rem; color: var(--cinza); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.audio-hint { max-width: 720px; margin: -40px auto 40px; padding: 6px 0; text-align: center; font-size: .88rem; line-height: 1.5; color: var(--cinza); cursor: pointer; }
+.audio-hint strong { color: var(--ouro); }
+.audio-hint:hover { color: var(--texto); }
+[data-theme="light"] .audio-hint { background: oklch(0.94 0.03 95); color: oklch(0.30 0 0); }
 
 /* ═══ CREDITOS / CIP SIDEBAR ═══ */
 .creditos-toggle {
@@ -651,14 +631,19 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
   .topico-titulo { font-size: 1.2rem; }
   .equacao-formula { font-size: 1.2rem; }
   .atividade { padding: 14px 16px; }
-  .capa-titulo { font-size: 1.5rem; }
-  .capa-img { max-width: 100%; }
+  .capa-disciplina { font-size: 1.2rem; }
+  .capa-curso { font-size: .85rem; }
+  .capa-trilha { font-size: .95rem; }
+  .capa-titulo { font-size: 2rem; }
+  .capa-img { max-width: 280px; margin: 0 auto; }
+  .audio-hint { margin-left: 32px; }
 }
 
 /* ═══ PRINT ═══ */
 @media print {
   body { background: white !important; color: #1A1A1A !important; padding-bottom: 0 !important; }
-  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa { display: none !important; }
+  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa-scroll, .audio-hint { display: none !important; }
+  .capa { min-height: auto !important; background: none !important; padding: 30px 20px !important; }
   .header { background: none !important; }
   .ato-titulo { color: #1F3864 !important; border-top-color: #CCC !important; }
   .topico-titulo { color: #8B6914 !important; border-bottom-color: #DDD !important; }
@@ -676,20 +661,11 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
 .musica-sidebar .musica-detail strong { color: var(--ouro); }
 .fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
 .fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 </style>
-<!-- CELULAR:INICIO --><style>
-@media (max-width: 560px) {
-  table { table-layout: fixed; width: 100% !important; max-width: 100%; min-width: 0 !important; }
-  table col { width: auto !important; }
-  th, td { overflow-wrap: anywhere; hyphens: auto; min-width: 0 !important; white-space: normal;
-           padding-left: 5px; padding-right: 5px; }
-  .tabela-rolagem, .quadro { overflow-x: visible; }
-  p, li, a, span, dd, dt, h1, h2, h3, h4, figcaption, blockquote { overflow-wrap: anywhere; }
-  .fase, .fase-oas, .oa-item { flex-wrap: wrap; min-width: 0; }
-  .campo-resultado { flex-wrap: wrap; }
-  .campo-resultado > .rot { flex: 1 1 100%; min-width: 0; }
-}
-</style><!-- CELULAR:FIM -->
 <!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
 @media screen {
 :root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
@@ -778,18 +754,18 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 <!-- FIGURAS SIDEBAR -->
 <aside class="figuras-sidebar" id="figurasSidebar">
   <div class="figuras-titulo">Índice de Figuras</div>
-  <p><span class="figura-num">Capa</span> &mdash; Pedro descendo a Rua Dom Silvério &mdash; onde cada paralelepípedo guarda uma potência de dez em segredo</p>
-  <p><span class="figura-num">Figura 1</span> &mdash; Régua-cunha dos prefixos &mdash; de yocto a yotta, quarenta e oito ordens de grandeza comprimidas numa escultura</p>
-  <p><span class="figura-num">Figura 2</span> &mdash; Pedro diante do portão colonial &mdash; de costas para o presente, de frente para três séculos de engenharia gravada em pedra</p>
-  <p><span class="figura-num">Figura 3</span> &mdash; Pedro e Prof. Julio iluminando a inscrição colonial &mdash; 4.320 palmos cúbicos gravados em quartzito, ancestrais da notação científica</p>
-  <p><span class="figura-num">Figura 4</span> &mdash; Do próton à galáxia &mdash; 41 ordens de grandeza comprimidas numa escada que só a notação científica consegue subir</p>
-  <p><span class="figura-num">Figura 5</span> &mdash; Pedro no banco da galeria &mdash; a lanterna do capacete e o bloco de notas, duas ferramentas para iluminar o que os zeros escondem</p>
-  <p><span class="figura-num">Figura 6</span> &mdash; Dupla escala &mdash; do cristal de quartzito ao Quadrilátero Ferrífero, onze potências de dez separam o microscópico do geológico</p>
-  <p><span class="figura-num">Figura 7</span> &mdash; Pedro ao fundo da galeria &mdash; cinco operações, uma linguagem, nenhum zero perdido</p>
-  <p><span class="figura-num">Figura 8</span> &mdash; Quartzo, feldspato, pirita, hematita, ouro &mdash; a densidade é a impressão digital que a balança lê e a notação científica traduz</p>
-  <p><span class="figura-num">Figura 9</span> &mdash; Pedro no batente entre sombra e luz &mdash; o mesmo limiar que separa o número gravado em pedra do número escrito em ciência</p>
-  <p><span class="figura-num">Figura 10</span> &mdash; Cinco disciplinas em órbita &mdash; a notação científica como lingua franca da Física, Química, Geologia, Português e Segurança</p>
-  <p><span class="figura-num">Figura 11</span> &mdash; Powers of Ten &mdash; quatro janelas para o universo, uma potência de dez de cada vez, na câmera dos Eames</p>
+  <p><span class="figura-num">Capa</span> &mdash; O entardecer desce a Rua Dom Silvério com Pedro: cada paralelepípedo guarda, em segredo, uma potência de dez</p>
+  <p><span class="figura-num">Figura 1</span> &mdash; Uma cunha, quarenta e oito degraus de dez: de yocto a yotta, o universo inteiro medido numa régua que cabe no olhar</p>
+  <p><span class="figura-num">Figura 2</span> &mdash; De costas para o presente, de frente para o portão: três séculos de engenharia esperam Pedro do outro lado da luz</p>
+  <p><span class="figura-num">Figura 3</span> &mdash; Duas lanternas sobre a mesma inscrição: 4.320 palmos cúbicos &mdash; o ancestral do expoente, ainda legível no quartzito</p>
+  <p><span class="figura-num">Figura 4</span> &mdash; Do próton à galáxia, quarenta e uma ordens de grandeza: a escada que só a notação científica tem fôlego para subir</p>
+  <p><span class="figura-num">Figura 5</span> &mdash; No banco da galeria, a lanterna e o bloco de notas: duas luzes pequenas para iluminar o que os zeros escondem</p>
+  <p><span class="figura-num">Figura 6</span> &mdash; Do cristal de quartzito ao Quadrilátero Ferrífero, onze potências de dez: o microscópico e o geológico escritos na mesma língua</p>
+  <p><span class="figura-num">Figura 7</span> &mdash; Ao fundo da galeria, cinco operações numa página: uma linguagem só, e nenhum zero perdido no escuro</p>
+  <p><span class="figura-num">Figura 8</span> &mdash; Quartzo, feldspato, pirita, hematita, ouro: a densidade é a impressão digital que a balança lê &mdash; e a notação científica traduz</p>
+  <p><span class="figura-num">Figura 9</span> &mdash; Pedro no batente, entre a sombra e a tarde: o mesmo limiar que separa o número gravado em pedra do número escrito em ciência</p>
+  <p><span class="figura-num">Figura 10</span> &mdash; Cinco disciplinas em órbita de uma mesma escrita: a notação científica como língua franca que nenhum saber dispensa</p>
+  <p><span class="figura-num">Figura 11</span> &mdash; Quatro janelas para o universo, uma potência de dez de cada vez: a câmera dos Eames ensinando o olho a mudar de escala</p>
 </aside>
 
 <!-- MUSICA SIDEBAR -->
@@ -925,29 +901,18 @@ para setembro de 2026.</div>
       <circle cx="60" cy="110" r="4"/>
     </g>
   </svg></div>
-  <div class="capa-disciplina">Física Conceitual</div>
-  <div class="capa-curso">Curso Técnico em Mineração</div>
-  <img class="capa-img" src="../_imagens/_web/T05-IT-00.jpg" alt="Pedro descendo a Rua Dom Silvério rumo à Mina do Chico Rei ao entardecer">
-  <div class="capa-label">Trilha de Aprendizagem 05</div>
+  <div class="capa-disciplina">Física Aplicada à Mineração</div>
+  <div class="capa-curso">Física Conceitual 1 - Curso Técnico em Mineração Integrado ao Ensino Médio</div>
+  <div class="capa-img"><img src="../_imagens/_web/T05-IT-00.jpg" alt="Pedro descendo a Rua Dom Silvério rumo à Mina do Chico Rei ao entardecer"></div>
+  <div class="capa-trilha">Trilha de Aprendizagem T05</div>
   <div class="capa-titulo">Notação Científica<br>A Linguagem da Escala</div>
-  <div class="capa-autores">Julio Azevedo e Felipe Beato</div>
-  <div class="capa-instituicao">IFMG &mdash; Campus Ouro Preto</div>
+  <div class="capa-autores"><strong>Julio Azevedo</strong> &middot; <strong>Felipe Beato</strong></div>
+  <div class="capa-inst">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T05 &middot; Primeira edição &middot; 2026</div>
+  <div class="capa-scroll">&#x25BC; role para ler</div>
 </div>
 
-<!-- ═══════════════════ HEADER ═══════════════════ -->
-<header class="header">
-  <div class="header-inner">
-    <h1><span class="trilha-code">T05</span> &middot; Notação Científica: A Linguagem da Escala</h1>
-    <span class="badge">Texto Temático (TT)</span>
-  </div>
-  <div class="header-sub">Pré-Aula &middot; ~40 min de leitura</div>
-</header>
-
-<!-- Figura 1 — IT-11 -->
-<figure class="figura">
-  <img class="figura-img" style="border:none" src="../_imagens/_web/T05-IT-11-v10.png" alt="Régua-cunha escultural 3D azul-profundo com prefixos y e Y gravados — de yocto a yotta, símbolo da notação científica" loading="lazy">
-  <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; Régua-cunha dos prefixos &mdash; de yocto a yotta, quarenta e oito ordens de grandeza comprimidas numa escultura.</figcaption>
-</figure>
+<!-- AUDIO HINT -->
+<div class="audio-hint" id="audioHint" role="button" tabindex="0">&#9834; <em>Leia ouvindo</em> &mdash; clique aqui ou na aba <strong>MÚSICA</strong> e conheça a recomendação de Piazzi.</div>
 
 <div class="conteudo">
 
@@ -957,6 +922,12 @@ para setembro de 2026.</div>
   <div class="autor">&mdash; Galileu Galilei (1564&ndash;1642)</div>
   <div class="nota"><strong>Galileu Galilei</strong> (1564&ndash;1642). Matemático, físico e astrônomo italiano, considerado o pai da física moderna e da astronomia observacional. A frase consta de <em>Il Saggiatore</em> (O Ensaiador, 1623), obra em que Galileu defende que os fenômenos naturais só podem ser compreendidos por meio da linguagem matemática &mdash; antecipando em quatro séculos a notação científica como ferramenta universal de comunicação.</div>
 </div>
+
+<!-- Figura 1 — IT-11 -->
+<figure class="figura">
+  <img class="figura-img" style="border:none" src="../_imagens/_web/T05-IT-11-v10.png" alt="Régua-cunha escultural 3D azul-profundo com prefixos y e Y gravados — de yocto a yotta, símbolo da notação científica" loading="lazy">
+  <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; Uma cunha, quarenta e oito degraus de dez: de yocto a yotta, o universo inteiro medido numa régua que cabe no olhar.</figcaption>
+</figure>
 
 <!-- ═══════════════════ ATO I ═══════════════════ -->
 <div class="ato" id="ato-i">
@@ -973,7 +944,7 @@ para setembro de 2026.</div>
   <!-- Figura 2 — IT-01 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T05-IT-01-v10.jpg" alt="Pedro diante do portão colonial de ferro da Mina do Chico Rei na Rua Dom Silvério, ao entardecer" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; Pedro diante do portão colonial &mdash; de costas para o presente, de frente para três séculos de engenharia gravada em pedra.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; De costas para o presente, de frente para o portão: três séculos de engenharia esperam Pedro do outro lado da luz.</figcaption>
   </figure>
 
   <p>A mudança foi imediata. No instante em que Pedro entrou na galeria, o mundo de fora desapareceu. A temperatura caiu uns oito graus. O cheiro da rua &mdash; café, pedra quente, escapamento de carro &mdash; foi substituído por algo mais denso: terra molhada, minerais, tempo acumulado. As paredes de quartzito cinza-escuro estavam úmidas ao toque, cobertas de um brilho mineral que a lanterna de Pedro desdobrava em pontos de luz &mdash; veios de quartzo branco cortando a rocha em diagonais precisas, como costuras de cristal feitas por dentro.</p>
@@ -995,7 +966,7 @@ para setembro de 2026.</div>
   <!-- Figura 3 — IT-02 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T05-IT-02-v10.jpg" alt="Pedro e Prof. Julio na galeria da Mina do Chico Rei, iluminando a inscrição colonial 4.320 palmos cúbicos na parede de quartzito" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; Pedro e Prof. Julio iluminando a inscrição colonial &mdash; 4.320 palmos cúbicos gravados em quartzito, ancestrais da notação científica.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; Duas lanternas sobre a mesma inscrição: 4.320 palmos cúbicos &mdash; o ancestral do expoente, ainda legível no quartzito.</figcaption>
   </figure>
 
   <p>Mais adiante na galeria, uma pequena bancada de madeira havia sido instalada pela equipe de museologia. Sobre ela, uma ficha plastificada com os dados técnicos da mina. Pedro a leu em voz alta:</p>
@@ -1029,6 +1000,7 @@ para setembro de 2026.</div>
 <!-- ═══════════════════ ATO II ═══════════════════ -->
 <div class="ato" id="ato-ii">
   <div class="ato-titulo">Ato II &mdash; O Desenvolvimento</div>
+  <div class="ato-subtitulo">Cinco tópicos, uma linguagem</div>
 
   <!-- ═══ TOPICO 1 ═══ -->
   <div class="topico" id="topico-1">
@@ -1037,24 +1009,22 @@ para setembro de 2026.</div>
     <!-- Figura 4 — IT-03 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T05-IT-03-v10.jpg" alt="Diagrama de escala do universo de 10 elevado a menos 15 metros a 10 elevado a 26 metros, com referência à galeria da Mina do Chico Rei" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; Do próton à galáxia &mdash; 41 ordens de grandeza comprimidas numa escada que só a notação científica consegue subir.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; Do próton à galáxia, quarenta e uma ordens de grandeza: a escada que só a notação científica tem fôlego para subir.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Uma potência de 10 é uma expressão da forma 10<sup>n</sup>, onde <em>n</em> é um número inteiro chamado expoente. Para <em>n</em> positivo, o expoente indica quantas vezes 10 é multiplicado por si mesmo; para <em>n</em> negativo, quantas vezes é dividido. Por definição algébrica, 10<sup>0</sup> = 1. A notação científica padrão representa qualquer número real na forma N = a &times; 10<sup>n</sup>, com 1 &le; a &lt; 10 e <em>n</em> inteiro. A escala das potências de 10 abrange toda a física conhecida: do raio do próton (&asymp; 10<sup>&minus;15</sup>&nbsp;m) ao diâmetro do universo observável (&asymp; 10<sup>26</sup>&nbsp;m) &mdash; uma amplitude de 41 ordens de grandeza. A distinção essencial é que uma escala linear cresce por adição (0, 10, 20, 30&hellip;), enquanto uma escala logarítmica cresce por multiplicação (1, 10, 100, 1&thinsp;000&hellip;) &mdash; e esta última comprime o universo inteiro em aproximadamente 41 casas.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Na rotina de uma mina, o técnico em mineração lida com grandezas que variam por muitas ordens de magnitude num mesmo turno: o diâmetro de uma partícula de ouro recuperável pode ser da ordem de micrômetros (10<sup>&minus;6</sup>&nbsp;m), enquanto a extensão de uma frente de lavra pode atingir centenas de metros (10<sup>2</sup>&nbsp;m). A NR-22 (Norma Regulamentadora de Mineração) exige que medições de escavação, drenagem e controle de poeira sejam registradas com a unidade correta e o número de algarismos significativos adequado &mdash; o que implica dominar a escala logarítmica e a notação científica como competências de segurança, não apenas de conveniência matemática.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Por volta de 250 a.C., o matemático grego Arquimedes escreveu <em>A Arenária</em> (<em>Psammites</em>), um texto em que estimou o número de grãos de areia necessários para encher o universo então conhecido. Para expressar números que chegavam a 10<sup>63</sup>, Arquimedes criou um sistema de ordens de magnitude &mdash; antecessor direto das potências de 10 que usamos hoje. Quase dois milênios depois, René Descartes formalizou a notação de expoentes no século XVII, e a linguagem das potências de 10 tornou-se padrão internacional. Em Minas Gerais colonial, engenheiros de minas estimavam volumes de ouro em grandezas que escapavam à escala cotidiana &mdash; sem o formalismo de Descartes, mas com a mesma necessidade urgente de lidar com números impossíveis de ler por extenso sem perder o fio.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Uma potência de 10 é uma expressão da forma 10<sup>n</sup>, onde <em>n</em> é um número inteiro chamado expoente. Para <em>n</em> positivo, o expoente indica quantas vezes 10 é multiplicado por si mesmo; para <em>n</em> negativo, quantas vezes é dividido. Por definição algébrica, 10<sup>0</sup> = 1. A notação científica padrão representa qualquer número real na forma N = a &times; 10<sup>n</sup>, com 1 &le; a &lt; 10 e <em>n</em> inteiro. A escala das potências de 10 abrange toda a física conhecida: do raio do próton (&asymp; 10<sup>&minus;15</sup>&nbsp;m) ao diâmetro do universo observável (&asymp; 10<sup>26</sup>&nbsp;m) &mdash; uma amplitude de 41 ordens de grandeza. A distinção essencial é que uma escala linear cresce por adição (0, 10, 20, 30&hellip;), enquanto uma escala logarítmica cresce por multiplicação (1, 10, 100, 1&thinsp;000&hellip;) &mdash; e esta última comprime o universo inteiro em aproximadamente 41 casas.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Na rotina de uma mina, o técnico em mineração lida com grandezas que variam por muitas ordens de magnitude num mesmo turno: o diâmetro de uma partícula de ouro recuperável pode ser da ordem de micrômetros (10<sup>&minus;6</sup>&nbsp;m), enquanto a extensão de uma frente de lavra pode atingir centenas de metros (10<sup>2</sup>&nbsp;m). A NR-22 (Norma Regulamentadora de Mineração) exige que medições de escavação, drenagem e controle de poeira sejam registradas com a unidade correta e o número de algarismos significativos adequado &mdash; o que implica dominar a escala logarítmica e a notação científica como competências de segurança, não apenas de conveniência matemática.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>O armazenamento do seu celular vem em gigabytes &mdash; 10<sup>9</sup> bytes &mdash; e um vídeo em 4K devora uns 10<sup>8</sup> bytes por minuto; entre o transistor de nanômetros (10<sup>&minus;9</sup>&nbsp;m) do processador e os dez metros (10<sup>1</sup>&nbsp;m) do ônibus que leva você à escola, você sobe e desce a escada das potências de dez o dia inteiro sem perceber. A notação científica só dá nome aos degraus.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>A Escada dos Expoentes.</strong></p>
@@ -1105,24 +1075,22 @@ para setembro de 2026.</div>
     <!-- Figura 5 — IT-04 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T05-IT-04-v10.jpg" alt="Pedro calculando operações com potências de 10 no banco da galeria da Mina do Chico Rei, iluminado pela lanterna do capacete" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; Pedro no banco da galeria &mdash; a lanterna do capacete e o bloco de notas, duas ferramentas para iluminar o que os zeros escondem.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; No banco da galeria, a lanterna e o bloco de notas: duas luzes pequenas para iluminar o que os zeros escondem.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>A elegância das operações com potências de 10 decorre diretamente das propriedades dos expoentes. Multiplicação de potências de mesma base equivale à soma dos expoentes: 10<sup>m</sup> &times; 10<sup>n</sup> = 10<sup>m+n</sup>. Divisão equivale à subtração: 10<sup>m</sup> &divide; 10<sup>n</sup> = 10<sup>m&minus;n</sup>. Isso significa que, ao operar em notação científica, os coeficientes <em>a</em> e <em>b</em> são tratados separadamente dos expoentes &mdash; e o resultado é renormalizado para a forma padrão quando necessário. A notação científica funciona, assim, como um sistema anti-erro embutido: ao isolar a ordem de grandeza no expoente, torna imediatamente visível quando um resultado é fisicamente plausível ou absurdo &mdash; antes mesmo de checar o cálculo.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Um erro frequente em engenharia de minas é o &ldquo;erro de dígito&rdquo; &mdash; um zero a mais ou a menos numa planilha de volume ou massa que multiplica ou divide o resultado por 10, inviabilizando ou superestimando o projeto. Com notação científica, esse erro se torna detectável na inspeção visual: a ordem de grandeza está explícita no expoente, e uma mudança de 10<sup>6</sup> para 10<sup>7</sup> é percebida imediatamente. Projetos de lavra envolvem multiplicações de área (m²) por espessura da camada (m) por densidade (kg/m³) &mdash; três grandezas em ordens de grandeza distintas, manipuláveis de forma confiável somente quando organizadas em notação científica.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Em 1614, o matemático escocês John Napier publicou <em>Mirifici Logarithmorum Canonis Descriptio</em>, inventando os logaritmos a partir de uma observação prática: multiplicar números grandes é equivalente a somar seus logaritmos, o que reduzia horas de cálculo manual a minutos. Pierre-Simon Laplace, que usou logaritmos extensivamente em mecânica celeste, declarou que a invenção de Napier havia &ldquo;dobrado a vida dos astrônomos ao reduzir pela metade o trabalho de cálculo&rdquo;. As regras de operação com notação científica &mdash; somar expoentes para multiplicar, subtrair para dividir &mdash; são a versão moderna e destilada dessa mesma descoberta. Napier não tinha computador; tinha a propriedade dos expoentes. E isso foi suficiente.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>A elegância das operações com potências de 10 decorre diretamente das propriedades dos expoentes. Multiplicação de potências de mesma base equivale à soma dos expoentes: 10<sup>m</sup> &times; 10<sup>n</sup> = 10<sup>m+n</sup>. Divisão equivale à subtração: 10<sup>m</sup> &divide; 10<sup>n</sup> = 10<sup>m&minus;n</sup>. Isso significa que, ao operar em notação científica, os coeficientes <em>a</em> e <em>b</em> são tratados separadamente dos expoentes &mdash; e o resultado é renormalizado para a forma padrão quando necessário. A notação científica funciona, assim, como um sistema anti-erro embutido: ao isolar a ordem de grandeza no expoente, torna imediatamente visível quando um resultado é fisicamente plausível ou absurdo &mdash; antes mesmo de checar o cálculo.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Um erro frequente em engenharia de minas é o &ldquo;erro de dígito&rdquo; &mdash; um zero a mais ou a menos numa planilha de volume ou massa que multiplica ou divide o resultado por 10, inviabilizando ou superestimando o projeto. Com notação científica, esse erro se torna detectável na inspeção visual: a ordem de grandeza está explícita no expoente, e uma mudança de 10<sup>6</sup> para 10<sup>7</sup> é percebida imediatamente. Projetos de lavra envolvem multiplicações de área (m²) por espessura da camada (m) por densidade (kg/m³) &mdash; três grandezas em ordens de grandeza distintas, manipuláveis de forma confiável somente quando organizadas em notação científica.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Quando você diz que um jogo tem &ldquo;80 giga&rdquo; em vez de &ldquo;80.000.000.000 de bytes&rdquo;, está fazendo exatamente o que Napier fez: comprimir zeros para não errar. Conferir de cabeça, no corredor da escola, se a franquia de dados do mês aguenta mais uma temporada de série é uma conta de expoentes &mdash; 10<sup>9</sup> contra 10<sup>6</sup> &mdash; resolvida sem calculadora.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>As Regras de Ouro do Cálculo.</strong></p>
@@ -1171,24 +1139,22 @@ para setembro de 2026.</div>
     <!-- Figura 6 — IT-05 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T05-IT-05-v10.jpg" alt="Infográfico de dupla escala: micrografia de quartzito e imagem de satélite do Quadrilátero Ferrífero" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; Dupla escala &mdash; do cristal de quartzito ao Quadrilátero Ferrífero, onze potências de dez separam o microscópico do geológico.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; Do cristal de quartzito ao Quadrilátero Ferrífero, onze potências de dez: o microscópico e o geológico escritos na mesma língua.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>A produção mineral envolve grandezas nos dois extremos do espectro numérico. No extremo pequeno: o número de Avogadro (6,022 &times; 10<sup>23</sup> átomos por mol) permite calcular que 1 grama de ouro (Au, massa molar 197&nbsp;g/mol) contém 3,06 &times; 10<sup>21</sup> átomos. No extremo grande: a reserva mundial estimada de ouro é de aproximadamente 1,73 &times; 10<sup>5</sup> toneladas, e a produção anual brasileira de minério de ferro está na ordem de 4,0 &times; 10<sup>8</sup> toneladas por ano. O número de Avogadro e a reserva de ferro do Quadrilátero diferem por 13 ordens de grandeza &mdash; uma diferença que só se torna comparável quando ambos os números estão escritos em notação científica e os expoentes podem ser subtraídos diretamente.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>O planejamento de uma mina começa com a modelagem de reservas: a estimativa de quanto minério pode ser extraído economicamente. Essa modelagem usa softwares de geoestatística que operam com volumes na ordem de 10<sup>6</sup> a 10<sup>9</sup>&nbsp;m³ e massas na ordem de 10<sup>9</sup> a 10<sup>12</sup>&nbsp;kg. Uma frota de caminhões das grandes minas do Quadrilátero carrega entre 2,0 &times; 10<sup>1</sup>&nbsp;t (modelos menores) e 3,5 &times; 10<sup>2</sup>&nbsp;t (gigantes como o Caterpillar 797F). Comunicar qualquer dado de capacidade operacional de uma mina de grande porte &mdash; para um relatório técnico, uma licitação ou uma inspeção da NR-22 &mdash; exige invariavelmente notação científica como linguagem comum.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>As maiores reservas de minério de ferro do mundo estão concentradas no Quadrilátero Ferrífero de Minas Gerais &mdash; estimadas em 6,8 &times; 10<sup>10</sup> toneladas de hematita e itabirito. O Quadrilátero se formou há cerca de 2,5 &times; 10<sup>9</sup> anos, durante o Arqueano, quando processos hidrotermais depositaram ferro em camadas intercaladas com quartzo e xisto sob pressões e temperaturas inimagináveis à escala humana. Em termos de tempo absoluto, 2,5 bilhões de anos equivalem a aproximadamente 7,9 &times; 10<sup>16</sup> segundos &mdash; um número que, escrito por extenso, exigiria 17 algarismos e tornaria qualquer comparação instantânea impossível sem notação científica como mediadora.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>A produção mineral envolve grandezas nos dois extremos do espectro numérico. No extremo pequeno: o número de Avogadro (6,022 &times; 10<sup>23</sup> átomos por mol) permite calcular que 1 grama de ouro (Au, massa molar 197&nbsp;g/mol) contém 3,06 &times; 10<sup>21</sup> átomos. No extremo grande: a reserva mundial estimada de ouro é de aproximadamente 1,73 &times; 10<sup>5</sup> toneladas, e a produção anual brasileira de minério de ferro está na ordem de 4,0 &times; 10<sup>8</sup> toneladas por ano. O número de Avogadro e a reserva de ferro do Quadrilátero diferem por 13 ordens de grandeza &mdash; uma diferença que só se torna comparável quando ambos os números estão escritos em notação científica e os expoentes podem ser subtraídos diretamente.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>O planejamento de uma mina começa com a modelagem de reservas: a estimativa de quanto minério pode ser extraído economicamente. Essa modelagem usa softwares de geoestatística que operam com volumes na ordem de 10<sup>6</sup> a 10<sup>9</sup>&nbsp;m³ e massas na ordem de 10<sup>9</sup> a 10<sup>12</sup>&nbsp;kg. Uma frota de caminhões das grandes minas do Quadrilátero carrega entre 2,0 &times; 10<sup>1</sup>&nbsp;t (modelos menores) e 3,5 &times; 10<sup>2</sup>&nbsp;t (gigantes como o Caterpillar 797F). Comunicar qualquer dado de capacidade operacional de uma mina de grande porte &mdash; para um relatório técnico, uma licitação ou uma inspeção da NR-22 &mdash; exige invariavelmente notação científica como linguagem comum.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Um vídeo viral passa de 10<sup>6</sup> visualizações num dia; a população do Brasil é da ordem de 2 &times; 10<sup>8</sup>; e o seu coração, até os 16 anos, já bateu cerca de 6 &times; 10<sup>8</sup> vezes. Você convive com números astronômicos desde sempre &mdash; a notação científica é o que permite compará-los num relance, entre uma aula e outra.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>A Régua da Produção Mineral.</strong></p>
@@ -1225,24 +1191,22 @@ para setembro de 2026.</div>
     <!-- Figura 7 — IT-06 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T05-IT-06-v10.jpg" alt="Pedro ao fundo da galeria da Mina do Chico Rei, bloco de notas com as cinco operações em notação científica" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; Pedro ao fundo da galeria &mdash; cinco operações, uma linguagem, nenhum zero perdido.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; Ao fundo da galeria, cinco operações numa página: uma linguagem só, e nenhum zero perdido no escuro.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>As operações com notação científica seguem regras derivadas das propriedades dos expoentes. A adição e a subtração exigem que os expoentes sejam iguais antes de operar os coeficientes &mdash; etapa que demanda atenção e é a fonte mais comum de erro para iniciantes. A multiplicação e a divisão são as mais diretas: coeficientes operam entre si, expoentes somam ou subtraem. A potenciação eleva tanto o coeficiente quanto o expoente: (a &times; 10<sup>n</sup>)<sup>p</sup> = a<sup>p</sup> &times; 10<sup>n&middot;p</sup>. A radiciação inverte o processo: <sup>n</sup>&radic;(a &times; 10<sup>m</sup>) = <sup>n</sup>&radic;a &times; 10<sup>m/n</sup> &mdash; com a ressalva que quando o expoente <em>m</em> não é divisível pelo índice <em>n</em>, é necessário ajustar o expoente antes de extrair a raiz, convertendo para uma potência conveniente.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Um técnico em mineração executa, num mesmo turno, grandezas que envolvem todas as cinco operações: massa total de minério de uma pilha (multiplicação de volume por densidade), concentração de elemento traço numa amostra (divisão de massas), volume total de rejeitos de duas barragens somadas (adição), área de uma frente de lavra quadrada a partir do lado (potenciação) e diâmetro de partícula a partir de área projetada em microscópio (radiciação). Quando os valores envolvem ordens de grandeza distintas &mdash; como invariavelmente ocorre na mineração &mdash; todas essas operações são executadas de forma segura e rastreável somente em notação científica.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>A calculadora científica portátil &mdash; a HP-35, lançada em 1972 &mdash; foi o primeiro instrumento de bolso capaz de operar diretamente em notação científica, com teclas dedicadas ao expoente de 10. Antes dela, geólogos e engenheiros de minas usavam réguas de cálculo e tábuas logarítmicas para multiplicar e dividir grandes números em campo &mdash; ferramentas que dependiam do mesmo princípio dos expoentes, mas exigiam treino e paciência consideráveis. A HP-35 revolucionou o trabalho de prospecção mineral ao permitir calcular volumes, concentrações e reservas em segundos, com o expoente visível no visor. Seu preço de lançamento era US$ 395 (equivalente a cerca de R$ 12.000 em 2026) &mdash; um investimento que se pagava em dias de erros de cálculo evitados.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>As operações com notação científica seguem regras derivadas das propriedades dos expoentes. A adição e a subtração exigem que os expoentes sejam iguais antes de operar os coeficientes &mdash; etapa que demanda atenção e é a fonte mais comum de erro para iniciantes. A multiplicação e a divisão são as mais diretas: coeficientes operam entre si, expoentes somam ou subtraem. A potenciação eleva tanto o coeficiente quanto o expoente: (a &times; 10<sup>n</sup>)<sup>p</sup> = a<sup>p</sup> &times; 10<sup>n&middot;p</sup>. A radiciação inverte o processo: <sup>n</sup>&radic;(a &times; 10<sup>m</sup>) = <sup>n</sup>&radic;a &times; 10<sup>m/n</sup> &mdash; com a ressalva que quando o expoente <em>m</em> não é divisível pelo índice <em>n</em>, é necessário ajustar o expoente antes de extrair a raiz, convertendo para uma potência conveniente.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Um técnico em mineração executa, num mesmo turno, grandezas que envolvem todas as cinco operações: massa total de minério de uma pilha (multiplicação de volume por densidade), concentração de elemento traço numa amostra (divisão de massas), volume total de rejeitos de duas barragens somadas (adição), área de uma frente de lavra quadrada a partir do lado (potenciação) e diâmetro de partícula a partir de área projetada em microscópio (radiciação). Quando os valores envolvem ordens de grandeza distintas &mdash; como invariavelmente ocorre na mineração &mdash; todas essas operações são executadas de forma segura e rastreável somente em notação científica.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Dividir o preço da pizza entre os amigos, calcular quanta bateria resta para o fim do dia, converter minutos de tela em horas por semana: o seu dia é feito das mesmas cinco operações &mdash; só que com expoentes pequenos. Na mina, mudam apenas os expoentes; as regras que você usa no intervalo são as mesmas do relatório técnico.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>As Cinco Operações.</strong></p>
@@ -1344,24 +1308,22 @@ para setembro de 2026.</div>
     <!-- Figura 8 — IT-07 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T05-IT-07-v10.jpg" alt="Bancada de amostras minerais com etiquetas em notação científica no laboratório do IFMG Ouro Preto" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; Quartzo, feldspato, pirita, hematita, ouro &mdash; a densidade é a impressão digital que a balança lê e a notação científica traduz.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; Quartzo, feldspato, pirita, hematita, ouro: a densidade é a impressão digital que a balança lê &mdash; e a notação científica traduz.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>A densidade é definida como a razão entre a massa e o volume de um material: &rho; = m/V. A unidade padrão no SI é o quilograma por metro cúbico (kg/m³). As densidades dos minerais variam por mais de uma ordem de grandeza: de 2,65 &times; 10<sup>3</sup>&nbsp;kg/m³ (quartzo) a 19,3 &times; 10<sup>3</sup>&nbsp;kg/m³ (ouro puro) &mdash; uma variação de fator 7,3 dentro de materiais que podem estar lado a lado na mesma amostra de rocha. Em geologia e mineração, a densidade é o elo de conversão entre grandezas geométricas (volume, obtido por levantamento das galerias) e grandezas de massa (tonelagem, necessária para calcular rendimento econômico).</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>O cálculo de tonelagem de lavra &mdash; a massa total de minério que pode ser extraído de uma reserva &mdash; é a operação econômica mais fundamental num plano de mineração. A fórmula é simples: massa = volume &times; densidade aparente. Mas os números envolvidos são invariavelmente grandes: volumes na ordem de 10<sup>3</sup> a 10<sup>6</sup>&nbsp;m³, densidades na ordem de 10<sup>3</sup>&nbsp;kg/m³, massas resultantes na ordem de 10<sup>6</sup> a 10<sup>9</sup>&nbsp;kg. Um erro de uma ordem de grandeza nesse cálculo pode inviabilizar um projeto inteiro ou gerar um superestoque de equipamentos com custo na ordem de milhões de reais.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Arquimedes de Siracusa (287&ndash;212 a.C.) descobriu o princípio do empuxo enquanto investigava uma encomenda do rei Hierão II: uma coroa de ouro supostamente adulterada com prata. Sem destruir a coroa, Arquimedes usou a diferença de densidade entre ouro (19&thinsp;300&nbsp;kg/m³) e prata (10&thinsp;490&nbsp;kg/m³) para detectar a fraude comparando o volume de água deslocada pela coroa com o volume deslocado por uma peça de ouro puro de mesma massa. Em Ouro Preto colonial, a mesma lógica física foi mobilizada para distinguir ouro verdadeiro da pirita &mdash; o &ldquo;ouro de tolo&rdquo; &mdash;, que enganou garimpeiros iniciantes por décadas: a pirita brilha como ouro, mas tem densidade de apenas 5&thinsp;000&nbsp;kg/m³, menos de um terço do ouro puro. A densidade era, em essência, a identidade forense do mineral.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>A densidade é definida como a razão entre a massa e o volume de um material: &rho; = m/V. A unidade padrão no SI é o quilograma por metro cúbico (kg/m³). As densidades dos minerais variam por mais de uma ordem de grandeza: de 2,65 &times; 10<sup>3</sup>&nbsp;kg/m³ (quartzo) a 19,3 &times; 10<sup>3</sup>&nbsp;kg/m³ (ouro puro) &mdash; uma variação de fator 7,3 dentro de materiais que podem estar lado a lado na mesma amostra de rocha. Em geologia e mineração, a densidade é o elo de conversão entre grandezas geométricas (volume, obtido por levantamento das galerias) e grandezas de massa (tonelagem, necessária para calcular rendimento econômico).</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>O cálculo de tonelagem de lavra &mdash; a massa total de minério que pode ser extraído de uma reserva &mdash; é a operação econômica mais fundamental num plano de mineração. A fórmula é simples: massa = volume &times; densidade aparente. Mas os números envolvidos são invariavelmente grandes: volumes na ordem de 10<sup>3</sup> a 10<sup>6</sup>&nbsp;m³, densidades na ordem de 10<sup>3</sup>&nbsp;kg/m³, massas resultantes na ordem de 10<sup>6</sup> a 10<sup>9</sup>&nbsp;kg. Um erro de uma ordem de grandeza nesse cálculo pode inviabilizar um projeto inteiro ou gerar um superestoque de equipamentos com custo na ordem de milhões de reais.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Você já sentiu densidade na palma da mão: a bolinha de gude é pequena e pesa; a bola de isopor é grande e não pesa quase nada. É por isso que a mochila com dois livros de capa dura pesa mais que a com cinco cadernos &mdash; massa por volume é uma conta que o seu braço faz antes de a fórmula chegar.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>A Impressão Digital dos Minerais.</strong></p>
@@ -1438,7 +1400,7 @@ para setembro de 2026.</div>
   <!-- Figura 9 — IT-08 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T05-IT-08-v10.jpg" alt="Pedro no batente do portão da Mina do Chico Rei, entre a sombra da galeria e a luz dourada da Rua Dom Silvério" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 9</span> &mdash; Pedro no batente entre sombra e luz &mdash; o mesmo limiar que separa o número gravado em pedra do número escrito em ciência.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 9</span> &mdash; Pedro no batente, entre a sombra e a tarde: o mesmo limiar que separa o número gravado em pedra do número escrito em ciência.</figcaption>
   </figure>
 
   <p>Pedro saiu pela entrada da Mina do Chico Rei e ficou parado por um instante no batente do portão, a um passo entre o escuro da galeria e a luz da tarde. A Rua Dom Silvério estava tão dourada quanto ele havia deixado &mdash; ou talvez mais, com o sol já inclinado atrás das colinas e os casarões coloniais capturando a luz nos beirais de madeira e nas janelas de gelosia fechadas.</p>
@@ -1463,7 +1425,7 @@ para setembro de 2026.</div>
   <!-- Figura 10 — IT-09 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T05-IT-09-v10.jpg" alt="Mapa radial de cinco conexões disciplinares da Notação Científica: Matemática, Química, Geologia, Língua Portuguesa, NR-22" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 10</span> &mdash; Cinco disciplinas em órbita &mdash; a notação científica como lingua franca da Física, Química, Geologia, Português e Segurança.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 10</span> &mdash; Cinco disciplinas em órbita de uma mesma escrita: a notação científica como língua franca que nenhum saber dispensa.</figcaption>
   </figure>
 
   <p>Quando a Física se encontra com outra disciplina, o caminho até a resposta segue oito etapas &mdash; sempre as mesmas. Esse protocolo chama-se <strong>Componente 5</strong> e é o método que técnicos de mineração usam para resolver problemas reais. Pratique-o aqui: você vai reaplicá-lo integralmente no <strong>Trabalho (TR)</strong> desta trilha.</p>
@@ -1588,7 +1550,7 @@ para setembro de 2026.</div>
   <!-- Figura 11 — IT-10 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T05-IT-10-v10.jpg" alt="Grade 2x2 vintage com quatro quadros do filme Powers of Ten dos Eames: galáxias, Terra, piquenique, célula — uma potência de dez de cada vez" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 11</span> &mdash; Powers of Ten &mdash; quatro janelas para o universo, uma potência de dez de cada vez, na câmera dos Eames.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 11</span> &mdash; Quatro janelas para o universo, uma potência de dez de cada vez: a câmera dos Eames ensinando o olho a mudar de escala.</figcaption>
   </figure>
 
   <p style="margin-top:20px;">Em 1977, os designers Charles e Ray Eames produziram um curta-metragem de nove minutos que se tornou a representação visual mais célebre da notação científica: <em>Powers of Ten</em>. O canal oficial do Eames Office disponibilizou o filme em alta definição no YouTube &mdash; e a qualidade do HD revela detalhes que a cópia original em película escondia: a textura da pele humana em 10<sup>&minus;5</sup>&nbsp;m, a estrutura cristalina das moléculas em 10<sup>&minus;9</sup>&nbsp;m, a voragem de luz das galáxias em 10<sup>24</sup>&nbsp;m.</p>
@@ -1628,7 +1590,7 @@ para setembro de 2026.</div>
 <div class="encerramento">
   <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
 </div>
-<div class="footer-line"><div class="fecho-marcas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T05 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
+<div class="footer-line"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T05 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
 
 <!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
 <script>
@@ -1767,15 +1729,26 @@ document.addEventListener('click', function(e) {
     figurasSidebar.classList.remove('open');
   }
 });
+var audioHint = document.getElementById('audioHint');
+if (audioHint) {
+  audioHint.addEventListener('click', function(e) {
+    e.stopPropagation();
+    tocSidebar.classList.remove('open');
+    creditosSidebar.classList.remove('open');
+    ineditismoSidebar.classList.remove('open');
+    figurasSidebar.classList.remove('open');
+    musicaSidebar.classList.add('open');
+  });
+}
 </script>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
-.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
 .aba-site-toggle:hover { color: #C8A84B; }
-.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
 .aba-site-painel.open { transform: translateX(0); }
-.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
-.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
 .aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
 /* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
 .musica-toggle { top: 128px !important; }

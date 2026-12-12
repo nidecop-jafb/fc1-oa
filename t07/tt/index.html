@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>T07 · Referencial, Posição e Tempo — Texto Temático v4</title>
 <style>
+  input, button, select, textarea { font-family: inherit; }
 /* ═══ DESIGN SYSTEM: BRUTALISMO CIENTIFICO ═══ */
 :root {
   --azul: oklch(0.65 0.22 45);
@@ -23,7 +24,7 @@
   --superficie: oklch(0.24 0.02 260);
   --fundo: oklch(0.12 0.02 260);
   --input-bg: oklch(0.2 0.02 260);
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Courier New', Courier, monospace;
   --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
   --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
   --fs-base: 1.15rem;
@@ -150,14 +151,14 @@ body {
 }
 .epigrafe blockquote {
   font-family: var(--serif); font-style: italic; font-size: 1.4rem;
-  line-height: 1.7; color: oklch(0.78 0 0); max-width: 540px; margin: 0 auto;
+  line-height: 1.7; color: oklch(0.78 0 0); max-width: 520px; margin: 0 auto;
 }
 [data-theme="light"] .epigrafe blockquote { color: oklch(0.35 0 0); }
-.epigrafe .autor { font-size: 0.9rem; color: var(--ouro); margin-top: 12px; font-style: normal; }
+.epigrafe .autor { font-size: 0.9rem; color: var(--verde); margin-top: 12px; font-style: normal; }
 .epigrafe .nota {
-  font-size: 0.8rem; color: var(--cinza); margin-top: 10px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-  font-style: normal; line-height: 1.6; text-align: left;
+  font-size: 0.8rem; color: var(--cinza); margin-top: 8px;
+  max-width: 480px; margin-left: auto; margin-right: auto;
+  font-style: normal;
 }
 
 /* ═══ ATO / TOPICO ═══ */
@@ -167,12 +168,16 @@ body {
   letter-spacing: 3px; color: var(--ouro); padding: 16px 0;
   border-top: 2px solid var(--ouro-claro); margin-bottom: 24px;
 }
+.ato-subtitulo {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+  font-style: italic; color: var(--branco); margin-bottom: 20px;
+}
 
 .topico { margin-bottom: 36px; }
 .topico-titulo {
-  font-size: 1.5rem; font-weight: 700; color: var(--azul);
+  font-size: 1.5rem; font-weight: 700; color: var(--verde);
   margin-bottom: 16px; padding-bottom: 6px;
-  border-bottom: 1px solid var(--azul-bg);
+  border-bottom: 1px solid var(--verde-claro);
 }
 
 /* ═══ PARAGRAPHS ═══ */
@@ -186,19 +191,16 @@ p .citacao { font-style: italic; color: var(--azul-claro); }
 p strong { color: var(--branco); }
 [data-theme="light"] p strong { color: oklch(0.15 0 0); }
 
-/* ═══ CONTEXT AXES ═══ */
-.contextualizacao-titulo {
-  font-size: 1.05rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 1px; color: var(--cinza); margin: 24px 0 12px;
-}
-.contexto { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
-.contexto-label {
+/* ═══ CONTEXT AXES (padrao FE-T04) ═══ */
+.eixo { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
+.eixo-label {
   font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: 1px; margin-bottom: 4px; font-family: var(--font);
 }
-.ctx-historico .contexto-label { color: var(--ouro); }
-.ctx-cientifico .contexto-label { color: var(--azul); }
-.ctx-profissional .contexto-label { color: var(--verde); }
+.eixo-tecnico .eixo-label { color: var(--ouro); }
+.eixo-historico .eixo-label { color: var(--verde); }
+.eixo-cotidiano .eixo-label { color: var(--azul); }
+.eixo p { font-size: 1.1rem; }
 
 /* ═══ EQUACAO ═══ */
 .equacao {
@@ -275,46 +277,24 @@ p strong { color: var(--branco); }
   font-weight: 700; color: var(--ouro); text-transform: uppercase; letter-spacing: 0.5px;
 }
 
-/* ═══ COVER / CAPA ═══ */
-.capa {
-  text-align: center; padding: 40px 20px 32px;
-  background: linear-gradient(180deg, oklch(0.10 0.02 260) 0%, var(--fundo) 100%);
-}
-[data-theme="light"] .capa {
-  background: linear-gradient(180deg, oklch(0.96 0.01 260) 0%, var(--fundo) 100%);
-}
-.capa-img {
-  width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto 20px;
-  border: 1px solid var(--cinza-borda);
-}
-.capa-label {
-  font-family: var(--font); font-size: 1.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 8px;
-}
-.capa-titulo {
-  font-family: var(--serif); font-size: 2.2rem; font-weight: 400;
-  color: var(--branco); line-height: 1.3; margin-bottom: 16px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-}
-.capa-disciplina {
-  font-family: var(--font); font-size: 2.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 4px; color: var(--ouro);
-  margin-bottom: 4px;
-}
-.capa-curso {
-  font-family: var(--font); font-size: 2.0rem; font-weight: 400;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 20px;
-}
-.capa-autores {
-  font-family: var(--font); font-size: 1.0rem; color: var(--cinza);
-  letter-spacing: 0.5px;
-}
-.capa-instituicao {
-  font-family: var(--font); font-size: 0.9rem; color: var(--cinza);
-  letter-spacing: 0.5px; margin-top: 12px;
-}
+/* ═══ COVER / CAPA (padrao FE-T04-TT-v5-digital) ═══ */
+.capa { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; background: linear-gradient(180deg, oklch(0.14 0.03 95) 0%, oklch(0.12 0.02 260) 100%); }
+[data-theme="light"] .capa { background: linear-gradient(180deg, oklch(0.93 0.03 95) 0%, var(--fundo) 100%); }
+.capa-disciplina { font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--ouro); margin-bottom: 6px; }
+.capa-curso { font-size: 1.8rem; letter-spacing: 1.5px; color: var(--cinza); margin-bottom: 24px; max-width: 680px; margin-left: auto; margin-right: auto; }
+.capa-img { max-width: 100%; margin: 0 auto 28px; border: 1px solid var(--cinza-borda); }
+.capa-img img { max-width: 100%; height: auto; display: block; }
+.capa-trilha { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--verde); margin-bottom: 8px; }
+.capa-titulo { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; font-style: italic; line-height: 1.25; color: var(--branco); margin-bottom: 28px; max-width: 540px; }
+.capa-autores { font-size: 1rem; color: var(--cinza); }
+.capa-autores strong { color: var(--texto); }
+.capa-inst { font-size: 1.0rem; color: var(--cinza); margin-top: 20px; letter-spacing: .5px; line-height: 1.5; max-width: 720px; margin-left: auto; margin-right: auto; }
+.capa-scroll { margin-top: 40px; font-size: .75rem; color: var(--cinza); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.audio-hint { max-width: 720px; margin: -40px auto 40px; padding: 6px 0; text-align: center; font-size: .88rem; line-height: 1.5; color: var(--cinza); cursor: pointer; }
+.audio-hint strong { color: var(--ouro); }
+.audio-hint:hover { color: var(--texto); }
+[data-theme="light"] .audio-hint { background: oklch(0.94 0.03 95); color: oklch(0.30 0 0); }
 
 /* ═══ CREDITOS / CIP SIDEBAR ═══ */
 .creditos-toggle {
@@ -651,14 +631,19 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
   .topico-titulo { font-size: 1.2rem; }
   .equacao-formula { font-size: 1.2rem; }
   .atividade { padding: 14px 16px; }
-  .capa-titulo { font-size: 1.5rem; }
-  .capa-img { max-width: 100%; }
+  .capa-disciplina { font-size: 1.2rem; }
+  .capa-curso { font-size: .85rem; }
+  .capa-trilha { font-size: .95rem; }
+  .capa-titulo { font-size: 2rem; }
+  .capa-img { max-width: 280px; margin: 0 auto; }
+  .audio-hint { margin-left: 32px; }
 }
 
 /* ═══ PRINT ═══ */
 @media print {
   body { background: white !important; color: #1A1A1A !important; padding-bottom: 0 !important; }
-  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa { display: none !important; }
+  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa-scroll, .audio-hint { display: none !important; }
+  .capa { min-height: auto !important; background: none !important; padding: 30px 20px !important; }
   .header { background: none !important; }
   .ato-titulo { color: #1F3864 !important; border-top-color: #CCC !important; }
   .topico-titulo { color: #8B6914 !important; border-bottom-color: #DDD !important; }
@@ -676,20 +661,11 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
 .musica-sidebar .musica-detail strong { color: var(--ouro); }
 .fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
 .fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 </style>
-<!-- CELULAR:INICIO --><style>
-@media (max-width: 560px) {
-  table { table-layout: fixed; width: 100% !important; max-width: 100%; min-width: 0 !important; }
-  table col { width: auto !important; }
-  th, td { overflow-wrap: anywhere; hyphens: auto; min-width: 0 !important; white-space: normal;
-           padding-left: 5px; padding-right: 5px; }
-  .tabela-rolagem, .quadro { overflow-x: visible; }
-  p, li, a, span, dd, dt, h1, h2, h3, h4, figcaption, blockquote { overflow-wrap: anywhere; }
-  .fase, .fase-oas, .oa-item { flex-wrap: wrap; min-width: 0; }
-  .campo-resultado { flex-wrap: wrap; }
-  .campo-resultado > .rot { flex: 1 1 100%; min-width: 0; }
-}
-</style><!-- CELULAR:FIM -->
 <!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
 @media screen {
 :root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
@@ -778,18 +754,18 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 <aside class="figuras-sidebar" id="figurasSidebar">
   <div class="figuras-titulo">Índice de Figuras</div>
   <p><span class="figura-num">Capa</span> &mdash; O Largo Marília de Dirceu ao amanhecer, antes do primeiro olhar</p>
-  <p><span class="figura-num">Figura 1</span> &mdash; Três eixos e um cronômetro: o símbolo de quem aprendeu a medir o espaço e o tempo</p>
-  <p><span class="figura-num">Figura 2</span> &mdash; O Gancho: o caminhão sobe a Rua Santa Efigênia; trio e Prof. Felipe</p>
-  <p><span class="figura-num">Figura 3</span> &mdash; Sofia, Pedro e Lucas exploram o Chafariz de Marília</p>
+  <p><span class="figura-num">Figura 1</span> &mdash; Três eixos e um cronômetro: o símbolo de quem aprendeu a medir, ao mesmo tempo, o espaço e o tempo</p>
+  <p><span class="figura-num">Figura 2</span> &mdash; Um caminhão, três cadernos: a mesma subida da Rua Santa Efigênia descrita de três pontos diferentes &mdash; e nenhuma posição igual</p>
+  <p><span class="figura-num">Figura 3</span> &mdash; Diante do Chafariz de Marília, o trio escolhe seu ponto fixo: a pedra de 1759 servindo, mais uma vez, de referência</p>
   <p><span class="figura-num">Figura 4</span> &mdash; Parado ou em movimento? Na correia, a resposta depende de quem pergunta</p>
   <p><span class="figura-num">Figura 5</span> &mdash; Estacas na escuridão: as primeiras coordenadas nasceram antes da Física</p>
-  <p><span class="figura-num">Figura 6</span> &mdash; O instante do repique: um ponto no tempo, sem duração, preciso como uma estaca</p>
+  <p><span class="figura-num">Figura 6</span> &mdash; O instante do repique: um ponto no tempo, sem duração, preciso como uma estaca no espaço</p>
   <p><span class="figura-num">Figura 7</span> &mdash; A espiral que revela: o caminho é sempre mais longo que a distância em linha reta</p>
   <p><span class="figura-num">Figura 8</span> &mdash; O tempo como recurso: na sala de operações, cada segundo carrega minério e decisão</p>
-  <p><span class="figura-num">Figura 9</span> &mdash; O fechamento: Prof. Felipe e o trio retornam ao Largo/Chafariz ao entardecer</p>
-  <p><span class="figura-num">Figura 10</span> &mdash; Cinco disciplinas, uma Física: as conexões que a cinemática tece</p>
-  <p><span class="figura-num">Figura 11</span> &mdash; O método em cena: as oito etapas que transformam um enunciado numa resposta</p>
-  <p><span class="figura-num">Figura 12</span> &mdash; Escher e a Física: três gravidades num só mundo</p>
+  <p><span class="figura-num">Figura 9</span> &mdash; O fechamento: o Prof. Felipe e os três estudantes retornam ao Largo Marília de Dirceu ao entardecer &mdash; o mesmo chafariz da manhã, agora com outro olhar</p>
+  <p><span class="figura-num">Figura 10</span> &mdash; Cinco disciplinas convergem num só diagrama: as conexões que a cinemática tece entre o espaço e o tempo</p>
+  <p><span class="figura-num">Figura 11</span> &mdash; O método em cena: as oito etapas que transformam um enunciado difícil numa resposta com sentido</p>
+  <p><span class="figura-num">Figura 12</span> &mdash; Escher e a Física: três gravidades num só mundo &mdash; a prova gráfica de que a posição depende do ponto de vista</p>
 </aside>
 
 <!-- MUSICA SIDEBAR -->
@@ -924,23 +900,18 @@ para setembro de 2026.</div>
       <circle cx="60" cy="110" r="4"/>
     </g>
   </svg></div>
-  <div class="capa-disciplina">Física Conceitual</div>
-  <div class="capa-curso">Curso Técnico em Mineração</div>
-  <img class="capa-img" src="../_imagens/_web/T07-IT-00-v3.jpg" alt="Largo Marília de Dirceu ao amanhecer, chafariz colonial na bruma">
-  <div class="capa-label">Trilha de Aprendizagem 07</div>
+  <div class="capa-disciplina">Física Aplicada à Mineração</div>
+  <div class="capa-curso">Física Conceitual 1 - Curso Técnico em Mineração Integrado ao Ensino Médio</div>
+  <div class="capa-img"><img src="../_imagens/_web/T07-IT-00-v3.jpg" alt="Largo Marília de Dirceu ao amanhecer, chafariz colonial na bruma"></div>
+  <div class="capa-trilha">Trilha de Aprendizagem T07</div>
   <div class="capa-titulo">Referencial, Posição e Tempo</div>
-  <div class="capa-autores">Julio Azevedo e Felipe Beato</div>
-  <div class="capa-instituicao">IFMG &mdash; Campus Ouro Preto</div>
+  <div class="capa-autores"><strong>Julio Azevedo</strong> &middot; <strong>Felipe Beato</strong></div>
+  <div class="capa-inst">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T07 &middot; Primeira edição &middot; 2026</div>
+  <div class="capa-scroll">&#x25BC; role para ler</div>
 </div>
 
-<!-- ═══════════════════ HEADER ═══════════════════ -->
-<header class="header">
-  <div class="header-inner">
-    <h1><span class="trilha-code">T07</span> &middot; Referencial, Posição e Tempo</h1>
-    <span class="badge">Texto Temático (TT)</span>
-  </div>
-  <div class="header-sub">Pré-Aula &middot; ~40 min de leitura</div>
-</header>
+<!-- AUDIO HINT -->
+<div class="audio-hint" id="audioHint" role="button" tabindex="0">&#9834; <em>Leia ouvindo</em> &mdash; clique aqui ou na aba <strong>MÚSICA</strong> e conheça a recomendação de Piazzi.</div>
 
 <div class="conteudo">
 
@@ -948,14 +919,13 @@ para setembro de 2026.</div>
 <div class="epigrafe" id="epigrafe">
   <blockquote>&ldquo;O espaço absoluto, por sua própria natureza e sem relação com nada externo, permanece sempre semelhante e imóvel.&rdquo;</blockquote>
   <div class="autor">&mdash; Isaac Newton (1643&ndash;1727)</div>
-
-  <figure class="figura">
-    <img class="figura-img" style="border:none" src="../_imagens/_web/T07-IT-01-v3.png" alt="Símbolo 3D da trilha T07 — três eixos coordenados com cronômetro" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; Três eixos e um cronômetro: o símbolo de quem aprendeu a medir, ao mesmo tempo, o espaço e o tempo.</figcaption>
-  </figure>
-
   <div class="nota"><strong>Isaac Newton</strong> (Woolsthorpe, 1643 &mdash; Londres, 1727). Matemático e físico inglês. Formulou as três leis do movimento e a lei da gravitação universal; inventou o cálculo diferencial; presidiu a Royal Society por 24 anos. O <em>Principia Mathematica</em> (1687) é considerado a obra mais influente da história da física. A citação acima abre o Livro I do <em>Principia</em>, no Escólio das Definições.</div>
 </div>
+
+<figure class="figura">
+  <img class="figura-img" style="border:none" src="../_imagens/_web/T07-IT-01-v3.png" alt="Símbolo 3D da trilha T07 — três eixos coordenados com cronômetro" loading="lazy">
+  <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; Três eixos e um cronômetro: o símbolo de quem aprendeu a medir, ao mesmo tempo, o espaço e o tempo.</figcaption>
+</figure>
 
 <!-- ═══════════════════ ATO I ═══════════════════ -->
 <div class="ato" id="ato-i">
@@ -966,7 +936,7 @@ para setembro de 2026.</div>
   <!-- Figura 2 — IT-02 (chegada, de costas) -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T07-IT-02-v3.jpg" alt="O caminhão inicia a subida da Rua Santa Efigênia; Sofia, Pedro e Lucas observam de pontos diferentes da rua e o Prof. Felipe chega" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; O Gancho: o caminhão inicia a subida da Rua Santa Efigênia e Sofia, Pedro e Lucas, de pontos diferentes da mesma rua, descrevem sua posição de formas diferentes &mdash; o Prof. Felipe chega para a atividade.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; Um caminhão, três cadernos: a mesma subida da Rua Santa Efigênia descrita de três pontos diferentes &mdash; e nenhuma posição igual.</figcaption>
   </figure>
 
   <p>Pedro já estava ali, em pé na calçada esquerda da Rua Santa Efigênia, poucos metros acima do largo, com o caderno aberto nas mãos. Lucas tinha subido um pouco mais e esperava na calçada do outro lado da mesma rua, de olho na torre da igreja de Santa Efigênia, recortada lá no alto, onde a ladeira termina. Os três tinham combinado de se encontrar cedo para a atividade de campo do Prof.&nbsp;Felipe &mdash; algo sobre &ldquo;observar a cidade como um físico&rdquo;, dissera o professor na aula anterior, sem dar mais detalhes.</p>
@@ -1002,7 +972,7 @@ para setembro de 2026.</div>
     <!-- Figura 3 — IT-03 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T07-IT-03-v3.jpg" alt="Sofia, Pedro e Lucas diante do Chafariz de Marília" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; Sofia, Pedro e Lucas exploram o Chafariz de Marília &mdash; o largo como ponto de referência.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; Diante do Chafariz de Marília, o trio escolhe seu ponto fixo: a pedra de 1759 servindo, mais uma vez, de referência.</figcaption>
     </figure>
 
     <p>O Largo Marília de Dirceu é um dos recantos mais antigos de Ouro Preto, no bairro Antônio Dias. No lado esquerdo do chafariz há uma placa que conta a sua história:</p>
@@ -1017,6 +987,7 @@ para setembro de 2026.</div>
 <!-- ═══════════════════ ATO II ═══════════════════ -->
 <div class="ato" id="ato-ii">
   <div class="ato-titulo">Ato II &mdash; O Desenvolvimento</div>
+  <div class="ato-subtitulo">Cinco tópicos, um ponto de vista</div>
 
   <!-- ─── TÓPICO 1 ─── -->
   <div class="topico" id="topico-1">
@@ -1030,19 +1001,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; Parado ou em movimento? Na correia, a resposta depende de quem pergunta.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Em Física, referencial é o corpo ou ponto que um observador adota como fixo para descrever o movimento dos demais corpos. Dizer que algo está &ldquo;em repouso&rdquo; ou &ldquo;em movimento&rdquo; só tem significado quando se especifica em relação a quê. Essa ideia &mdash; a relatividade do movimento &mdash; foi formalizada por Galileu Galilei no século XVII: não existe movimento absoluto; todo movimento é relativo a um referencial escolhido.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Na rotina de uma mina a céu aberto, o técnico em mineração lida com referenciais a todo momento. Uma correia transportadora carregada de minério está &ldquo;parada&rdquo; para o operador que caminha ao lado dela na mesma velocidade &mdash; mas está claramente &ldquo;em movimento&rdquo; para o supervisor que a observa da torre de controle. A NR-22 exige que o trabalhador identifique corretamente o estado de movimento de máquinas antes de intervir: confundir &ldquo;parado em relação a mim&rdquo; com &ldquo;parado de verdade&rdquo; pode custar uma vida.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Na mineração colonial de Ouro Preto, os escravizados que trabalhavam nas galerias da Mina do Chico Rei &mdash; com até 2,5 km de extensão &mdash; precisavam descrever posições no escuro absoluto usando referências fixas: uma estaca cravada no chão, uma curva na rocha, o som da água de drenagem. Sem saber, praticavam o conceito de referencial &mdash; a escolha de um ponto fixo a partir do qual tudo o mais é descrito. Essa prática, anterior a qualquer formalismo, é tão antiga quanto a necessidade humana de se localizar.</p>
     </div>
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Em Física, referencial é o corpo ou ponto que um observador adota como fixo para descrever o movimento dos demais corpos. Dizer que algo está &ldquo;em repouso&rdquo; ou &ldquo;em movimento&rdquo; só tem significado quando se especifica em relação a quê. Essa ideia &mdash; a relatividade do movimento &mdash; foi formalizada por Galileu Galilei no século XVII: não existe movimento absoluto; todo movimento é relativo a um referencial escolhido.</p>
-    </div>
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Na rotina de uma mina a céu aberto, o técnico em mineração lida com referenciais a todo momento. Uma correia transportadora carregada de minério está &ldquo;parada&rdquo; para o operador que caminha ao lado dela na mesma velocidade &mdash; mas está claramente &ldquo;em movimento&rdquo; para o supervisor que a observa da torre de controle. A NR-22 exige que o trabalhador identifique corretamente o estado de movimento de máquinas antes de intervir: confundir &ldquo;parado em relação a mim&rdquo; com &ldquo;parado de verdade&rdquo; pode custar uma vida.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>No ônibus que leva você à escola, o colega sentado ao lado está em repouso em relação a você &mdash; mas passa voando para quem espera no ponto. Os dois têm razão: cada um descreve o movimento a partir do próprio referencial. Antes de discutir quem está certo, pergunte: parado em relação a quê?</p>
     </div>
 
     <p>Prof.&nbsp;Felipe pediu aos três estudantes que repetissem a experiência do largo, mas agora com consciência. Sofia ficou parada no calçamento; Pedro caminhou ao lado do caminhão, na mesma velocidade; Lucas observou de um ponto mais alto da ladeira.</p>
@@ -1084,19 +1055,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; Estacas na escuridão: as primeiras coordenadas nasceram antes da Física.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Posição é a grandeza escalar que indica onde um corpo se encontra em relação a uma origem escolhida, ao longo de uma trajetória orientada. Em uma dimensão, a posição é um número com sinal: positivo se o corpo está no sentido adotado como positivo, negativo se está no sentido oposto. A posição não é distância &mdash; é localização com direção.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Na topografia de minas subterrâneas modernas, a origem é fixada na boca da galeria e o sentido positivo aponta para dentro. Posições são registradas em metros, com coordenadas unidimensionais ao longo do eixo da galeria. Um erro de apenas 5 m na determinação da posição de um sistema de drenagem pode resultar em inundação catastrófica &mdash; a NR-22 exige que toda posição subterrânea seja registrada com precisão mínima de 1 m.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>As galerias da Mina do Chico Rei, no bairro Antônio Dias em Ouro Preto, usavam estacas de madeira fincadas no chão a intervalos regulares &mdash; tipicamente a cada braça (2,2 m) &mdash; como sistema de localização no escuro. Um minerador podia dizer &ldquo;estou na quinta estaca depois da boca da galeria&rdquo;, e qualquer colega saberia exatamente onde encontrá-lo. Essas estacas eram, na prática, coordenadas unidimensionais: uma origem (a boca da galeria), um sentido (para dentro) e posições marcadas por números.</p>
     </div>
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Posição é a grandeza escalar que indica onde um corpo se encontra em relação a uma origem escolhida, ao longo de uma trajetória orientada. Em uma dimensão, a posição é um número com sinal: positivo se o corpo está no sentido adotado como positivo, negativo se está no sentido oposto. A posição não é distância &mdash; é localização com direção.</p>
-    </div>
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Na topografia de minas subterrâneas modernas, a origem é fixada na boca da galeria e o sentido positivo aponta para dentro. Posições são registradas em metros, com coordenadas unidimensionais ao longo do eixo da galeria. Um erro de apenas 5 m na determinação da posição de um sistema de drenagem pode resultar em inundação catastrófica &mdash; a NR-22 exige que toda posição subterrânea seja registrada com precisão mínima de 1 m.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Quando você compartilha a localização em tempo real pelo celular, o aplicativo faz o que as estacas da galeria faziam: fixa uma origem e descreve a sua posição em relação a ela. &ldquo;Estou a duas quadras da escola&rdquo; é uma coordenada &mdash; origem, sentido e distância, exatamente como na Física.</p>
     </div>
 
     <p>Prof.&nbsp;Felipe levou os estudantes mentalmente para dentro da Mina do Chico Rei.</p>
@@ -1154,19 +1125,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; O instante do repique: um ponto no tempo, sem duração, preciso como uma estaca no espaço.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Instante é um ponto específico na linha do tempo, representado pela letra <em>t</em> e medido em segundos (s) a partir de uma origem temporal escolhida &mdash; o &ldquo;momento zero&rdquo;. Intervalo de tempo é a duração entre dois instantes: a diferença &Delta;<em>t</em> = <em>t</em><sub>f</sub> &minus; <em>t</em><sub>i</sub>. A relação entre instante e intervalo de tempo é análoga à relação entre posição e deslocamento: o instante localiza no tempo assim como a posição localiza no espaço; o intervalo mede a duração assim como o deslocamento mede a mudança de posição.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Na mineração, intervalos de tempo são críticos para segurança. O tempo entre o sinal de alerta e a detonação de uma bancada é padronizado em 30 s &mdash; violá-lo é infração grave sob a NR-22. Cronômetros digitais são usados para medir o intervalo entre a ignição e a detonação de cada furo, garantindo que a sequência de retardos esteja correta. Um erro de 0,5 s pode significar a diferença entre uma detonação controlada e uma projeção de fragmentos.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Antes de relógios mecânicos se tornarem acessíveis no Brasil colônia, os moradores de Ouro Preto marcavam o tempo pelos sinos das igrejas. O sino da Matriz de Nossa Senhora do Pilar marcava as horas canônicas; o da Igreja de São Francisco de Assis, as missas. Cada badalada era um instante &mdash; um ponto no tempo, sem duração. O intervalo entre duas badaladas era mensurável: contava-se mentalmente, usava-se o próprio pulso, ou observava-se a sombra de um gnômon no adro da igreja. O tempo, como grandeza física, nasceu dessa necessidade de contar intervalos entre eventos.</p>
     </div>
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Instante é um ponto específico na linha do tempo, representado pela letra <em>t</em> e medido em segundos (s) a partir de uma origem temporal escolhida &mdash; o &ldquo;momento zero&rdquo;. Intervalo de tempo é a duração entre dois instantes: a diferença &Delta;<em>t</em> = <em>t</em><sub>f</sub> &minus; <em>t</em><sub>i</sub>. A relação entre instante e intervalo de tempo é análoga à relação entre posição e deslocamento: o instante localiza no tempo assim como a posição localiza no espaço; o intervalo mede a duração assim como o deslocamento mede a mudança de posição.</p>
-    </div>
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Na mineração, intervalos de tempo são críticos para segurança. O tempo entre o sinal de alerta e a detonação de uma bancada é padronizado em 30 s &mdash; violá-lo é infração grave sob a NR-22. Cronômetros digitais são usados para medir o intervalo entre a ignição e a detonação de cada furo, garantindo que a sequência de retardos esteja correta. Um erro de 0,5 s pode significar a diferença entre uma detonação controlada e uma projeção de fragmentos.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>O cronômetro do celular na aula de educação física faz a mesma distinção: o instante em que você cruza a linha é um ponto no tempo; o intervalo entre a largada e a chegada é a sua marca. Bater o recorde da turma é diminuir um &Delta;<em>t</em> &mdash; a mesma grandeza que regula a detonação na mina.</p>
     </div>
 
     <p>Prof.&nbsp;Felipe sacou o celular e mostrou o cronômetro zerado.</p>
@@ -1229,19 +1200,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; A espiral que revela: o caminho é sempre mais longo que a distância em linha reta.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Trajetória é a curva descrita por um corpo durante seu movimento, vista a partir de um referencial específico. O comprimento da trajetória (<em>&#8467;</em>) é a distância total percorrida ao longo da curva &mdash; é sempre positivo ou nulo. O deslocamento (&Delta;<em>x</em>) é a diferença entre posição final e inicial &mdash; pode ser positivo, negativo ou nulo. As duas grandezas só coincidem em módulo quando o movimento é retilíneo e sem inversão de sentido.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Na mineração a céu aberto, rampas helicoidais conectam os diferentes níveis da cava. Um caminhão que desce do nível 0 ao nível &minus;60 m percorre uma trajetória helicoidal de várias centenas de metros, mas seu deslocamento vertical é apenas 60 m. Correias transportadoras curvas seguem trajetórias que precisam ser medidas com precisão para calcular o comprimento da correia, o número de roletes e a tensão no acionamento.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>As galerias da mineração colonial em Ouro Preto raramente eram retilíneas &mdash; seguiam os veios de ouro, que serpentavam pela rocha de forma imprevisível. Os mineradores desciam por rampas escavadas em espiral, acompanhando a inclinação natural do terreno. O caminho percorrido era sempre mais longo que a distância em linha reta entre a entrada e o ponto de lavra. Sem saber, aqueles mineradores viviam a diferença entre trajetória e deslocamento &mdash; um conceito que a Física só formalizaria séculos depois.</p>
     </div>
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Trajetória é a curva descrita por um corpo durante seu movimento, vista a partir de um referencial específico. O comprimento da trajetória (<em>&#8467;</em>) é a distância total percorrida ao longo da curva &mdash; é sempre positivo ou nulo. O deslocamento (&Delta;<em>x</em>) é a diferença entre posição final e inicial &mdash; pode ser positivo, negativo ou nulo. As duas grandezas só coincidem em módulo quando o movimento é retilíneo e sem inversão de sentido.</p>
-    </div>
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Na mineração a céu aberto, rampas helicoidais conectam os diferentes níveis da cava. Um caminhão que desce do nível 0 ao nível &minus;60 m percorre uma trajetória helicoidal de várias centenas de metros, mas seu deslocamento vertical é apenas 60 m. Correias transportadoras curvas seguem trajetórias que precisam ser medidas com precisão para calcular o comprimento da correia, o número de roletes e a tensão no acionamento.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>O aplicativo de mapas mostra isso todo dia: da sua casa à escola em linha reta seriam uns 800 m, mas o trajeto pelas ladeiras marca 1,3 km. O deslocamento é a seta; a trajetória é o rastro azul das ruas &mdash; e a subida, você sabe bem, cobra sempre pelo rastro.</p>
     </div>
 
     <p>Sofia desenhou dois caminhos no caderno: uma reta (galeria sem curvas) e uma espiral (rampa helicoidal).</p>
@@ -1302,19 +1273,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; O tempo como recurso: na sala de operações, cada segundo carrega minério e decisão.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>O segundo é a unidade SI de tempo. Desde 1967, é definido como a duração de 9.192.631.770 oscilações da radiação emitida pelo átomo de césio-133 na transição entre dois níveis hiperfinos do estado fundamental. Essa definição confere ao segundo uma precisão de 1 parte em 10<sup>15</sup> &mdash; o equivalente a errar 1 segundo em 30 milhões de anos. Período (<em>T</em>) é o tempo de uma oscilação completa; frequência (<em>f</em>) é o número de oscilações por segundo. As duas grandezas são inversas: <em>T</em> = 1/<em>f</em>.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Na mineração moderna, o tempo é recurso e variável de controle. O tempo de ciclo de um caminhão fora de estrada &mdash; carga, transporte, descarga, retorno &mdash; determina a produtividade da operação. Um ciclo típico de 20 minutos significa 3 ciclos por hora por caminhão. A frota inteira é sincronizada por GPS, e atrasos de 2 minutos em um único caminhão propagam filas em toda a cadeia. A NR-22 também regula intervalos de descanso: 15 minutos a cada 90 minutos de exposição contínua a vibração de corpo inteiro &mdash; um intervalo de tempo que protege a saúde do trabalhador.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Em 1761, o relojoeiro inglês John Harrison construiu o cronômetro marítimo H4, capaz de manter a hora com erro de apenas 5 segundos após 81 dias no mar. Essa precisão revolucionou a navegação: pela primeira vez, era possível determinar a longitude de um navio comparando a hora local com a hora de Greenwich. A conexão entre medir o tempo com precisão e localizar-se no espaço &mdash; o princípio que sustenta o GPS moderno &mdash; já estava ali, dois séculos antes dos satélites.</p>
     </div>
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>O segundo é a unidade SI de tempo. Desde 1967, é definido como a duração de 9.192.631.770 oscilações da radiação emitida pelo átomo de césio-133 na transição entre dois níveis hiperfinos do estado fundamental. Essa definição confere ao segundo uma precisão de 1 parte em 10<sup>15</sup> &mdash; o equivalente a errar 1 segundo em 30 milhões de anos. Período (<em>T</em>) é o tempo de uma oscilação completa; frequência (<em>f</em>) é o número de oscilações por segundo. As duas grandezas são inversas: <em>T</em> = 1/<em>f</em>.</p>
-    </div>
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Na mineração moderna, o tempo é recurso e variável de controle. O tempo de ciclo de um caminhão fora de estrada &mdash; carga, transporte, descarga, retorno &mdash; determina a produtividade da operação. Um ciclo típico de 20 minutos significa 3 ciclos por hora por caminhão. A frota inteira é sincronizada por GPS, e atrasos de 2 minutos em um único caminhão propagam filas em toda a cadeia. A NR-22 também regula intervalos de descanso: 15 minutos a cada 90 minutos de exposição contínua a vibração de corpo inteiro &mdash; um intervalo de tempo que protege a saúde do trabalhador.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Seu dia já é cronometrado como uma mina: o despertador marca o instante, o horário escolar fatia o tempo em intervalos de 50 minutos, e o recreio tem duração regulamentada. E o GPS do seu celular só encontra você porque, lá em cima, satélites contam o tempo em nanossegundos.</p>
     </div>
 
     <p>Prof.&nbsp;Felipe segurou um pêndulo improvisado &mdash; uma pedra amarrada a um barbante &mdash; e o soltou. O pêndulo oscilou de um lado para o outro.</p>
@@ -1552,7 +1523,7 @@ para setembro de 2026.</div>
 <div class="encerramento">
   <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
 </div>
-<div class="footer-line"><div class="fecho-marcas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T07 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
+<div class="footer-line"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T07 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
 
 <!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
 <script>
@@ -1691,15 +1662,26 @@ document.addEventListener('click', function(e) {
     figurasSidebar.classList.remove('open');
   }
 });
+var audioHint = document.getElementById('audioHint');
+if (audioHint) {
+  audioHint.addEventListener('click', function(e) {
+    e.stopPropagation();
+    tocSidebar.classList.remove('open');
+    creditosSidebar.classList.remove('open');
+    ineditismoSidebar.classList.remove('open');
+    figurasSidebar.classList.remove('open');
+    musicaSidebar.classList.add('open');
+  });
+}
 </script>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
-.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
 .aba-site-toggle:hover { color: #C8A84B; }
-.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
 .aba-site-painel.open { transform: translateX(0); }
-.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
-.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
 .aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
 /* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
 .musica-toggle { top: 128px !important; }

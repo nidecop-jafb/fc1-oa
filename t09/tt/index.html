@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>T09 · Aceleração Média e Instantânea — Texto Temático v3</title>
 <style>
+  input, button, select, textarea { font-family: inherit; }
 /* ═══ DESIGN SYSTEM: BRUTALISMO CIENTIFICO ═══ */
 :root {
   --azul: oklch(0.65 0.22 45);
@@ -23,7 +24,7 @@
   --superficie: oklch(0.24 0.02 260);
   --fundo: oklch(0.12 0.02 260);
   --input-bg: oklch(0.2 0.02 260);
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Courier New', Courier, monospace;
   --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
   --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
   --fs-base: 1.15rem;
@@ -150,14 +151,14 @@ body {
 }
 .epigrafe blockquote {
   font-family: var(--serif); font-style: italic; font-size: 1.4rem;
-  line-height: 1.7; color: oklch(0.78 0 0); max-width: 540px; margin: 0 auto;
+  line-height: 1.7; color: oklch(0.78 0 0); max-width: 520px; margin: 0 auto;
 }
 [data-theme="light"] .epigrafe blockquote { color: oklch(0.35 0 0); }
-.epigrafe .autor { font-size: 0.9rem; color: var(--ouro); margin-top: 12px; font-style: normal; }
+.epigrafe .autor { font-size: 0.9rem; color: var(--verde); margin-top: 12px; font-style: normal; }
 .epigrafe .nota {
-  font-size: 0.8rem; color: var(--cinza); margin-top: 10px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-  font-style: normal; line-height: 1.6; text-align: left;
+  font-size: 0.8rem; color: var(--cinza); margin-top: 8px;
+  max-width: 480px; margin-left: auto; margin-right: auto;
+  font-style: normal;
 }
 
 /* ═══ ATO / TOPICO ═══ */
@@ -167,12 +168,16 @@ body {
   letter-spacing: 3px; color: var(--ouro); padding: 16px 0;
   border-top: 2px solid var(--ouro-claro); margin-bottom: 24px;
 }
+.ato-subtitulo {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+  font-style: italic; color: var(--branco); margin-bottom: 20px;
+}
 
 .topico { margin-bottom: 36px; }
 .topico-titulo {
-  font-size: 1.5rem; font-weight: 700; color: var(--azul);
+  font-size: 1.5rem; font-weight: 700; color: var(--verde);
   margin-bottom: 16px; padding-bottom: 6px;
-  border-bottom: 1px solid var(--azul-bg);
+  border-bottom: 1px solid var(--verde-claro);
 }
 
 /* ═══ PARAGRAPHS ═══ */
@@ -186,19 +191,16 @@ p .citacao { font-style: italic; color: var(--azul-claro); }
 p strong { color: var(--branco); }
 [data-theme="light"] p strong { color: oklch(0.15 0 0); }
 
-/* ═══ CONTEXT AXES ═══ */
-.contextualizacao-titulo {
-  font-size: 1.05rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 1px; color: var(--cinza); margin: 24px 0 12px;
-}
-.contexto { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
-.contexto-label {
+/* ═══ CONTEXT AXES (padrao FE-T04) ═══ */
+.eixo { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
+.eixo-label {
   font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: 1px; margin-bottom: 4px; font-family: var(--font);
 }
-.ctx-historico .contexto-label { color: var(--ouro); }
-.ctx-cientifico .contexto-label { color: var(--azul); }
-.ctx-profissional .contexto-label { color: var(--verde); }
+.eixo-tecnico .eixo-label { color: var(--ouro); }
+.eixo-historico .eixo-label { color: var(--verde); }
+.eixo-cotidiano .eixo-label { color: var(--azul); }
+.eixo p { font-size: 1.1rem; }
 
 /* ═══ EQUACAO ═══ */
 .equacao {
@@ -275,46 +277,24 @@ p strong { color: var(--branco); }
   font-weight: 700; color: var(--ouro); text-transform: uppercase; letter-spacing: 0.5px;
 }
 
-/* ═══ COVER / CAPA ═══ */
-.capa {
-  text-align: center; padding: 40px 20px 32px;
-  background: linear-gradient(180deg, oklch(0.10 0.02 260) 0%, var(--fundo) 100%);
-}
-[data-theme="light"] .capa {
-  background: linear-gradient(180deg, oklch(0.96 0.01 260) 0%, var(--fundo) 100%);
-}
-.capa-img {
-  width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto 20px;
-  border: 1px solid var(--cinza-borda);
-}
-.capa-label {
-  font-family: var(--font); font-size: 1.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 8px;
-}
-.capa-titulo {
-  font-family: var(--serif); font-size: 2.2rem; font-weight: 400;
-  color: var(--branco); line-height: 1.3; margin-bottom: 16px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-}
-.capa-disciplina {
-  font-family: var(--font); font-size: 2.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 4px; color: var(--ouro);
-  margin-bottom: 4px;
-}
-.capa-curso {
-  font-family: var(--font); font-size: 2.0rem; font-weight: 400;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 20px;
-}
-.capa-autores {
-  font-family: var(--font); font-size: 1.0rem; color: var(--cinza);
-  letter-spacing: 0.5px;
-}
-.capa-instituicao {
-  font-family: var(--font); font-size: 0.9rem; color: var(--cinza);
-  letter-spacing: 0.5px; margin-top: 12px;
-}
+/* ═══ COVER / CAPA (padrao FE-T04-TT-v5-digital) ═══ */
+.capa { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; background: linear-gradient(180deg, oklch(0.14 0.03 95) 0%, oklch(0.12 0.02 260) 100%); }
+[data-theme="light"] .capa { background: linear-gradient(180deg, oklch(0.93 0.03 95) 0%, var(--fundo) 100%); }
+.capa-disciplina { font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--ouro); margin-bottom: 6px; }
+.capa-curso { font-size: 1.8rem; letter-spacing: 1.5px; color: var(--cinza); margin-bottom: 24px; max-width: 680px; margin-left: auto; margin-right: auto; }
+.capa-img { max-width: 100%; margin: 0 auto 28px; border: 1px solid var(--cinza-borda); }
+.capa-img img { max-width: 100%; height: auto; display: block; }
+.capa-trilha { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--verde); margin-bottom: 8px; }
+.capa-titulo { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; font-style: italic; line-height: 1.25; color: var(--branco); margin-bottom: 28px; max-width: 540px; }
+.capa-autores { font-size: 1rem; color: var(--cinza); }
+.capa-autores strong { color: var(--texto); }
+.capa-inst { font-size: 1.0rem; color: var(--cinza); margin-top: 20px; letter-spacing: .5px; line-height: 1.5; max-width: 720px; margin-left: auto; margin-right: auto; }
+.capa-scroll { margin-top: 40px; font-size: .75rem; color: var(--cinza); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.audio-hint { max-width: 720px; margin: -40px auto 40px; padding: 6px 0; text-align: center; font-size: .88rem; line-height: 1.5; color: var(--cinza); cursor: pointer; }
+.audio-hint strong { color: var(--ouro); }
+.audio-hint:hover { color: var(--texto); }
+[data-theme="light"] .audio-hint { background: oklch(0.94 0.03 95); color: oklch(0.30 0 0); }
 
 /* ═══ CREDITOS / CIP SIDEBAR ═══ */
 .creditos-toggle {
@@ -650,14 +630,19 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
   .topico-titulo { font-size: 1.2rem; }
   .equacao-formula { font-size: 1.2rem; }
   .atividade { padding: 14px 16px; }
-  .capa-titulo { font-size: 1.5rem; }
-  .capa-img { max-width: 100%; }
+  .capa-disciplina { font-size: 1.2rem; }
+  .capa-curso { font-size: .85rem; }
+  .capa-trilha { font-size: .95rem; }
+  .capa-titulo { font-size: 2rem; }
+  .capa-img { max-width: 280px; margin: 0 auto; }
+  .audio-hint { margin-left: 32px; }
 }
 
 /* ═══ PRINT ═══ */
 @media print {
   body { background: white !important; color: #1A1A1A !important; padding-bottom: 0 !important; }
-  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa { display: none !important; }
+  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa-scroll, .audio-hint { display: none !important; }
+  .capa { min-height: auto !important; background: none !important; padding: 30px 20px !important; }
   .header { background: none !important; }
   .ato-titulo { color: #1F3864 !important; border-top-color: #CCC !important; }
   .topico-titulo { color: #8B6914 !important; border-bottom-color: #DDD !important; }
@@ -675,20 +660,11 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
 .musica-sidebar .musica-detail strong { color: var(--ouro); }
 .fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
 .fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 </style>
-<!-- CELULAR:INICIO --><style>
-@media (max-width: 560px) {
-  table { table-layout: fixed; width: 100% !important; max-width: 100%; min-width: 0 !important; }
-  table col { width: auto !important; }
-  th, td { overflow-wrap: anywhere; hyphens: auto; min-width: 0 !important; white-space: normal;
-           padding-left: 5px; padding-right: 5px; }
-  .tabela-rolagem, .quadro { overflow-x: visible; }
-  p, li, a, span, dd, dt, h1, h2, h3, h4, figcaption, blockquote { overflow-wrap: anywhere; }
-  .fase, .fase-oas, .oa-item { flex-wrap: wrap; min-width: 0; }
-  .campo-resultado { flex-wrap: wrap; }
-  .campo-resultado > .rot { flex: 1 1 100%; min-width: 0; }
-}
-</style><!-- CELULAR:FIM -->
 <!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
 @media screen {
 :root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
@@ -738,7 +714,7 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 })();
 </script><!-- VISUAL:FIM -->
 </head>
-<body data-pagina="t09:tt">
+<body>
 
 <!-- PROGRESS BAR -->
 <div class="progress-top"><div class="bar" id="progressBar"></div></div>
@@ -923,23 +899,17 @@ para setembro de 2026.</div>
       <circle cx="60" cy="110" r="4"/>
     </g>
   </svg></div>
-  <div class="capa-disciplina">Física Conceitual</div>
-  <div class="capa-curso">Curso Técnico em Mineração</div>
-  <img class="capa-img" src="../_imagens/_web/T09-IT-00-v3.jpg" alt="O Parque Natural Municipal das Andorinhas visto do alto, com a serra em planos sucessivos sob a primeira luz da manhã">
-  <div class="capa-label">Trilha de Aprendizagem 09</div>
+  <div class="capa-disciplina">Física Aplicada à Mineração</div>
+  <div class="capa-curso">Física Conceitual 1 - Curso Técnico em Mineração Integrado ao Ensino Médio</div>
+  <div class="capa-img"><img src="../_imagens/_web/T09-IT-00-v3.jpg" alt="O Parque Natural Municipal das Andorinhas visto do alto, com a serra em planos sucessivos sob a primeira luz da manhã"></div>
+  <div class="capa-trilha">Trilha de Aprendizagem T09</div>
   <div class="capa-titulo">Aceleração Média e Instantânea</div>
-  <div class="capa-autores">Julio Azevedo e Felipe Beato</div>
-  <div class="capa-instituicao">IFMG &mdash; Campus Ouro Preto</div>
+  <div class="capa-autores"><strong>Julio Azevedo</strong> &middot; <strong>Felipe Beato</strong></div>
+  <div class="capa-inst">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T09 &middot; Primeira edição &middot; 2026</div>
+  <div class="capa-scroll">&#x25BC; role para ler</div>
 </div>
 
-<!-- ═══════════════════ HEADER ═══════════════════ -->
-<header class="header">
-  <div class="header-inner">
-    <h1><span class="trilha-code">T09</span> &middot; Aceleração Média e Instantânea</h1>
-    <span class="badge">Texto Temático (TT)</span>
-  </div>
-  <div class="header-sub">Pré-Aula &middot; ~40 min de leitura</div>
-</header>
+<div class="audio-hint" id="audioHint" role="button" tabindex="0">&#9834; <em>Leia ouvindo</em> &mdash; clique aqui ou na aba <strong>MÚSICA</strong> e conheça a recomendação de Piazzi.</div>
 
 <div class="conteudo">
 
@@ -947,14 +917,13 @@ para setembro de 2026.</div>
 <div class="epigrafe" id="epigrafe">
   <blockquote>&ldquo;Todos os movimentos naturais da alma são regidos por leis análogas às da gravidade material. Só a graça constitui exceção.&rdquo;</blockquote>
   <div class="autor">&mdash; Simone Weil (1909&ndash;1943)</div>
-
-  <figure class="figura">
-    <img class="figura-img" src="../_imagens/_web/T09-IT-01-v3.png" alt="Símbolo da trilha T09 — as andorinhas do parque em pleno voo" loading="lazy" style="border:none">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; As andorinhas do parque em pleno voo: o símbolo de quem aprendeu que mudar de rapidez e mudar de rumo são a mesma grandeza.</figcaption>
-  </figure>
-
   <div class="nota"><strong>Simone Weil</strong> (Paris, 1909 &mdash; Ashford, Inglaterra, 1943). Filósofa e professora francesa, formada pela École Normale Supérieure, operária voluntária em fábricas da Renault e estudiosa das ciências exatas &mdash; era irmã do matemático André Weil e escreveu longamente sobre o significado filosófico da mecânica. A frase acima abre <em>A Gravidade e a Graça</em>, coletânea póstuma de seus cadernos publicada em 1947, em que ela toma a queda dos corpos como imagem central do pensamento. Nesta trilha, a citação vale ao pé da letra: a gravidade material tem, sim, uma lei &mdash; e essa lei tem nome, número e unidade.</div>
 </div>
+
+<figure class="figura">
+  <img class="figura-img" src="../_imagens/_web/T09-IT-01-v3.png" alt="Símbolo da trilha T09 — as andorinhas do parque em pleno voo" loading="lazy" style="border:none">
+  <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; As andorinhas do parque em pleno voo: o símbolo de quem aprendeu que mudar de rapidez e mudar de rumo são a mesma grandeza.</figcaption>
+</figure>
 
 <!-- ═══════════════════ ATO I ═══════════════════ -->
 <div class="ato" id="ato-i">
@@ -1028,6 +997,7 @@ para setembro de 2026.</div>
 <!-- ═══════════════════ ATO II ═══════════════════ -->
 <div class="ato" id="ato-ii">
   <div class="ato-titulo">Ato II &mdash; O Desenvolvimento</div>
+  <div class="ato-subtitulo">Cinco tópicos, uma taxa</div>
 
   <!-- ─── TÓPICO 1 ─── -->
   <div class="topico" id="topico-1">
@@ -1041,19 +1011,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; Três instantes da mesma van na Avenida das Andorinhas: arrancando numa pista, em ritmo constante na outra e freando na curva.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>A velocidade de um corpo indica para onde ele vai &mdash; e, se nada agir sobre ele, é para lá que ele continuará indo, em linha reta. Essa tendência de manter o movimento chama-se <strong>inércia</strong>. Por isso, numa curva, a carga solta &ldquo;sai pela tangente&rdquo;: ela não é jogada para fora, ela simplesmente continua reto enquanto o veículo muda de direção. Todo movimento retilíneo de um veículo cabe em três casos: a velocidade aumenta, a velocidade diminui ou a velocidade se mantém.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Numa mina a céu aberto, essa leitura é norma escrita. As rampas de acesso à cava são projetadas com inclinação entre 8% e 10% e com curvas de raio amplo, porque um caminhão fora de estrada carregado com 360 toneladas leva dezenas de metros para mudar de velocidade. O plano de tráfego da mina, exigido pela NR-22, define distância mínima entre veículos justamente para acomodar o tempo que a velocidade leva para mudar &mdash; nunca a velocidade em si.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Nas ladeiras de Vila Rica, o transporte de carga era, antes de tudo, um problema de controle de velocidade. Os carros de boi que desciam do Morro São João para o centro não tinham freio: usavam calços de madeira encostados nas rodas e a força dos animais puxando <em>contra</em> o movimento. Quem descia rápido demais perdia a carga na primeira curva, porque o peso empilhado seguia em frente enquanto o carro virava. Os carreiros não conheciam a palavra inércia, mas organizavam a vida em torno dela.</p>
     </div>
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>A velocidade de um corpo indica para onde ele vai &mdash; e, se nada agir sobre ele, é para lá que ele continuará indo, em linha reta. Essa tendência de manter o movimento chama-se <strong>inércia</strong>. Por isso, numa curva, a carga solta &ldquo;sai pela tangente&rdquo;: ela não é jogada para fora, ela simplesmente continua reto enquanto o veículo muda de direção. Todo movimento retilíneo de um veículo cabe em três casos: a velocidade aumenta, a velocidade diminui ou a velocidade se mantém.</p>
-    </div>
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Numa mina a céu aberto, essa leitura é norma escrita. As rampas de acesso à cava são projetadas com inclinação entre 8% e 10% e com curvas de raio amplo, porque um caminhão fora de estrada carregado com 360 toneladas leva dezenas de metros para mudar de velocidade. O plano de tráfego da mina, exigido pela NR-22, define distância mínima entre veículos justamente para acomodar o tempo que a velocidade leva para mudar &mdash; nunca a velocidade em si.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Você sente a inércia todo dia útil, no ônibus para a escola: no arranque, o corpo afunda no encosto; na freada perto do ponto, todo mundo se inclina para a frente ao mesmo tempo. E se o celular estiver solto no banco numa curva, ele desliza sozinho &mdash; ninguém o empurrou: ele apenas continuou em linha reta enquanto o ônibus virava.</p>
     </div>
 
     <p><strong>A velocidade aponta o caminho.</strong> Prof.&nbsp;Felipe pediu que os três acompanhassem a van descendo, mais tarde, a mesma avenida.</p>
@@ -1121,19 +1091,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; O velocímetro sobre o cronômetro: da razão entre a variação da velocidade e a variação do tempo nasce a aceleração média.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Aceleração escalar média é a razão entre a variação de velocidade de um corpo e o intervalo de tempo em que ela ocorreu. Sua unidade no Sistema Internacional é o metro por segundo, por segundo &mdash; m/s². Lê-se assim: quantos metros por segundo de velocidade o corpo ganha (ou perde) a cada segundo. Como &Delta;<em>t</em> é sempre positivo, o sinal da aceleração é sempre o sinal de &Delta;<em>v</em>.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Toda especificação de equipamento de transporte na mineração traz aceleração, não velocidade. O freio retardador hidráulico de um caminhão fora de estrada é especificado pela desaceleração que garante em rampa carregada; a gaiola de um poço de mina é especificada pela aceleração de arranque que os trabalhadores suportam sem desconforto. A velocidade máxima diz o que o equipamento alcança; a aceleração diz o que ele consegue mudar.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Galileu Galilei foi o primeiro a tratar a mudança de velocidade como uma grandeza mensurável. Sem relógios precisos, usou planos inclinados para &ldquo;diluir&rdquo; a queda no tempo e mediu intervalos com um relógio de água. Descobriu que, na queda, o que permanece constante não é a velocidade, mas a taxa com que ela cresce &mdash; resultado publicado em 1638, nos <em>Discursos e Demonstrações Matemáticas sobre Duas Novas Ciências</em>. Foi a primeira vez que alguém mediu a &ldquo;mudança da mudança&rdquo;.</p>
     </div>
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Aceleração escalar média é a razão entre a variação de velocidade de um corpo e o intervalo de tempo em que ela ocorreu. Sua unidade no Sistema Internacional é o metro por segundo, por segundo &mdash; m/s². Lê-se assim: quantos metros por segundo de velocidade o corpo ganha (ou perde) a cada segundo. Como &Delta;<em>t</em> é sempre positivo, o sinal da aceleração é sempre o sinal de &Delta;<em>v</em>.</p>
-    </div>
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Toda especificação de equipamento de transporte na mineração traz aceleração, não velocidade. O freio retardador hidráulico de um caminhão fora de estrada é especificado pela desaceleração que garante em rampa carregada; a gaiola de um poço de mina é especificada pela aceleração de arranque que os trabalhadores suportam sem desconforto. A velocidade máxima diz o que o equipamento alcança; a aceleração diz o que ele consegue mudar.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Compare dois trajetos que você conhece bem: descer uma ladeira de Ouro Preto de bicicleta, ganhando velocidade aos poucos, e a arrancada do ônibus lotado que precisa entrar logo na avenida. Nos dois casos há um &Delta;<em>v</em> e um &Delta;<em>t</em> &mdash; e o &ldquo;tranco&rdquo; que o seu corpo sente é maior justamente onde a mesma mudança de velocidade acontece em menos tempo.</p>
     </div>
 
     <p><strong>Do conceito à fórmula.</strong> Prof.&nbsp;Felipe escreveu no quadro os números da própria van.</p>
@@ -1217,19 +1187,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; O acelerômetro do celular durante a descida: o pico que o corpo sentiu e a média não mostra.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Aceleração instantânea é o limite da aceleração média quando o intervalo de tempo tende a zero. Na prática, é a aceleração calculada sobre um intervalo tão curto que reduzi-lo mais não muda o resultado. É essa &mdash; e não a média &mdash; a grandeza que o corpo humano percebe, porque o que o corpo sente é a força necessária para mudar sua própria velocidade naquele momento.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Acelerômetros embarcados são item obrigatório na telemetria de frotas de mineração. Eles registram picos instantâneos de desaceleração que denunciam frenagem brusca, e é sobre esses picos &mdash; não sobre a média do ciclo &mdash; que atua a análise de risco. O mesmo sensor de três eixos que existe no celular do estudante existe, em versão industrial, no painel de um caminhão de 360 toneladas.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>A ideia de uma taxa &ldquo;no instante&rdquo; foi o problema central do século XVII e só se resolveu com o cálculo diferencial, desenvolvido de forma independente por Isaac Newton e Gottfried Leibniz. Newton chamava essas taxas de <em>fluxões</em> &mdash; literalmente, o quanto uma grandeza flui a cada momento. A aceleração instantânea foi a segunda fluxão da posição: a taxa da taxa. Foi essa ferramenta que permitiu passar da descrição de trajetórias à previsão delas.</p>
     </div>
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Aceleração instantânea é o limite da aceleração média quando o intervalo de tempo tende a zero. Na prática, é a aceleração calculada sobre um intervalo tão curto que reduzi-lo mais não muda o resultado. É essa &mdash; e não a média &mdash; a grandeza que o corpo humano percebe, porque o que o corpo sente é a força necessária para mudar sua própria velocidade naquele momento.</p>
-    </div>
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Acelerômetros embarcados são item obrigatório na telemetria de frotas de mineração. Eles registram picos instantâneos de desaceleração que denunciam frenagem brusca, e é sobre esses picos &mdash; não sobre a média do ciclo &mdash; que atua a análise de risco. O mesmo sensor de três eixos que existe no celular do estudante existe, em versão industrial, no painel de um caminhão de 360 toneladas.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>O acelerômetro deste tópico está no seu bolso. É ele que gira a tela do celular quando você deita o aparelho, conta os seus passos no aplicativo de caminhada e faz o carrinho do jogo virar quando você inclina o telefone. A cada centésimo de segundo, o sensor mede a aceleração daquele instante &mdash; exatamente a grandeza que o seu corpo percebe numa freada de ônibus.</p>
     </div>
 
     <p><strong>Encolhendo o intervalo.</strong> Prof.&nbsp;Felipe repetiu com a aceleração o exercício que a turma já conhecia da velocidade. Durante a freada de 4 segundos, ele pediu que calculassem a aceleração média em intervalos cada vez menores, todos centrados no instante mais forte da freada.</p>
@@ -1308,19 +1278,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; Os três trechos de um salto: acelerando, em velocidade limite e sob o paraquedas aberto.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Perto da superfície da Terra, todo corpo em queda sofre a mesma aceleração da gravidade, <strong><em>g</em> &asymp; 9,8 m/s²</strong>, dirigida para baixo. A queda livre é o caso ideal em que apenas a gravidade age. Na atmosfera real, porém, o ar oferece resistência, e essa resistência cresce com a velocidade: chega um momento em que ela equilibra o peso, a aceleração se anula e a velocidade para de crescer &mdash; é a <strong>velocidade limite</strong>, ou terminal.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>A queda livre é, na mineração, um cenário de risco e não de curiosidade. A NR-22 exige sistemas de retenção em poços e proteção contra queda de materiais em bancadas, precisamente porque a velocidade de um objeto em queda cresce cerca de 10 m/s a cada segundo: uma pedra que escapa de uma bancada de 20 metros chega ao piso a cerca de 70 km/h. É também por isso que os cabos de gaiola trabalham com coeficiente de segurança elevado: uma queda livre no poço não perdoa.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Até o século XVI, ensinava-se que corpos pesados caem mais depressa que leves &mdash; tese aristotélica que atravessou dois mil anos. Galileu argumentou o contrário e mostrou que, retirado o efeito do ar, todos os corpos caem com a mesma aceleração, independentemente da massa. A verificação mais espetacular veio em 1971, quando o astronauta David Scott soltou um martelo e uma pena na superfície da Lua, sem atmosfera, e os dois tocaram o solo juntos, diante das câmeras da Apollo 15.</p>
     </div>
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Perto da superfície da Terra, todo corpo em queda sofre a mesma aceleração da gravidade, <strong><em>g</em> &asymp; 9,8 m/s²</strong>, dirigida para baixo. A queda livre é o caso ideal em que apenas a gravidade age. Na atmosfera real, porém, o ar oferece resistência, e essa resistência cresce com a velocidade: chega um momento em que ela equilibra o peso, a aceleração se anula e a velocidade para de crescer &mdash; é a <strong>velocidade limite</strong>, ou terminal.</p>
-    </div>
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>A queda livre é, na mineração, um cenário de risco e não de curiosidade. A NR-22 exige sistemas de retenção em poços e proteção contra queda de materiais em bancadas, precisamente porque a velocidade de um objeto em queda cresce cerca de 10 m/s a cada segundo: uma pedra que escapa de uma bancada de 20 metros chega ao piso a cerca de 70 km/h. É também por isso que os cabos de gaiola trabalham com coeficiente de segurança elevado: uma queda livre no poço não perdoa.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>A velocidade limite explica algo que você vê em toda chuva: as gotas caem de mais de mil metros e não machucam ninguém. Sem a resistência do ar, chegariam ao chão na velocidade de um projétil; com ela, atingem a velocidade limite &mdash; da ordem de 20 km/h &mdash; ainda perto das nuvens, e é nesse ritmo constante e manso que tocam o seu guarda-chuva no caminho da escola.</p>
     </div>
 
     <p><strong>O primeiro trecho: a velocidade cresce.</strong> Ao saltar do avião, o paraquedista parte praticamente do repouso vertical. No primeiro segundo, ganha cerca de 10 m/s; no segundo, outros 10; e assim por diante &mdash; enquanto a resistência do ar ainda for pequena.</p>
@@ -1394,19 +1364,19 @@ para setembro de 2026.</div>
       <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; Painel triplo da mina: o freio retardador na rampa, a gaiola no poço e a centrífuga do laboratório.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Toda mudança de velocidade exige tempo e espaço, e os dois se relacionam com a aceleração de forma previsível. Conhecida a desaceleração máxima que um sistema de freio garante, é possível calcular exatamente a distância mínima em que um veículo consegue parar. Além disso, aceleração não é privilégio do movimento retilíneo: um corpo que gira com módulo de velocidade constante está acelerado, porque a direção da velocidade muda o tempo todo.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>O caminhão fora de estrada CAT 797F transporta cerca de 360 toneladas em rampas de 8% a 10%. Na descida, quem controla a velocidade não é o freio de serviço, e sim o <strong>retardador hidráulico</strong>, capaz de manter uma desaceleração da ordem de 1,2 m/s² sem superaquecer. O plano de tráfego da mina converte esse número em distância mínima entre veículos &mdash; e é essa conversão que separa um turno normal de um acidente grave.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Na Mina da Passagem, em Mariana, a gaiola do poço descia mais de cem metros movida por cabo de aço e máquina a vapor. A aceleração de arranque e a desaceleração de parada eram sentidas no corpo dos trabalhadores e ajustadas &ldquo;no ouvido&rdquo; pelo operador do guincho. Não havia medida: havia experiência. O rompimento de cabo &mdash; queda livre no poço &mdash; foi a principal causa de morte em minas de poço no Brasil até a regulamentação da NR-22, em 1978.</p>
     </div>
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Toda mudança de velocidade exige tempo e espaço, e os dois se relacionam com a aceleração de forma previsível. Conhecida a desaceleração máxima que um sistema de freio garante, é possível calcular exatamente a distância mínima em que um veículo consegue parar. Além disso, aceleração não é privilégio do movimento retilíneo: um corpo que gira com módulo de velocidade constante está acelerado, porque a direção da velocidade muda o tempo todo.</p>
-    </div>
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>O caminhão fora de estrada CAT 797F transporta cerca de 360 toneladas em rampas de 8% a 10%. Na descida, quem controla a velocidade não é o freio de serviço, e sim o <strong>retardador hidráulico</strong>, capaz de manter uma desaceleração da ordem de 1,2 m/s² sem superaquecer. O plano de tráfego da mina converte esse número em distância mínima entre veículos &mdash; e é essa conversão que separa um turno normal de um acidente grave.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>A conta da distância de frenagem vale para a sua bicicleta nas ladeiras de Ouro Preto: descer com o dobro da velocidade exige <em>quatro</em> vezes mais distância para parar, porque o <em>v</em> da equação está ao quadrado. É por isso que se freia antes da curva, nunca dentro dela &mdash; a mesma regra que o plano de tráfego impõe ao caminhão de 360 toneladas.</p>
     </div>
 
     <p><strong>Freios: da desaceleração à distância.</strong> Prof.&nbsp;Felipe trouxe o caso real da rampa.</p>
@@ -1684,7 +1654,7 @@ para setembro de 2026.</div>
 <div class="encerramento">
   <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
 </div>
-<div class="footer-line"><div class="fecho-marcas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T09 &middot; Primeira edição &middot; 2026</div>
+<div class="footer-line"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T09 &middot; Primeira edição &middot; 2026</div>
 
 <!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
 <script>
@@ -1823,21 +1793,33 @@ document.addEventListener('click', function(e) {
     figurasSidebar.classList.remove('open');
   }
 });
+var audioHint = document.getElementById('audioHint');
+if (audioHint) {
+  audioHint.addEventListener('click', function(e) {
+    e.stopPropagation();
+    tocSidebar.classList.remove('open');
+    creditosSidebar.classList.remove('open');
+    ineditismoSidebar.classList.remove('open');
+    figurasSidebar.classList.remove('open');
+    musicaSidebar.classList.add('open');
+  });
+}
 </script>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
-.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
 .aba-site-toggle:hover { color: #C8A84B; }
-.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
 .aba-site-painel.open { transform: translateX(0); }
-.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
-.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
 .aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
-/* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
-.musica-toggle { top: 128px !important; }
-.ineditismo-toggle { top: 210px !important; }
-.toc-toggle { top: 330px !important; }
-.creditos-toggle { top: 418px !important; }
+/* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08).
+   Vao vertical uniforme de 30px entre as abas (alturas medidas: 41/55/76/63/65). */
+.musica-toggle { top: 127px !important; }
+.ineditismo-toggle { top: 212px !important; }
+.toc-toggle { top: 318px !important; }
+.creditos-toggle { top: 411px !important; }
 .figuras-toggle, .figuras-sidebar { display: none !important; }
 /* Celular: a aba fica sobre o conteudo, porque em tela estreita o texto ocupa
    a largura toda e o trilho e `position: fixed` na borda esquerda. Abrir uma
@@ -1872,9 +1854,5 @@ document.addEventListener('click', function(e) {
   });
 })();
 </script>
-<!-- CONTADOR:INICIO -->
-<script src="../../contador-config.js"></script>
-<script src="../../acessos.js"></script>
-<!-- CONTADOR:FIM -->
 </body>
 </html>

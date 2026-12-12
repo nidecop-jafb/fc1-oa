@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>T02 · Sistema de Numeração de Base 12: dos Dedos ao GPS — Texto Temático v11</title>
 <style>
+  input, button, select, textarea { font-family: inherit; }
 /* ═══ DESIGN SYSTEM: BRUTALISMO CIENTIFICO ═══ */
 :root {
   --azul: oklch(0.65 0.22 45);
@@ -23,7 +24,7 @@
   --superficie: oklch(0.24 0.02 260);
   --fundo: oklch(0.12 0.02 260);
   --input-bg: oklch(0.2 0.02 260);
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Courier New', Courier, monospace;
   --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
   --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
   --fs-base: 1.15rem;
@@ -150,14 +151,14 @@ body {
 }
 .epigrafe blockquote {
   font-family: var(--serif); font-style: italic; font-size: 1.4rem;
-  line-height: 1.7; color: oklch(0.78 0 0); max-width: 540px; margin: 0 auto;
+  line-height: 1.7; color: oklch(0.78 0 0); max-width: 520px; margin: 0 auto;
 }
 [data-theme="light"] .epigrafe blockquote { color: oklch(0.35 0 0); }
-.epigrafe .autor { font-size: 0.9rem; color: var(--ouro); margin-top: 12px; font-style: normal; }
+.epigrafe .autor { font-size: 0.9rem; color: var(--verde); margin-top: 12px; font-style: normal; }
 .epigrafe .nota {
-  font-size: 0.8rem; color: var(--cinza); margin-top: 10px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-  font-style: normal; line-height: 1.6; text-align: left;
+  font-size: 0.8rem; color: var(--cinza); margin-top: 8px;
+  max-width: 480px; margin-left: auto; margin-right: auto;
+  font-style: normal;
 }
 
 /* ═══ ATO / TOPICO ═══ */
@@ -168,11 +169,16 @@ body {
   border-top: 2px solid var(--ouro-claro); margin-bottom: 24px;
 }
 
+.ato-subtitulo {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+  font-style: italic; color: var(--branco); margin-bottom: 20px;
+}
+
 .topico { margin-bottom: 36px; }
 .topico-titulo {
-  font-size: 1.5rem; font-weight: 700; color: var(--azul);
+  font-size: 1.5rem; font-weight: 700; color: var(--verde);
   margin-bottom: 16px; padding-bottom: 6px;
-  border-bottom: 1px solid var(--azul-bg);
+  border-bottom: 1px solid var(--verde-claro);
 }
 
 /* ═══ PARAGRAPHS ═══ */
@@ -186,21 +192,16 @@ p .citacao { font-style: italic; color: var(--azul-claro); }
 p strong { color: var(--branco); }
 [data-theme="light"] p strong { color: oklch(0.15 0 0); }
 
-/* ═══ CONTEXT AXES ═══ */
-.contextualizacao-titulo {
-  font-size: 1.05rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 1px; color: var(--cinza); margin: 24px 0 12px;
-}
-.contexto { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
-.contexto-label {
+/* ═══ CONTEXT AXES (padrao FE-T04) ═══ */
+.eixo { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
+.eixo-label {
   font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: 1px; margin-bottom: 4px; font-family: var(--font);
 }
-.ctx-historico .contexto-label { color: var(--ouro); }
-.ctx-cientifico .contexto-label { color: var(--azul); }
-.ctx-profissional .contexto-label { color: var(--verde); }
-.ctx-cotidiano .contexto-label { color: var(--verde); }
-.contexto p { font-size: 1.1rem; margin-bottom: 8px; }
+.eixo-tecnico .eixo-label { color: var(--ouro); }
+.eixo-historico .eixo-label { color: var(--verde); }
+.eixo-cotidiano .eixo-label { color: var(--azul); }
+.eixo p { font-size: 1.1rem; }
 
 /* ═══ EQUACAO ═══ */
 .equacao {
@@ -277,46 +278,24 @@ p strong { color: var(--branco); }
   font-weight: 700; color: var(--ouro); text-transform: uppercase; letter-spacing: 0.5px;
 }
 
-/* ═══ COVER / CAPA ═══ */
-.capa {
-  text-align: center; padding: 40px 20px 32px;
-  background: linear-gradient(180deg, oklch(0.10 0.02 260) 0%, var(--fundo) 100%);
-}
-[data-theme="light"] .capa {
-  background: linear-gradient(180deg, oklch(0.96 0.01 260) 0%, var(--fundo) 100%);
-}
-.capa-img {
-  width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto 20px;
-  border: 1px solid var(--cinza-borda);
-}
-.capa-label {
-  font-family: var(--font); font-size: 1.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 8px;
-}
-.capa-titulo {
-  font-family: var(--serif); font-size: 2.2rem; font-weight: 400;
-  color: var(--branco); line-height: 1.3; margin-bottom: 16px;
-  max-width: 520px; margin-left: auto; margin-right: auto;
-}
-.capa-disciplina {
-  font-family: var(--font); font-size: 2.5rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 4px; color: var(--ouro);
-  margin-bottom: 4px;
-}
-.capa-curso {
-  font-family: var(--font); font-size: 2.0rem; font-weight: 400;
-  text-transform: uppercase; letter-spacing: 3px; color: var(--cinza);
-  margin-bottom: 20px;
-}
-.capa-autores {
-  font-family: var(--font); font-size: 1.0rem; color: var(--cinza);
-  letter-spacing: 0.5px;
-}
-.capa-instituicao {
-  font-family: var(--font); font-size: 0.9rem; color: var(--cinza);
-  letter-spacing: 0.5px; margin-top: 12px;
-}
+/* ═══ COVER / CAPA (padrao FE-T04-TT-v5-digital) ═══ */
+.capa { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; background: linear-gradient(180deg, oklch(0.14 0.03 95) 0%, oklch(0.12 0.02 260) 100%); }
+[data-theme="light"] .capa { background: linear-gradient(180deg, oklch(0.93 0.03 95) 0%, var(--fundo) 100%); }
+.capa-disciplina { font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--ouro); margin-bottom: 6px; }
+.capa-curso { font-size: 1.8rem; letter-spacing: 1.5px; color: var(--cinza); margin-bottom: 24px; max-width: 680px; margin-left: auto; margin-right: auto; }
+.capa-img { max-width: 100%; margin: 0 auto 28px; border: 1px solid var(--cinza-borda); }
+.capa-img img { max-width: 100%; height: auto; display: block; }
+.capa-trilha { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--verde); margin-bottom: 8px; }
+.capa-titulo { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; font-style: italic; line-height: 1.25; color: var(--branco); margin-bottom: 28px; max-width: 540px; }
+.capa-autores { font-size: 1rem; color: var(--cinza); }
+.capa-autores strong { color: var(--texto); }
+.capa-inst { font-size: 1.0rem; color: var(--cinza); margin-top: 20px; letter-spacing: .5px; line-height: 1.5; max-width: 720px; margin-left: auto; margin-right: auto; }
+.capa-scroll { margin-top: 40px; font-size: .75rem; color: var(--cinza); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.audio-hint { max-width: 720px; margin: -40px auto 40px; padding: 6px 0; text-align: center; font-size: .88rem; line-height: 1.5; color: var(--cinza); cursor: pointer; }
+.audio-hint strong { color: var(--ouro); }
+.audio-hint:hover { color: var(--texto); }
+[data-theme="light"] .audio-hint { background: oklch(0.94 0.03 95); color: oklch(0.30 0 0); }
 
 /* ═══ CREDITOS / CIP SIDEBAR ═══ */
 .creditos-toggle {
@@ -653,14 +632,19 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
   .topico-titulo { font-size: 1.2rem; }
   .equacao-formula { font-size: 1.2rem; }
   .atividade { padding: 14px 16px; }
-  .capa-titulo { font-size: 1.5rem; }
-  .capa-img { max-width: 100%; }
+  .capa-disciplina { font-size: 1.2rem; }
+  .capa-curso { font-size: .85rem; }
+  .capa-trilha { font-size: .95rem; }
+  .capa-titulo { font-size: 2rem; }
+  .capa-img { max-width: 280px; margin: 0 auto; }
+  .audio-hint { margin-left: 32px; }
 }
 
 /* ═══ PRINT ═══ */
 @media print {
   body { background: white !important; color: #1A1A1A !important; padding-bottom: 0 !important; }
-  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa { display: none !important; }
+  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa-scroll, .audio-hint { display: none !important; }
+  .capa { min-height: auto !important; background: none !important; padding: 30px 20px !important; }
   .header { background: none !important; }
   .ato-titulo { color: #1F3864 !important; border-top-color: #CCC !important; }
   .topico-titulo { color: #8B6914 !important; border-bottom-color: #DDD !important; }
@@ -678,20 +662,11 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
 .musica-sidebar .musica-detail strong { color: var(--ouro); }
 .fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
 .fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 </style>
-<!-- CELULAR:INICIO --><style>
-@media (max-width: 560px) {
-  table { table-layout: fixed; width: 100% !important; max-width: 100%; min-width: 0 !important; }
-  table col { width: auto !important; }
-  th, td { overflow-wrap: anywhere; hyphens: auto; min-width: 0 !important; white-space: normal;
-           padding-left: 5px; padding-right: 5px; }
-  .tabela-rolagem, .quadro { overflow-x: visible; }
-  p, li, a, span, dd, dt, h1, h2, h3, h4, figcaption, blockquote { overflow-wrap: anywhere; }
-  .fase, .fase-oas, .oa-item { flex-wrap: wrap; min-width: 0; }
-  .campo-resultado { flex-wrap: wrap; }
-  .campo-resultado > .rot { flex: 1 1 100%; min-width: 0; }
-}
-</style><!-- CELULAR:FIM -->
 <!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
 @media screen {
 :root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
@@ -780,18 +755,18 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 <!-- FIGURAS SIDEBAR -->
 <aside class="figuras-sidebar" id="figurasSidebar">
   <div class="figuras-titulo">Índice de Figuras</div>
-  <p><span class="figura-num">Capa</span> &mdash; Largo do Coimbra em névoa &mdash; bancas de pedra-sabão sob tendas de lona, fachada barroca da Igreja São Francisco de Assis ao fundo</p>
-  <p><span class="figura-num">Figura 1</span> &mdash; Mão, feirinha, sino, bússola, GPS, igreja &mdash; cinco linguagens do número doze reunidas numa identidade visual</p>
-  <p><span class="figura-num">Figura 2</span> &mdash; Régua duodecimal na banca de Seu Geraldo &mdash; a ponte entre quatro milênios de contagem e o GPS no bolso</p>
-  <p><span class="figura-num">Figura 3</span> &mdash; Pedro desce a ladeira como quem segue o fio de uma história que ainda não conhece</p>
-  <p><span class="figura-num">Figura 4</span> &mdash; Falanges, dúzias e a régua do artesão &mdash; antes da escrita, o corpo já sabia contar até doze</p>
-  <p><span class="figura-num">Figura 5</span> &mdash; Sino, átomo e detonação &mdash; três relógios medem o mesmo segundo em escalas incomensuráveis</p>
-  <p><span class="figura-num">Figura 6</span> &mdash; Gorceix e a bússola &mdash; o ângulo que uniu a astronomia islâmica ao ferro de Minas Gerais</p>
-  <p><span class="figura-num">Figura 7</span> &mdash; Satélite, babilônio e celular &mdash; graus, minutos e segundos ainda falam a mesma língua há quatro mil anos</p>
-  <p><span class="figura-num">Figura 8</span> &mdash; Bússola na mão, galeria no mapa &mdash; o azimute é o endereço que nenhuma revolução conseguiu mudar</p>
-  <p><span class="figura-num">Figura 9</span> &mdash; Pedro guarda a esfera de pedra-sabão &mdash; doze reais pelo peso de quatro milênios de aritmética</p>
-  <p><span class="figura-num">Figura 10</span> &mdash; Cinco fios partem da base 12 &mdash; Matemática, Geologia, História, Língua Portuguesa, Segurança do Trabalho</p>
-  <p><span class="figura-num">Figura 11</span> &mdash; Mão, régua, sino, bússola, satélite &mdash; a mesma contagem que divide o palmo vibra do dedo ao acorde de Bach</p>
+  <p><span class="figura-num">Capa</span> &mdash; O Largo do Coimbra amanhece em névoa: as bancas de pedra-sabão esperam o dia, e a fachada de São Francisco guarda em pedra a medida de todos os séculos</p>
+  <p><span class="figura-num">Figura 1</span> &mdash; Mão, régua, sino, bússola e satélite num só emblema: cinco linguagens que o número doze aprendeu a falar</p>
+  <p><span class="figura-num">Figura 2</span> &mdash; A régua de Seu Geraldo repousa na banca: quatro milênios de contagem cabendo num palmo &mdash; e no GPS do bolso</p>
+  <p><span class="figura-num">Figura 3</span> &mdash; Pedro desce a ladeira na névoa: cada passo sobre a pedra segue o fio de uma história que ele ainda não sabe que já conhece</p>
+  <p><span class="figura-num">Figura 4</span> &mdash; Antes da escrita, o corpo já sabia contar: as falanges guardam o doze, e a régua do artesão apenas o copia</p>
+  <p><span class="figura-num">Figura 5</span> &mdash; Sino, átomo e detonador: três relógios batem o mesmo segundo &mdash; da torre barroca à oscilação do césio</p>
+  <p><span class="figura-num">Figura 6</span> &mdash; Gorceix e a bússola: o ângulo que atravessou a astronomia islâmica para medir o ferro de Minas</p>
+  <p><span class="figura-num">Figura 7</span> &mdash; O satélite fala babilônio: graus, minutos e segundos descem do céu à tela do celular, quatro mil anos depois</p>
+  <p><span class="figura-num">Figura 8</span> &mdash; Bússola na mão, galeria no mapa: o azimute é o endereço que nenhuma revolução conseguiu mudar</p>
+  <p><span class="figura-num">Figura 9</span> &mdash; Pedro guarda a esfera de pedra-sabão: doze reais pelo peso de quatro milênios de aritmética</p>
+  <p><span class="figura-num">Figura 10</span> &mdash; Cinco fios partem da base 12: Matemática, Geologia, História, Língua Portuguesa e Segurança do Trabalho puxam a mesma linha</p>
+  <p><span class="figura-num">Figura 11</span> &mdash; Do dedo ao acorde: a mesma contagem que divide o palmo divide a oitava &mdash; e vibra num prelúdio de Bach</p>
 </aside>
 
 <!-- MUSICA SIDEBAR -->
@@ -928,29 +903,18 @@ para setembro de 2026.</div>
       <circle cx="60" cy="110" r="4"/>
     </g>
   </svg></div>
-  <div class="capa-disciplina">Física Conceitual</div>
-  <div class="capa-curso">Curso Técnico em Mineração</div>
-  <img class="capa-img" src="../_imagens/_web/T02-IT-00.jpg" alt="Largo do Coimbra em Ouro Preto — bancas de pedra-sabão sob tendas de lona, fachada barroca da Igreja São Francisco de Assis ao fundo">
-  <div class="capa-label">Trilha de Aprendizagem 02</div>
+  <div class="capa-disciplina">Física Aplicada à Mineração</div>
+  <div class="capa-curso">Física Conceitual 1 - Curso Técnico em Mineração Integrado ao Ensino Médio</div>
+  <div class="capa-img"><img src="../_imagens/_web/T02-IT-00.jpg" alt="Largo do Coimbra em Ouro Preto — bancas de pedra-sabão sob tendas de lona, fachada barroca da Igreja São Francisco de Assis ao fundo"></div>
+  <div class="capa-trilha">Trilha de Aprendizagem T02</div>
   <div class="capa-titulo">Sistema de Numeração<br>de Base 12: dos Dedos ao GPS</div>
-  <div class="capa-autores">Julio Azevedo e Felipe Beato</div>
-  <div class="capa-instituicao">IFMG &mdash; Campus Ouro Preto</div>
+  <div class="capa-autores"><strong>Julio Azevedo</strong> &middot; <strong>Felipe Beato</strong></div>
+  <div class="capa-inst">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T02 &middot; Primeira edição &middot; 2026</div>
+  <div class="capa-scroll">&#x25BC; role para ler</div>
 </div>
 
-<!-- ═══════════════════ HEADER ═══════════════════ -->
-<header class="header">
-  <div class="header-inner">
-    <h1><span class="trilha-code">T02</span> &middot; Sistema de Numeração de Base 12: dos Dedos ao GPS</h1>
-    <span class="badge">Texto Temático (TT)</span>
-  </div>
-  <div class="header-sub">Pré-Aula &middot; ~30 min de leitura</div>
-</header>
-
-<!-- Figura 1 — IT-11 -->
-<figure class="figura">
-  <img class="figura-img" style="border:none" src="../_imagens/_web/T02-IT-11-v11.png" alt="Identidade visual da T02 — mão com falanges, régua duodecimal, sino, bússola, GPS, Igreja São Francisco" loading="lazy">
-  <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; Mão, feirinha, sino, bússola, GPS, igreja &mdash; cinco linguagens do número doze reunidas numa identidade visual</figcaption>
-</figure>
+<!-- AUDIO HINT -->
+<div class="audio-hint" id="audioHint" role="button" tabindex="0">&#9834; <em>Leia ouvindo</em> &mdash; clique aqui ou na aba <strong>MÚSICA</strong> e conheça a recomendação de Piazzi.</div>
 
 <div class="conteudo">
 
@@ -960,6 +924,12 @@ para setembro de 2026.</div>
   <div class="autor">&mdash; Galileu Galilei (1564&ndash;1642), atribuído, séc. XVII</div>
   <div class="nota"><strong>Galileu Galilei</strong> (1564&ndash;1642). Matemático, físico e astrônomo italiano, considerado o pai da física moderna e da astronomia observacional. Suas contribuições incluem a descrição matemática do movimento dos corpos, a lei da queda dos graves e o aperfeiçoamento do telescópio. A frase é amplamente atribuída a Galileu &mdash; embora a formulação exata não figure em nenhuma obra conhecida &mdash; e sintetiza o espírito do método científico que ele inaugurou.</div>
 </div>
+
+<!-- Figura 1 — IT-11 -->
+<figure class="figura">
+  <img class="figura-img" style="border:none" src="../_imagens/_web/T02-IT-11-v11.png" alt="Identidade visual da T02 — mão com falanges, régua duodecimal, sino, bússola, GPS, Igreja São Francisco" loading="lazy">
+  <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; Mão, régua, sino, bússola e satélite num só emblema: cinco linguagens que o número doze aprendeu a falar.</figcaption>
+</figure>
 
 <!-- ═══════════════════ ATO I ═══════════════════ -->
 <div class="ato" id="ato-i">
@@ -1026,7 +996,7 @@ para setembro de 2026.</div>
   <!-- Figura 2 — IT-02 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T02-IT-02-v11.jpg" alt="Pedro, Prof. Felipe e régua duodecimal de Seu Geraldo na banca do Largo do Coimbra; GPS com DMS sobre a banca" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; Régua duodecimal na banca de Seu Geraldo &mdash; a ponte entre quatro milênios de contagem e o GPS no bolso.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; A régua de Seu Geraldo repousa na banca: quatro milênios de contagem cabendo num palmo &mdash; e no GPS do bolso.</figcaption>
   </figure>
 
   <!-- EXPLORE -->
@@ -1036,7 +1006,7 @@ para setembro de 2026.</div>
     <!-- Figura 3 — IT-01 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T02-IT-01.jpg" alt="Pedro descendo a Rua Cláudio Manoel até a Feirinha do Largo do Coimbra numa manhã de névoa" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; Pedro desce a ladeira como quem segue o fio de uma história que ainda não conhece.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; Pedro desce a ladeira na névoa: cada passo sobre a pedra segue o fio de uma história que ele ainda não sabe que já conhece.</figcaption>
     </figure>
 
     <p>A cena acima acontece num lugar real: a Feira de Pedra-Sabão do Largo do Coimbra existe em Ouro Preto desde 1995 (oficializada em 1999), com mais de cinquenta bancas de artesanato em pedra-sabão dispostas em frente à Igreja São Francisco de Assis &mdash; a obra-prima de Aleijadinho, datada de 1766&ndash;1810.</p>
@@ -1051,6 +1021,7 @@ para setembro de 2026.</div>
 <!-- ═══════════════════ ATO II ═══════════════════ -->
 <div class="ato" id="ato-ii">
   <div class="ato-titulo">Ato II &mdash; O Desenvolvimento</div>
+  <div class="ato-subtitulo">Cinco tópicos, um número</div>
 
   <!-- ═══ TOPICO 1 ═══ -->
   <div class="topico" id="topico-1">
@@ -1061,24 +1032,22 @@ para setembro de 2026.</div>
     <!-- Figura 4 — IT-03 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T02-IT-03-v11.jpg" alt="Mãos com falanges numeradas de 1 a 12 e régua artesanal de 12 divisões por segmento" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; Falanges, dúzias e a régua do artesão &mdash; antes da escrita, o corpo já sabia contar até doze.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; Antes da escrita, o corpo já sabia contar: as falanges guardam o doze, e a régua do artesão apenas o copia.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Um sistema de numeração posicional é aquele em que o valor de um dígito depende de sua posição na escrita do número. A base define quantos símbolos distintos o sistema utiliza antes de &ldquo;virar uma casa&rdquo;: na base 10, temos os dígitos 0&ndash;9; na base 12, precisamos de doze símbolos. A principal vantagem matemática do 12 sobre o 10 está em seus divisores: 12 é divisível por 1, 2, 3, 4, 6 e 12 &mdash; seis divisores exatos. O número 10 possui apenas quatro: 1, 2, 5 e 10. Isso torna as frações em base 12 muito mais precisas.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Na mineração, divisões exatas importam. Ciclos de 12 turnos podem ser divididos em dois grupos de 6, três de 4, quatro de 3 ou seis de 2 &mdash; sem sobra em nenhum caso. O técnico em mineração encontra o sistema duodecimal também nos equipamentos importados: diâmetro de tubulações e hastes de perfuratriz são especificados em polegadas, unidade subdividida em frações duodecimais. Um técnico que não domina a lógica do 12 perde precisão na interpretação de especificações de campo.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Muito antes de existirem algarismos ou calculadoras, os povos da Mesopotâmia &mdash; sumérios e babilônios &mdash; já contavam em base 12 usando as falanges da mão. O método é elegante: com o polegar da mão direita, contam-se as três falanges (proximal, média e distal) de cada um dos quatro dedos restantes, totalizando doze posições distintas. Com a outra mão, levantavam um dedo para cada dúzia completada &mdash; permitindo contar até 60 sem nenhum instrumento externo. Essa técnica está registrada em tábuas de argila datadas de aproximadamente 3 000 a.C. Em Ouro Preto, artesãos de pedra-sabão como Seu Geraldo, da Feirinha do Largo do Coimbra, herdaram essa tradição pelos cânones de medição ibérica trazidos pelos colonizadores portugueses no século XVIII.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Um sistema de numeração posicional é aquele em que o valor de um dígito depende de sua posição na escrita do número. A base define quantos símbolos distintos o sistema utiliza antes de &ldquo;virar uma casa&rdquo;: na base 10, temos os dígitos 0&ndash;9; na base 12, precisamos de doze símbolos. A principal vantagem matemática do 12 sobre o 10 está em seus divisores: 12 é divisível por 1, 2, 3, 4, 6 e 12 &mdash; seis divisores exatos. O número 10 possui apenas quatro: 1, 2, 5 e 10. Isso torna as frações em base 12 muito mais precisas.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Na mineração, divisões exatas importam. Ciclos de 12 turnos podem ser divididos em dois grupos de 6, três de 4, quatro de 3 ou seis de 2 &mdash; sem sobra em nenhum caso. O técnico em mineração encontra o sistema duodecimal também nos equipamentos importados: diâmetro de tubulações e hastes de perfuratriz são especificados em polegadas, unidade subdividida em frações duodecimais. Um técnico que não domina a lógica do 12 perde precisão na interpretação de especificações de campo.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>A dúzia mora na sua cozinha: os ovos vêm em caixas de 12 porque uma dúzia se divide em metades, terços e quartos sem quebrar nenhum ovo. E quando a pizza chega cortada em 12 fatias, dá para dividir entre 2, 3, 4 ou 6 amigos sem briga &mdash; tente fazer isso com 10 fatias. Você negocia em base 12 toda vez que reparte alguma coisa.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>Uma Mão Conta, Outra Registra</strong></p>
@@ -1135,24 +1104,22 @@ para setembro de 2026.</div>
     <!-- Figura 5 — IT-04 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T02-IT-04-v11.jpg" alt="Torre do Pilar com mostrador de relógio, visor de relógio atômico Cs-133, diagrama de retardos de detonação" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; Sino, átomo e detonação &mdash; três relógios medem o mesmo segundo em escalas incomensuráveis.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; Sino, átomo e detonador: três relógios batem o mesmo segundo &mdash; da torre barroca à oscilação do césio.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>No Sistema Internacional de Unidades (SI), a unidade de tempo é o <strong>segundo (s)</strong>, definido como a duração de exatamente 9 192 631 770 oscilações da radiação emitida na transição hiperfina do estado fundamental do átomo de césio-133. A Terra leva 86 400 s para completar uma rotação em relação ao Sol (1 dia solar médio), pois 1 dia = 24 horas &times; 60 min/hora &times; 60 s/min = 86 400 s.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Na mineração, o tempo é recurso e risco simultaneamente. O controle de &ldquo;horas-homem trabalhadas&rdquo; (HHT) é a base do cálculo da Taxa de Frequência de Acidentes (TFA), exigida pela NR-22. Em operações de desmonte com explosivos, o retardo de milissegundos entre cargas sequenciais determina a direção e a fragmentação do bloco de rocha: um erro de 100 ms pode transformar um desmonte controlado em projeção de fragmentos sobre a equipe de campo.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Os relógios mecânicos de escapamento chegaram às torres das igrejas de Minas Gerais no século XVIII. As torres da Igreja de Nossa Senhora do Carmo e da Basílica de Nossa Senhora do Pilar, em Ouro Preto, tinham relógios que organizavam a vida da cidade colonial desde a madrugada &mdash; as horas canonicais ditavam os turnos nas minas, a abertura dos mercados e o horário das missas. Em 1967, a 13.ª Conferência Geral de Pesos e Medidas redefiniu o segundo com base nas oscilações do átomo de césio-133.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>No Sistema Internacional de Unidades (SI), a unidade de tempo é o <strong>segundo (s)</strong>, definido como a duração de exatamente 9 192 631 770 oscilações da radiação emitida na transição hiperfina do estado fundamental do átomo de césio-133. A Terra leva 86 400 s para completar uma rotação em relação ao Sol (1 dia solar médio), pois 1 dia = 24 horas &times; 60 min/hora &times; 60 s/min = 86 400 s.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Na mineração, o tempo é recurso e risco simultaneamente. O controle de &ldquo;horas-homem trabalhadas&rdquo; (HHT) é a base do cálculo da Taxa de Frequência de Acidentes (TFA), exigida pela NR-22. Em operações de desmonte com explosivos, o retardo de milissegundos entre cargas sequenciais determina a direção e a fragmentação do bloco de rocha: um erro de 100 ms pode transformar um desmonte controlado em projeção de fragmentos sobre a equipe de campo.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>O despertador do seu celular toca às 6h30 porque o dia inteiro da sua vida roda em base 60: aulas de 50 minutos, intervalo de 15, o ônibus que passa &ldquo;de 20 em 20&rdquo;. Quando você fala &ldquo;meia hora&rdquo; ou &ldquo;um quarto de hora&rdquo;, está dividindo 60 em frações exatas &mdash; a mesma aritmética babilônica que marca o cronômetro dos seus treinos e a contagem regressiva dos seus jogos.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>O Sino do Pilar e o Átomo de Césio</strong></p>
@@ -1210,24 +1177,22 @@ para setembro de 2026.</div>
     <!-- Figura 6 — IT-05 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T02-IT-05-v11.jpg" alt="Gorceix com teodolito, bússola Brunton aberta, diagrama de erro angular em galeria subterrânea" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; Gorceix e a bússola &mdash; o ângulo que uniu a astronomia islâmica ao ferro de Minas Gerais.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; Gorceix e a bússola: o ângulo que atravessou a astronomia islâmica para medir o ferro de Minas.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>Um ângulo plano mede a abertura entre dois semiplanos que compartilham uma aresta comum. O SI adota o <strong>radiano (rad)</strong> como unidade oficial: 1 radiano é o ângulo central que subtende um arco de comprimento igual ao raio da circunferência. Uma volta completa equivale a 2&pi; radianos = 360°. Para um ângulo de 1° em uma galeria de 300 m, o desvio lateral é: desvio = 300 &times; tan(1°) &asymp; 300 &times; 0,01746 &asymp; <strong>5,2 m</strong>.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>Todo levantamento topográfico de uma mina começa com medições angulares. O técnico em mineração usa o teodolito eletrônico (estação total) para medir ângulos horizontais e verticais com precisão de segundos de arco. A NR-22 exige que as plantas de lavra sejam orientadas em relação ao Norte geográfico com indicação explícita das direções das galerias em graus.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>Os engenheiros coloniais que projetaram as igrejas barrocas de Ouro Preto no século XVIII usavam astrolábios e bússolas calibradas nessa divisão para orientar galerias e eixos dos templos. Henri Gorceix, engenheiro e astrônomo francês, fundou a Escola de Minas de Ouro Preto em 1876 com teodolitos alemães fabricados em Jena que permitiram os primeiros levantamentos topográficos sistemáticos do Quadrilátero Ferrífero.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>Um ângulo plano mede a abertura entre dois semiplanos que compartilham uma aresta comum. O SI adota o <strong>radiano (rad)</strong> como unidade oficial: 1 radiano é o ângulo central que subtende um arco de comprimento igual ao raio da circunferência. Uma volta completa equivale a 2&pi; radianos = 360°. Para um ângulo de 1° em uma galeria de 300 m, o desvio lateral é: desvio = 300 &times; tan(1°) &asymp; 300 &times; 0,01746 &asymp; <strong>5,2 m</strong>.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>Todo levantamento topográfico de uma mina começa com medições angulares. O técnico em mineração usa o teodolito eletrônico (estação total) para medir ângulos horizontais e verticais com precisão de segundos de arco. A NR-22 exige que as plantas de lavra sejam orientadas em relação ao Norte geográfico com indicação explícita das direções das galerias em graus.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Você fala em graus sem perceber: a manobra de 360° no skate, o giro de 180° que muda o rumo de uma conversa, o transferidor na aula de Matemática. Até a ladeira que você desce para a escola tem inclinação medida em graus &mdash; e é ela que decide se o freio da bicicleta segura ou não.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>O Instrumento que Gorceix Trouxe</strong></p>
@@ -1278,24 +1243,22 @@ para setembro de 2026.</div>
     <!-- Figura 7 — IT-06 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T02-IT-06-v11.jpg" alt="Técnico com GNSS-RTK em platô de lavra, diagrama de trilateração GPS, Google Earth com coordenadas DMS" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; Satélite, babilônio e celular &mdash; graus, minutos e segundos ainda falam a mesma língua há quatro mil anos.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; O satélite fala babilônio: graus, minutos e segundos descem do céu à tela do celular, quatro mil anos depois.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>O receptor calcula a diferença de tempo entre a emissão e a recepção e multiplica pela velocidade da luz no vácuo &mdash; <strong>c = 299 792 458 m/s</strong> &mdash; para obter a distância ao satélite. Com quatro satélites simultâneos, o receptor resolve um sistema de quatro equações e determina latitude, longitude e altitude. A precisão padrão do GPS civil é de &plusmn;3 m a &plusmn;5 m; com correção diferencial GNSS-RTK, atinge &plusmn;1 cm.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>O técnico em mineração usa GPS de alta precisão para marcar a posição de furos de sondagem, cristas de talude e estruturas de contenção. A ANM exige o georreferenciamento GPS de todas as frentes de lavra ativas. Um erro de conversão entre DMS e DD pode deslocar um ponto registrado em dezenas de metros, comprometendo o licenciamento ambiental.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>O GPS foi desenvolvido pelo Departamento de Defesa dos Estados Unidos a partir de 1973. No Brasil, a Agência Nacional de Mineração (ANM) passou a exigir o georreferenciamento GPS de todas as áreas licenciadas a partir dos anos 2000. O Google Earth foi lançado em 2005 e democratizou o acesso às imagens de satélite em alta resolução.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>O receptor calcula a diferença de tempo entre a emissão e a recepção e multiplica pela velocidade da luz no vácuo &mdash; <strong>c = 299 792 458 m/s</strong> &mdash; para obter a distância ao satélite. Com quatro satélites simultâneos, o receptor resolve um sistema de quatro equações e determina latitude, longitude e altitude. A precisão padrão do GPS civil é de &plusmn;3 m a &plusmn;5 m; com correção diferencial GNSS-RTK, atinge &plusmn;1 cm.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>O técnico em mineração usa GPS de alta precisão para marcar a posição de furos de sondagem, cristas de talude e estruturas de contenção. A ANM exige o georreferenciamento GPS de todas as frentes de lavra ativas. Um erro de conversão entre DMS e DD pode deslocar um ponto registrado em dezenas de metros, comprometendo o licenciamento ambiental.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>Toda vez que você compartilha a localização no WhatsApp, chama um carro por aplicativo ou acompanha o ônibus se aproximando no mapa, quatro satélites estão resolvendo equações para o seu celular. E as coordenadas que aparecem na tela &mdash; graus, minutos, segundos &mdash; são a mesma linguagem babilônica de quatro mil anos atrás, agora falada pelo bolso do seu casaco.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>Do Babilônico ao Satélite &mdash; Em Graus, Minutos e Segundos</strong></p>
@@ -1349,24 +1312,22 @@ para setembro de 2026.</div>
     <!-- Figura 8 — IT-07 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T02-IT-07-v11.jpg" alt="Técnico com bússola Brunton em frente de lavra, mapa topográfico com azimutes anotados" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; Bússola na mão, galeria no mapa &mdash; o azimute é o endereço que nenhuma revolução conseguiu mudar.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; Bússola na mão, galeria no mapa: o azimute é o endereço que nenhuma revolução conseguiu mudar.</figcaption>
     </figure>
 
-    <div class="contextualizacao-titulo">Contextualização Tripla</div>
+    <p>O <strong>azimute</strong> é um ângulo medido no plano horizontal, a partir do Norte geográfico (ou magnético), no sentido horário, variando de 0° a 360°. O <strong>rumo</strong> (<em>bearing</em>) expressa a mesma direção como ângulo de 0° a 90° em relação ao Norte ou ao Sul, com indicação do quadrante (N, S, E, W). O <strong>contra-azimute</strong> é o azimute oposto: se o técnico segue em azimute &alpha;, o retorno exige &alpha; &plusmn; 180°.</p>
 
-    <div class="contexto ctx-historico">
-      <div class="contexto-label">Contexto histórico</div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico &mdash; Mineração</div>
+      <p>O técnico em mineração usa azimutes para descrever a orientação de galerias subterrâneas, eixos de britagem, canais de drenagem e rampas de acesso. A NR-22 exige que toda planta de lavra indique as direções principais a partir do Norte geográfico. Na navegação de <em>haul trucks</em> autônomos, os algoritmos de rota computam azimutes contínuos para calcular trajetórias de mínima distância.</p>
+    </div>
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural &mdash; Ouro Preto</div>
       <p>O conceito de azimute como ângulo orientado para o Norte data dos astrônomos islâmicos medievais, que o adotaram para determinar a direção de Meca a partir de qualquer ponto do globo. A navegação oceânica europeia universalizou os azimutes e rumos náuticos a partir do século XV, e essa tradição migrou diretamente para a cartografia e a mineração modernas.</p>
     </div>
-
-    <div class="contexto ctx-cientifico">
-      <div class="contexto-label">Contexto científico</div>
-      <p>O <strong>azimute</strong> é um ângulo medido no plano horizontal, a partir do Norte geográfico (ou magnético), no sentido horário, variando de 0° a 360°. O <strong>rumo</strong> (<em>bearing</em>) expressa a mesma direção como ângulo de 0° a 90° em relação ao Norte ou ao Sul, com indicação do quadrante (N, S, E, W). O <strong>contra-azimute</strong> é o azimute oposto: se o técnico segue em azimute &alpha;, o retorno exige &alpha; &plusmn; 180°.</p>
-    </div>
-
-    <div class="contexto ctx-profissional">
-      <div class="contexto-label">Contexto profissional</div>
-      <p>O técnico em mineração usa azimutes para descrever a orientação de galerias subterrâneas, eixos de britagem, canais de drenagem e rampas de acesso. A NR-22 exige que toda planta de lavra indique as direções principais a partir do Norte geográfico. Na navegação de <em>haul trucks</em> autônomos, os algoritmos de rota computam azimutes contínuos para calcular trajetórias de mínima distância.</p>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano &mdash; Você, 15&ndash;16 anos</div>
+      <p>A bússola já está no seu bolso: abra o aplicativo de mapas e a seta azul mostra para onde você está virado &mdash; isso é o seu azimute. É ele que gira o mapa quando você sai do ônibus num lugar desconhecido e procura o caminho da escola, e é ele que orienta a seta dos seus jogos de celular. Saber voltar é somar 180°: o contra-azimute funciona igual na galeria da mina e na rua de casa.</p>
     </div>
 
     <p style="margin-top:20px;"><strong>Bússola na Mão, Galeria no Mapa</strong></p>
@@ -1425,7 +1386,7 @@ para setembro de 2026.</div>
   <!-- Figura 9 — IT-08 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T02-IT-08-v11.jpg" alt="Pedro com esfera de pedra-sabão na mão, Prof. Felipe se afastando, Igreja São Francisco ao fundo" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 9</span> &mdash; Pedro guarda a esfera de pedra-sabão &mdash; doze reais pelo peso de quatro milênios de aritmética.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 9</span> &mdash; Pedro guarda a esfera de pedra-sabão: doze reais pelo peso de quatro milênios de aritmética.</figcaption>
   </figure>
 
   <p>Pedro contou instintivamente &mdash; um velho hábito &mdash; e parou no doze. Olhou para Seu Geraldo, que havia acabado de polir uma pequena esfera de pedra-sabão. Verde-acinzentada, fria ao toque, com a superfície tão lisa que refletia a luz difusa do largo.</p>
@@ -1473,7 +1434,7 @@ para setembro de 2026.</div>
     <!-- Figura 10 — IT-09 -->
     <figure class="figura">
       <img class="figura-img" src="../_imagens/_web/T02-IT-09-v11.jpg" alt="Mapa de conexões disciplinares da Base 12 — estrela com 5 pontas conectando disciplinas" loading="lazy">
-      <figcaption class="figura-legenda"><span class="figura-num">Figura 10</span> &mdash; Cinco fios partem da base 12 &mdash; Matemática, Geologia, História, Língua Portuguesa, Segurança do Trabalho.</figcaption>
+      <figcaption class="figura-legenda"><span class="figura-num">Figura 10</span> &mdash; Cinco fios partem da base 12: Matemática, Geologia, História, Língua Portuguesa e Segurança do Trabalho puxam a mesma linha.</figcaption>
     </figure>
 
     <table class="c5-tabela">
@@ -1606,7 +1567,7 @@ para setembro de 2026.</div>
   <!-- Figura 11 — IT-10 -->
   <figure class="figura">
     <img class="figura-img" src="../_imagens/_web/T02-IT-10-v11.jpg" alt="Identidade visual T02 — mão com falanges, régua, sino, bússola, GPS, Igreja São Francisco" loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 11</span> &mdash; Mão, régua, sino, bússola, satélite &mdash; a mesma contagem que divide o palmo vibra do dedo ao acorde de Bach.</figcaption>
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 11</span> &mdash; Do dedo ao acorde: a mesma contagem que divide o palmo divide a oitava &mdash; e vibra num prelúdio de Bach.</figcaption>
   </figure>
 
   <p style="margin-top:20px;">A base 12 não mora apenas nos relógios e nas bússolas &mdash; ela vibra em cada acorde. A escala cromática ocidental divide a oitava musical em 12 semitons iguais, e essa divisão não é arbitrária: resulta de séculos de experimentação entre artesãos de órgãos, matemáticos e músicos. O fator multiplicativo entre semitons consecutivos é &sup1;&sup2;&radic;2 &asymp; 1,0595 &mdash; uma raiz duodécima, a mesma estrutura matemática que Pedro encontrou nas falanges de Seu Geraldo.</p>
@@ -1648,7 +1609,7 @@ para setembro de 2026.</div>
 <div class="encerramento">
   <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
 </div>
-<div class="footer-line"><div class="fecho-marcas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T02 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
+<div class="footer-line"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T02 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
 
 <!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
 <script>
@@ -1787,15 +1748,26 @@ document.addEventListener('click', function(e) {
     figurasSidebar.classList.remove('open');
   }
 });
+var audioHint = document.getElementById('audioHint');
+if (audioHint) {
+  audioHint.addEventListener('click', function(e) {
+    e.stopPropagation();
+    tocSidebar.classList.remove('open');
+    creditosSidebar.classList.remove('open');
+    ineditismoSidebar.classList.remove('open');
+    figurasSidebar.classList.remove('open');
+    musicaSidebar.classList.add('open');
+  });
+}
 </script>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
-.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
 .aba-site-toggle:hover { color: #C8A84B; }
-.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
 .aba-site-painel.open { transform: translateX(0); }
-.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
-.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
 .aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
 /* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
 .musica-toggle { top: 128px !important; }
