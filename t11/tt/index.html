@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T11 · Principais Forças da Mecânica Clássica — Texto Temático v3</title>
+<style>
+  input, button, select, textarea { font-family: inherit; }
+/* ═══ DESIGN SYSTEM: BRUTALISMO CIENTIFICO ═══ */
+:root {
+  --azul: oklch(0.65 0.22 45);
+  --azul-claro: oklch(0.72 0.19 45);
+  --azul-bg: oklch(0.28 0.05 45);
+  --ouro: oklch(0.85 0.18 95);
+  --ouro-claro: oklch(0.25 0.04 95);
+  --verde: oklch(0.7 0.15 150);
+  --verde-claro: oklch(0.25 0.04 150);
+  --erro: oklch(0.6 0.22 25);
+  --cinza: oklch(0.55 0.02 260);
+  --cinza-claro: oklch(0.18 0.02 260);
+  --cinza-borda: oklch(0.38 0.02 260);
+  --texto: oklch(0.93 0 0);
+  --branco: oklch(0.93 0 0);
+  --superficie: oklch(0.24 0.02 260);
+  --fundo: oklch(0.12 0.02 260);
+  --input-bg: oklch(0.2 0.02 260);
+  --font: 'Courier New', Courier, monospace;
+  --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
+  --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
+  --fs-base: 1.15rem;
+}
+
+/* ═══ LIGHT THEME ═══ */
+[data-theme="light"] {
+  --azul: oklch(0.50 0.22 45);
+  --azul-claro: oklch(0.55 0.19 45);
+  --azul-bg: oklch(0.90 0.03 45);
+  --ouro: oklch(0.55 0.18 95);
+  --ouro-claro: oklch(0.90 0.04 95);
+  --verde: oklch(0.45 0.15 150);
+  --verde-claro: oklch(0.92 0.03 150);
+  --erro: oklch(0.50 0.22 25);
+  --cinza: oklch(0.50 0.02 260);
+  --cinza-claro: oklch(0.92 0.02 260);
+  --cinza-borda: oklch(0.75 0.02 260);
+  --texto: oklch(0.20 0 0);
+  --branco: oklch(0.20 0 0);
+  --superficie: oklch(0.95 0.01 260);
+  --fundo: oklch(0.98 0.005 260);
+  --input-bg: oklch(0.93 0.01 260);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.8;
+  min-height: 100vh;
+  padding-bottom: 40px;
+  border-radius: 0;
+}
+
+/* ═══ PROGRESS BAR ═══ */
+.progress-top { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 1000; background: oklch(0.2 0.02 260); }
+[data-theme="light"] .progress-top { background: oklch(0.88 0.02 260); }
+.progress-top .bar { height: 100%; background: var(--ouro); width: 0%; transition: width 0.1s; }
+
+/* ═══ TOOLBAR (font size + theme) ═══ */
+.toolbar {
+  position: fixed; top: 3px; right: 0; z-index: 999;
+  display: flex; gap: 2px; padding: 6px 10px;
+  background: var(--superficie); border-bottom: 1px solid var(--cinza-borda); border-left: 1px solid var(--cinza-borda);
+}
+.toolbar button {
+  background: none; border: 1px solid var(--cinza-borda); color: var(--cinza);
+  font-family: var(--font); font-size: 0.75rem; padding: 4px 8px; cursor: pointer;
+  border-radius: 0; transition: color 0.15s, border-color 0.15s;
+}
+.toolbar button:hover { color: var(--texto); border-color: var(--texto); }
+.toolbar button.active { color: var(--ouro); border-color: var(--ouro); }
+
+/* ═══ TOC SIDEBAR ═══ */
+.toc-toggle {
+  position: fixed; top: 275px; left: 0; z-index: 998;
+  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
+  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
+  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
+  transition: color 0.15s;
+}
+.toc-toggle:hover { color: var(--ouro); }
+
+.toc-sidebar {
+  position: fixed; top: 60px; left: 0; z-index: 997;
+  width: 280px; max-height: calc(100vh - 80px); overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
+  padding: 20px 16px 20px 40px; transform: translateX(-100%); transition: transform 0.25s;
+}
+.toc-sidebar.open { transform: translateX(0); }
+.toc-sidebar h3 {
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--cinza); margin-bottom: 12px;
+}
+.toc-sidebar a {
+  display: block; padding: 6px 0; font-size: 0.85rem; color: oklch(0.75 0 0);
+  text-decoration: none; border-bottom: 1px solid oklch(0.22 0.02 260);
+  transition: color 0.15s;
+}
+[data-theme="light"] .toc-sidebar a { border-bottom-color: oklch(0.90 0.02 260); }
+.toc-sidebar a:hover { color: var(--ouro); }
+.toc-sidebar a.toc-ato { font-weight: 700; color: var(--azul); font-size: 0.9rem; }
+.toc-sidebar a.toc-topico { padding-left: 16px; font-size: 0.8rem; }
+.toc-sidebar a.toc-extra { font-style: italic; color: var(--cinza); font-size: 0.8rem; }
+
+/* ═══ HEADER ═══ */
+.header {
+  background: linear-gradient(180deg, oklch(0.14 0.03 45) 0%, var(--fundo) 100%);
+  padding: 48px 20px 24px; text-align: center;
+}
+[data-theme="light"] .header {
+  background: linear-gradient(180deg, oklch(0.95 0.02 45) 0%, var(--fundo) 100%);
+}
+.header-inner { max-width: 720px; margin: 0 auto; }
+.header h1 {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+  color: var(--branco); line-height: 1.3; margin-bottom: 10px;
+}
+.trilha-code {
+  font-family: var(--mono); font-weight: 700; font-size: 1.1rem;
+  color: var(--ouro); letter-spacing: 2px;
+}
+.badge {
+  display: inline-block; padding: 4px 14px; font-size: 0.75rem;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--ouro); border: 1px solid var(--ouro); margin-top: 4px;
+}
+.header-sub {
+  max-width: 720px; margin: 12px auto 0; font-size: 0.85rem;
+  color: var(--cinza); letter-spacing: 0.5px;
+}
+
+/* ═══ CONTENT ═══ */
+.conteudo { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+/* ═══ EPIGRAFE ═══ */
+.epigrafe {
+  padding: 40px 0; text-align: center;
+  border-bottom: 1px solid var(--cinza-borda); margin-bottom: 40px;
+}
+.epigrafe blockquote {
+  font-family: var(--serif); font-style: italic; font-size: 1.4rem;
+  line-height: 1.7; color: oklch(0.78 0 0); max-width: 520px; margin: 0 auto;
+}
+[data-theme="light"] .epigrafe blockquote { color: oklch(0.35 0 0); }
+.epigrafe .autor { font-size: 0.9rem; color: var(--verde); margin-top: 12px; font-style: normal; }
+.epigrafe .nota {
+  font-size: 0.8rem; color: var(--cinza); margin-top: 8px;
+  max-width: 480px; margin-left: auto; margin-right: auto;
+  font-style: normal;
+}
+
+/* ═══ ATO / TOPICO ═══ */
+.ato { margin-bottom: 48px; }
+.ato-titulo {
+  font-size: 1.2rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 3px; color: var(--ouro); padding: 16px 0;
+  border-top: 2px solid var(--ouro-claro); margin-bottom: 24px;
+}
+.ato-subtitulo {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+  font-style: italic; color: var(--branco); margin-bottom: 20px;
+}
+
+.topico { margin-bottom: 36px; }
+.topico-titulo {
+  font-size: 1.5rem; font-weight: 700; color: var(--verde);
+  margin-bottom: 16px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--verde-claro);
+}
+
+/* ═══ PARAGRAPHS ═══ */
+p {
+  font-family: var(--serif); font-size: var(--fs-base);
+  line-height: 1.85; margin-bottom: 16px; color: oklch(0.85 0 0);
+}
+[data-theme="light"] p { color: oklch(0.25 0 0); }
+p .termo { color: var(--ouro); font-weight: 600; }
+p .citacao { font-style: italic; color: var(--azul-claro); }
+p strong { color: var(--branco); }
+[data-theme="light"] p strong { color: oklch(0.15 0 0); }
+
+/* ═══ CONTEXT AXES (padrao FE-T04) ═══ */
+.eixo { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
+.eixo-label {
+  font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 4px; font-family: var(--font);
+}
+.eixo-tecnico .eixo-label { color: var(--ouro); }
+.eixo-historico .eixo-label { color: var(--verde); }
+.eixo-cotidiano .eixo-label { color: var(--azul); }
+.eixo p { font-size: 1.1rem; }
+
+/* ═══ EQUACAO ═══ */
+.equacao {
+  background: oklch(0.16 0.02 260); padding: 18px 22px; margin: 20px 0;
+  border: 1px solid var(--cinza-borda); text-align: center;
+}
+[data-theme="light"] .equacao {
+  background: oklch(0.96 0.01 260); border-color: oklch(0.80 0.02 260);
+}
+.equacao-label {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--ouro); margin-bottom: 10px;
+  text-align: left;
+}
+.equacao-formula {
+  font-family: var(--serif); font-size: 1.5rem; color: var(--branco);
+  margin-bottom: 12px; letter-spacing: 1px;
+}
+.equacao-tabela { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.equacao-tabela th {
+  padding: 6px 10px; text-align: left; font-size: 0.8rem;
+  font-weight: 600; color: var(--ouro); border-bottom: 1px solid var(--cinza-borda);
+  font-family: var(--font); text-transform: uppercase;
+}
+.equacao-tabela td {
+  padding: 6px 10px; font-size: 0.9rem; color: oklch(0.78 0 0);
+  border-bottom: 1px solid oklch(0.22 0.02 260); font-family: var(--font);
+}
+[data-theme="light"] .equacao-tabela td {
+  color: oklch(0.30 0 0); border-bottom-color: oklch(0.88 0.02 260);
+}
+.equacao-aplicacao {
+  background: oklch(0.14 0.02 260); padding: 12px 16px; margin-top: 12px;
+  text-align: left; font-size: 0.95rem; color: oklch(0.80 0 0);
+  border-left: 2px solid var(--ouro);
+}
+[data-theme="light"] .equacao-aplicacao {
+  background: oklch(0.94 0.01 260); color: oklch(0.25 0 0);
+}
+.equacao-aplicacao strong { color: var(--ouro); }
+
+/* ═══ QUADRO (TABLE) ═══ */
+.quadro { background: var(--superficie); padding: 14px 16px; margin: 20px 0; overflow-x: auto; }
+.quadro-titulo {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--ouro); margin-bottom: 10px;
+}
+.quadro table { width: 100%; border-collapse: collapse; font-size: 1.2rem; font-family: var(--font); }
+.quadro th {
+  padding: 8px 10px; text-align: left; font-weight: 600; color: var(--ouro);
+  border-bottom: 1px solid var(--cinza-borda); font-size: 0.85rem;
+}
+.quadro td {
+  padding: 8px 10px; border-bottom: 1px solid oklch(0.22 0.02 260);
+  color: oklch(0.82 0 0); vertical-align: top;
+}
+[data-theme="light"] .quadro td {
+  color: oklch(0.28 0 0); border-bottom-color: oklch(0.88 0.02 260);
+}
+
+/* ═══ FIGURES ═══ */
+.figura {
+  margin: 28px 0; text-align: center;
+}
+.figura-img {
+  width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto;
+  border: 1px solid var(--cinza-borda);
+}
+.figura-legenda {
+  font-family: var(--font); font-size: 1.0rem; color: var(--cinza);
+  margin-top: 8px; line-height: 1.5; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.figura-num {
+  font-weight: 700; color: var(--ouro); text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* ═══ COVER / CAPA (padrao FE-T04-TT-v5-digital) ═══ */
+.capa { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; background: linear-gradient(180deg, oklch(0.14 0.03 95) 0%, oklch(0.12 0.02 260) 100%); }
+[data-theme="light"] .capa { background: linear-gradient(180deg, oklch(0.93 0.03 95) 0%, var(--fundo) 100%); }
+.capa-disciplina { font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--ouro); margin-bottom: 6px; }
+.capa-curso { font-size: 1.8rem; letter-spacing: 1.5px; color: var(--cinza); margin-bottom: 24px; max-width: 680px; margin-left: auto; margin-right: auto; }
+.capa-img { max-width: 100%; margin: 0 auto 28px; border: 1px solid var(--cinza-borda); }
+.capa-img img { max-width: 100%; height: auto; display: block; }
+.capa-trilha { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--verde); margin-bottom: 8px; }
+.capa-titulo { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; font-style: italic; line-height: 1.25; color: var(--branco); margin-bottom: 28px; max-width: 540px; }
+.capa-autores { font-size: 1rem; color: var(--cinza); }
+.capa-autores strong { color: var(--texto); }
+.capa-inst { font-size: 1.0rem; color: var(--cinza); margin-top: 20px; letter-spacing: .5px; line-height: 1.5; max-width: 720px; margin-left: auto; margin-right: auto; }
+.capa-scroll { margin-top: 40px; font-size: .75rem; color: var(--cinza); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.audio-hint { max-width: 720px; margin: -40px auto 40px; padding: 6px 0; text-align: center; font-size: .88rem; line-height: 1.5; color: var(--cinza); cursor: pointer; }
+.audio-hint strong { color: var(--ouro); }
+.audio-hint:hover { color: var(--texto); }
+[data-theme="light"] .audio-hint { background: oklch(0.94 0.03 95); color: oklch(0.30 0 0); }
+
+/* ═══ CREDITOS / CIP SIDEBAR ═══ */
+.creditos-toggle {
+  position: fixed; top: 365px; left: 0; z-index: 998;
+  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
+  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
+  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
+  transition: color 0.15s;
+}
+.creditos-toggle:hover { color: var(--ouro); }
+
+/* ═══ MUSICA TOGGLE + SIDEBAR ═══ */
+.musica-toggle {
+  position: fixed; top: 60px; left: 0; z-index: 998;
+  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
+  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
+  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
+  transition: color 0.15s;
+}
+.musica-toggle:hover { color: var(--ouro); }
+.musica-sidebar {
+  position: fixed; top: 0; left: 0; z-index: 996;
+  width: 340px; height: 100vh; overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
+  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
+  font-family: var(--font); font-size: 0.95rem; line-height: 1.7;
+  color: var(--texto);
+}
+.musica-sidebar.open { transform: translateX(0); }
+.musica-sidebar .musica-titulo {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
+  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
+}
+.musica-sidebar .musica-ref { font-style: italic; color: var(--cinza); margin-bottom: 16px; display: block; }
+.musica-sidebar .musica-tags { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.musica-sidebar .musica-tag {
+  background: var(--ouro); color: oklch(0.12 0 0); font-weight: 700;
+  font-size: 0.75rem; padding: 4px 10px; text-transform: uppercase; letter-spacing: 1px;
+}
+.musica-sidebar .musica-album { font-weight: 700; color: var(--branco); margin-bottom: 8px; }
+.musica-sidebar .musica-detail { color: var(--cinza); font-size: 0.85rem; margin-bottom: 16px; }
+.musica-sidebar .musica-link {
+  display: inline-block; padding: 8px 16px; background: var(--erro);
+  color: oklch(0.98 0 0); font-weight: 700; font-size: 0.8rem;
+  text-decoration: none; letter-spacing: 0.5px; transition: opacity 0.15s;
+}
+.musica-sidebar .musica-link:hover { opacity: 0.85; }
+
+/* ═══ INEDITISMO TOGGLE + SIDEBAR ═══ */
+.ineditismo-toggle {
+  position: fixed; top: 145px; left: 0; z-index: 998;
+  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
+  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
+  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
+  transition: color 0.15s;
+}
+.ineditismo-toggle:hover { color: var(--ouro); }
+.ineditismo-sidebar {
+  position: fixed; top: 0; left: 0; z-index: 996;
+  width: 340px; height: 100vh; overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
+  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
+  font-family: var(--font); font-size: 0.95rem; line-height: 1.7;
+  color: var(--texto);
+}
+.ineditismo-sidebar.open { transform: translateX(0); }
+.ineditismo-sidebar .ineditismo-titulo {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
+  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
+}
+.ineditismo-sidebar p {
+  font-size: 0.95rem; color: oklch(0.65 0 0); line-height: 1.7; margin-bottom: 10px;
+}
+[data-theme="light"] .ineditismo-sidebar p { color: oklch(0.40 0 0); }
+
+/* ═══ FIGURAS TOGGLE + SIDEBAR ═══ */
+.figuras-toggle {
+  position: fixed; top: 460px; left: 0; z-index: 998;
+  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
+  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
+  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
+  transition: color 0.15s;
+}
+.figuras-toggle:hover { color: var(--ouro); }
+.figuras-sidebar {
+  position: fixed; top: 0; left: 0; z-index: 996;
+  width: 380px; height: 100vh; overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
+  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
+  font-family: var(--font); font-size: 0.88rem; line-height: 1.7;
+  color: var(--texto);
+}
+.figuras-sidebar.open { transform: translateX(0); }
+.figuras-sidebar .figuras-titulo {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
+  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
+}
+.figuras-sidebar p {
+  font-size: 0.85rem; color: var(--texto); margin-bottom: 8px; line-height: 1.5;
+}
+.figuras-sidebar .figura-num { color: var(--azul); font-weight: 700; }
+
+.creditos-sidebar {
+  position: fixed; top: 0; left: 0; z-index: 996;
+  width: 340px; height: 100vh; overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
+  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
+  font-family: var(--font); font-size: 0.85rem; line-height: 1.7;
+  color: var(--texto);
+}
+.creditos-sidebar.open { transform: translateX(0); }
+.creditos-sidebar p {
+  font-family: var(--font); font-size: 0.85rem; color: var(--texto);
+  line-height: 1.6; margin-bottom: 4px;
+}
+.creditos-titulo, .cip-titulo {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
+  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
+}
+.creditos-instituicao {
+  font-weight: 700; font-size: 0.9rem; color: var(--branco);
+  margin-bottom: 12px;
+}
+.creditos-cargo {
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--cinza); margin-top: 10px; margin-bottom: 2px;
+}
+.creditos-nome { margin-bottom: 0; }
+.creditos-subtitulo {
+  font-weight: 700; font-size: 0.85rem; color: var(--ouro);
+  margin-top: 20px; margin-bottom: 8px;
+}
+.creditos-bio { margin-bottom: 8px; }
+.cip-section { margin-top: 24px; border-top: 1px solid var(--cinza-borda); padding-top: 16px; }
+.cip-bloco {
+  background: oklch(0.15 0.01 260); border: 1px solid var(--cinza-borda);
+  padding: 12px 14px; font-family: var(--mono); font-size: 0.7rem;
+  line-height: 1.5; white-space: pre-wrap; color: oklch(0.75 0 0);
+}
+[data-theme="light"] .cip-bloco {
+  background: oklch(0.94 0.01 260); color: oklch(0.30 0 0);
+}
+
+/* ═══ EXPLORE BOX ═══ */
+.explore {
+  background: oklch(0.16 0.03 150); padding: 20px 24px; margin: 24px 0;
+  border: 1px solid oklch(0.28 0.06 150);
+}
+[data-theme="light"] .explore {
+  background: oklch(0.95 0.03 150); border-color: oklch(0.75 0.06 150);
+}
+.explore-titulo {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--verde); margin-bottom: 10px;
+  font-family: var(--font);
+}
+.explore p { font-size: 1.05rem; }
+.explore a { color: var(--verde); }
+
+/* ═══ DESTAQUE ═══ */
+.destaque {
+  background: oklch(0.16 0.04 45); padding: 14px 20px; margin: 16px 0;
+  font-family: var(--serif); font-size: 1.2rem; font-style: italic;
+  color: var(--azul-claro); border-left: 3px solid var(--azul);
+}
+[data-theme="light"] .destaque {
+  background: oklch(0.95 0.03 45); color: oklch(0.40 0.15 45);
+}
+
+/* ═══ BLOCKQUOTE ═══ */
+blockquote {
+  font-family: var(--serif); font-style: italic; padding: 12px 20px;
+  margin: 16px 0; border-left: 3px solid var(--cinza-borda);
+  color: oklch(0.78 0 0);
+}
+[data-theme="light"] blockquote { color: oklch(0.35 0 0); }
+blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal; display: block; margin-top: 6px; }
+
+/* ═══ CIENCIA E ARTE ═══ */
+.ciencia-arte {
+  padding: 40px 0; border-top: 2px solid var(--ouro-claro); margin-top: 40px;
+}
+.ciencia-arte-titulo {
+  font-size: 1.5rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 3px; color: var(--ouro); margin-bottom: 24px;
+  text-align: center;
+}
+.ciencia-arte-obra {
+  font-size: 1.5rem; font-weight: 600; color: var(--branco);
+  text-align: center; margin-bottom: 20px;
+}
+.ciencia-arte blockquote {
+  font-family: var(--serif); font-style: italic; font-size: 1.5rem;
+  color: oklch(0.78 0 0); max-width: 500px; margin: 0 auto 12px;
+  text-align: center; border-left: none; padding: 0;
+}
+.ciencia-arte .ca-autor { font-size: 0.9rem; color: var(--ouro); text-align: center; }
+
+/* ═══ C5 PROTOCOL ═══ */
+.c5-box { background: var(--superficie); padding: 18px 22px; margin: 20px 0; }
+.c5-titulo {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--azul); margin-bottom: 12px;
+  font-family: var(--font);
+}
+.c5-tabela { width: 100%; border-collapse: collapse; }
+.c5-tabela th {
+  padding: 8px 10px; text-align: left; font-size: 0.8rem; font-weight: 700;
+  color: var(--ouro); border-bottom: 1px solid var(--cinza-borda);
+  font-family: var(--font); text-transform: uppercase;
+}
+.c5-tabela td {
+  padding: 8px 10px; border-bottom: 1px solid oklch(0.22 0.02 260);
+  color: oklch(0.82 0 0); vertical-align: top; font-size: 1.1rem;
+  font-family: var(--font);
+}
+[data-theme="light"] .c5-tabela td {
+  color: oklch(0.28 0 0); border-bottom-color: oklch(0.88 0.02 260);
+}
+.c5-tabela td:first-child {
+  font-family: var(--mono); font-weight: 700; color: var(--azul);
+  text-align: center; width: 40px;
+}
+
+/* ═══ ATIVIDADE INTERDISCIPLINAR ═══ */
+.atividade {
+  background: oklch(0.16 0.03 95); padding: 20px 24px; margin: 28px 0;
+  border-left: 3px solid var(--ouro);
+}
+[data-theme="light"] .atividade {
+  background: oklch(0.96 0.02 95);
+}
+.atividade-titulo {
+  font-size: 1rem; font-weight: 700; color: var(--ouro); margin-bottom: 10px;
+  font-family: var(--font);
+}
+.atividade p { font-size: 0.95rem; margin-bottom: 10px; }
+.atividade .conexao {
+  font-size: 0.82rem; font-style: italic; color: var(--cinza);
+  margin-top: 8px; border-top: 1px solid var(--cinza-borda); padding-top: 8px;
+}
+
+/* ═══ RCP (C5 SOLUTION) ═══ */
+.rcp {
+  margin-top: 14px; background: oklch(0.14 0.02 260); padding: 16px 20px;
+  border: 1px solid var(--cinza-borda);
+}
+[data-theme="light"] .rcp {
+  background: oklch(0.94 0.01 260);
+}
+.rcp summary {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--azul); cursor: pointer;
+  font-family: var(--font); padding: 4px 0;
+}
+.rcp summary:hover { color: var(--ouro); }
+.rcp-step {
+  margin: 8px 0; padding-left: 4px;
+}
+.rcp-step-label {
+  font-family: var(--font); font-size: 0.8rem; font-weight: 700;
+  color: var(--ouro); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.rcp-step-text {
+  font-family: var(--font); font-size: 0.9rem; color: oklch(0.78 0 0);
+  line-height: 1.6; margin-top: 2px;
+}
+[data-theme="light"] .rcp-step-text { color: oklch(0.30 0 0); }
+
+/* ═══ FOOTNOTE ═══ */
+.footnote {
+  font-family: var(--font); font-size: 0.85rem; color: var(--cinza);
+  line-height: 1.6; margin: 12px 0; padding: 10px 16px;
+  background: oklch(0.15 0.01 260); border-left: 2px solid var(--cinza-borda);
+}
+[data-theme="light"] .footnote {
+  background: oklch(0.94 0.01 260);
+}
+.footnote strong { color: oklch(0.75 0 0); }
+[data-theme="light"] .footnote strong { color: oklch(0.30 0 0); }
+
+/* ═══ REFS ═══ */
+.refs { padding: 32px 0; border-top: 1px solid var(--cinza-borda); margin-top: 32px; }
+.refs-titulo {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--cinza); margin-bottom: 12px;
+  font-family: var(--font);
+}
+.refs p {
+  font-family: var(--font); font-size: 1.2rem; color: var(--cinza);
+  margin-bottom: 6px; line-height: 1.6;
+}
+
+/* ═══ SEPARADOR ═══ */
+.separador { width: 60px; height: 1px; background: var(--cinza-borda); margin: 36px auto; }
+
+/* ═══ ENCERRAMENTO + FOOTER ═══ */
+.encerramento {
+  max-width: 720px; margin: 40px auto 0; padding: 24px 20px;
+  border-top: 2px solid var(--ouro-claro); text-align: center;
+}
+.fecho-frase {
+  font-family: var(--serif); font-size: 1.5rem; font-style: italic;
+  color: var(--verde); margin-bottom: 10px;
+}
+.footer-line {
+  text-align: center; padding: 20px 0 12px; font-size: 0.75rem;
+  color: var(--cinza); letter-spacing: 0.5px; font-family: var(--font);
+}
+
+/* ═══ CONEXOES TITULO OVERRIDE ═══ */
+#conexoes > .ato-titulo { font-size: 1.5rem; }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.4rem; }
+  .header { padding-left: 46px; padding-right: 46px; }
+  /* Gutter para as abas laterais: sem ele, as abas fixas da borda esquerda
+     cobrem o texto durante a rolagem em tela estreita. */
+  .conteudo { padding: 0 14px 0 46px; }
+  .toc-toggle, .musica-toggle, .ineditismo-toggle, .creditos-toggle, .figuras-toggle { font-size: 0.6rem; padding: 6px 6px; }
+  .toc-sidebar, .musica-sidebar, .ineditismo-sidebar, .creditos-sidebar, .figuras-sidebar { width: 82vw; }
+  .toolbar { padding: 4px 8px; }
+  .ato-titulo { font-size: 1rem; letter-spacing: 2px; }
+  .topico-titulo { font-size: 1.2rem; }
+  .equacao-formula { font-size: 1.2rem; }
+  .atividade { padding: 14px 16px; }
+  .capa-disciplina { font-size: 1.2rem; }
+  .capa-curso { font-size: .85rem; }
+  .capa-trilha { font-size: .95rem; }
+  .capa-titulo { font-size: 2rem; }
+  .capa-img { max-width: 280px; margin: 0 auto; }
+  .audio-hint { margin-left: 32px; }
+}
+
+/* ═══ PRINT ═══ */
+@media print {
+  body { background: white !important; color: #1A1A1A !important; padding-bottom: 0 !important; }
+  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa-scroll, .audio-hint { display: none !important; }
+  .capa { min-height: auto !important; background: none !important; padding: 30px 20px !important; }
+  .header { background: none !important; }
+  .ato-titulo { color: #1F3864 !important; border-top-color: #CCC !important; }
+  .topico-titulo { color: #8B6914 !important; border-bottom-color: #DDD !important; }
+  p { color: #333 !important; }
+  .figura-img { border-color: #CCC !important; }
+  .figura-legenda { color: #333 !important; }
+}
+
+.capa-marca { margin-bottom: 18px; }
+.capa-marca .marca { width: 92px; height: 92px; }
+/* PADRAO-ABAS-CREDITOS (decisao do autor 2026-09-02): cargos dos Creditos na secundaria (verde), caixa normal. */
+.creditos-cargo { color: var(--verde); text-transform: none; }
+/* PADRAO-ABAS-MUSICA (decisao do autor 2026-09-02): album e artistas na cor primaria (ouro). */
+.musica-sidebar .musica-album { color: var(--ouro); }
+.musica-sidebar .musica-detail strong { color: var(--ouro); }
+.fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
+.fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-top"><div class="bar" id="progressBar"></div></div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <button id="btnFontMinus" title="Diminuir fonte">A&minus;</button>
+  <button id="btnFontReset" title="Fonte padrão" class="active">A</button>
+  <button id="btnFontPlus" title="Aumentar fonte">A+</button>
+  <button id="btnTheme" title="Alternar tema claro/escuro">Tema</button>
+</div>
+
+<!-- TOC TOGGLE -->
+<button class="toc-toggle" id="tocToggle">Sumario</button>
+
+<!-- CREDITOS TOGGLE -->
+<button class="creditos-toggle" id="creditosToggle">Creditos</button>
+
+<!-- MUSICA TOGGLE -->
+<button class="musica-toggle" id="musicaToggle">Musica</button>
+
+<!-- INEDITISMO TOGGLE -->
+<button class="ineditismo-toggle" id="ineditismoToggle">Ineditismo</button>
+
+<!-- INEDITISMO SIDEBAR -->
+<aside class="ineditismo-sidebar" id="ineditismoSidebar">
+  <div class="ineditismo-titulo">Ineditismo</div>
+  <p>Trilhas de Aprendizagem é uma metodologia que faz parte do esforço do projeto Física Conceitual 1 + Física Experimental 1 aprovados pela Coordenadoria da Área de Física em inovar na publicação didática da física aplicada aos cursos técnicos ofertados gratuitamente pelo IFMG campus Ouro Preto, fazendo dialogar narrativa, contextualização tripla (técnica, histórico-cultural, cotidiana), metodologia experimental rigorosa e modelagem científica.</p>
+  <p>Até onde a pesquisa dos autores alcançou, este é o primeiro Texto Temático de Física aplicada ao ensino técnico em mineração integrado ao ensino médio estruturado em Trilhas de Aprendizagem publicado no Brasil. Os livros didáticos de física aprovados pelo PNLD abordam a física do ensino médio, mas não há uma linguagem e nem aplicações em contexto de cursos técnicos em mineração.</p>
+</aside>
+
+<!-- FIGURAS TOGGLE -->
+<button class="figuras-toggle" id="figurasToggle">Figuras</button>
+
+<!-- FIGURAS SIDEBAR -->
+<aside class="figuras-sidebar" id="figurasSidebar">
+  <div class="figuras-titulo">Índice de Figuras</div>
+  <p><span class="figura-num">Capa</span> &mdash; Imagem de abertura da trilha</p>
+  <p><span class="figura-num">Figura 1</span> &mdash; Chegada à Praça Tiradentes</p>
+  <p><span class="figura-num">Figura 2</span> &mdash; A mão e a peteca</p>
+  <p><span class="figura-num">Figura 3</span> &mdash; A caçamba na lagoa</p>
+  <p><span class="figura-num">Figura 4</span> &mdash; O vagonete da Passagem</p>
+  <p><span class="figura-num">Figura 5</span> &mdash; Minério na correia</p>
+  <p><span class="figura-num">Figura 6</span> &mdash; A peteca cai de bico</p>
+  <p><span class="figura-num">Figura 7</span> &mdash; De volta à praça</p>
+  <p><span class="figura-num">Figura 8</span> &mdash; Balões sobre as igrejas</p>
+</aside>
+
+<!-- MUSICA SIDEBAR -->
+<aside class="musica-sidebar" id="musicaSidebar">
+<!-- PADRAO-ABAS-MUSICA -->
+  <div class="musica-titulo">Música desta trilha</div>
+  <div class="musica-detail">Por que estudar ouvindo? Miguel Nicolelis responde em <em>O Verdadeiro Criador de Tudo</em>: ciência e arte saem do mesmo lugar — o cérebro humano. E Pierluigi Piazzi, em <em>Aprendendo Inteligência</em>, acrescenta a parte prática: música sem letra não disputa com a leitura as áreas da linguagem. A palavra cantada rouba a palavra lida; a música instrumental sustenta, e some. Daí a regra do projeto: <strong>uma trilha, uma música</strong>.</div>
+  <div class="musica-tags"><span class="musica-tag">Ler</span><span class="musica-tag">Escrever</span><span class="musica-tag">Medir</span></div>
+  <div class="musica-album">&#9733; A desta trilha: Orquestra Ouro Preto &mdash; sele&ccedil;&atilde;o instrumental</div>
+  <div class="musica-detail">orquestra &middot; ouça em repetição enquanto lê.</div>
+  <a class="musica-link" href="https://music.youtube.com/playlist?list=PLLck6FRNMdAs" target="_blank" rel="noopener">YouTube Music</a>
+  <div class="musica-titulo" style="margin-top:20px;">O acervo — as oito playlists</div>
+  <div class="musica-detail"><strong>1 · Baden Powell</strong> — nos Afro-sambas cabem a bossa, o candomblé e a harmonia de câmara. Somar mundos é o ofício de quem estuda Física: a bancada mede, o caderno deduz, a mina explica por que importa.</div>
+  <div class="musica-detail"><strong>2 · Yamandu Costa</strong> — improvisa porque conhece a estrutura até o último traste. Improviso não é sorte: é o nome da liberdade de quem estudou.</div>
+  <div class="musica-detail"><strong>3 · Orquestra Ouro Preto</strong> — no ano 2000, numa cidade de igrejas barrocas e de uma escola de minas, o professor Ronaldo R. B. Toffolo e o compositor e bandoneonista argentino Rufo Herrera decidiram que Ouro Preto merecia uma orquestra sua. Deu certo: hoje ela leva a música brasileira ao repertório de concerto — de <em>Ritmos Brasileiros</em> às óperas <em>Auto da Compadecida</em> e <em>Hilda Furacão</em> — e forma jovens músicos na Academia Jovem e no Núcleo de Apoio a Bandas.</div>
+  <div class="musica-detail">É, literalmente, uma casa: dos filhos de Ronaldo, Rodrigo rege a orquestra, Rodolfo é o violino solo e as gêmeas Marina e Mara também estão nos violinos.</div>
+  <div class="musica-detail">E é a casa desta escola. Ronaldo R. B. Toffolo foi aluno, professor e diretor-geral da Escola Técnica Federal de Ouro Preto — a instituição que hoje é o IFMG Campus Ouro Preto — e defende, hoje como então, a audição de música instrumental como hábito saudável. A orquestra da cidade nasceu, em boa parte, dentro de casa. Estudar Física com ela ao fundo é estudar ouvindo a própria escola.</div>
+  <div class="musica-detail"><strong>4 · Filarmônica de Minas Gerais</strong> — noventa músicos, um único referencial de tempo, erro na casa dos milissegundos: ordem de grandeza, sincronia, medida.</div>
+  <div class="musica-detail"><strong>5 · J. S. Bach</strong> — a fuga é a definição de sistema físico: muitas vozes, uma lei só.</div>
+  <div class="musica-detail"><strong>6 · W. A. Mozart</strong> — nada sobra, nada falta. Elegância é saber o que pode ser retirado sem quebrar o todo — no pentagrama e na montagem experimental.</div>
+  <div class="musica-detail"><strong>7 · L. van Beethoven</strong> — de quatro notas, uma sinfonia; de duas ou três letras, uma lei. Muda a escala; a lei, não. E a Nona, composta já na surdez, lembra: o modelo vem antes da medida.</div>
+  <div class="musica-detail"><strong>8 · Marco Antônio Araújo</strong> — violoncelista da Sinfônica de Minas e compositor que fez o barroco mineiro, a modinha e a seresta caberem no rock progressivo. A obra, interrompida aos 36 anos, ficou inacabada — e é isso que ela ensina: todo caderno fechado deixa uma pergunta aberta.</div>
+  <div class="musica-detail" style="margin-top:8px;">Na FC1, as playlists 1 a 4 giram em ciclo pelas trilhas T01-T12; a partir da T13 o ciclo passa a oito, com a entrada de Bach, Mozart, Beethoven e Marco Antônio Araújo — que estreia na T16.</div>
+  <div class="musica-titulo" style="margin-top:20px;">Ampliando o acervo — em preparação</div>
+  <div class="musica-detail"><strong>Raphael Rabello</strong> (Petrópolis, 1962 — Rio de Janeiro, 1995) — primeiro registro profissional aos treze anos; discípulo de Dino 7 Cordas e parceiro de Radamés Gnattali, levou o violão de sete cordas do acompanhamento ao centro do palco. Morreu aos 32 anos, deixando uma obra relevante e inacabada: cabe a quem ouve — e a quem estuda — continuá-la.</div>
+</aside>
+
+<!-- CREDITOS / CIP SIDEBAR -->
+<aside class="creditos-sidebar" id="creditosSidebar">
+  <div class="creditos-titulo">Créditos</div>
+
+  <div class="creditos-instituicao">Instituto Federal de Minas Gerais</div>
+
+  <div class="creditos-cargo">Reitor</div>
+  <p class="creditos-nome">Rafael Bastos Teixeira</p>
+
+  <div class="creditos-cargo">Pró-Reitor de Ensino</div>
+  <p class="creditos-nome">Mário Luiz Viana Alvarenga</p>
+
+  <div class="creditos-cargo">Diretor-Geral do Campus Ouro Preto</div>
+  <p class="creditos-nome">Reginato Fernandes dos Santos</p>
+
+  <div class="creditos-cargo">Diretora de Ensino</div>
+  <p class="creditos-nome">Talita Valadares</p>
+
+  <div class="creditos-cargo">Coordenador do Curso Técnico em Mineração Integrado ao Ensino Médio</div>
+  <p class="creditos-nome">Salatiel Assis Resende</p>
+
+  <div class="creditos-cargo">Coordenador da Área de Física (CODAFIS)</div>
+  <p class="creditos-nome">Lázaro Souza Lima</p>
+
+  <div class="creditos-subtitulo">Autores da Trilha</div>
+
+  <p class="creditos-bio"><strong>Julio Azevedo</strong> &mdash; Professor do Ensino Técnico e Tecnológico do IFMG, atuando na Área de Física do campus Ouro Preto desde 1985. Criador do Núcleo de Inovação de Desenvolvimento de Experimentos Científicos em 2016 (NIDEC). Ex-aluno do Curso de Engenharia de Minas e Curso de Física ambos da UFOP.</p>
+
+  <p class="creditos-bio"><strong>Felipe Beato</strong> &mdash; Professor, pesquisador, colaborador do Núcleo de Inovação de Desenvolvimento de Experimentos Científicos do IFMG campus Ouro Preto, Licenciado em Física, Mestre em Física dos Materiais.</p>
+
+  <div class="creditos-subtitulo">Edição</div>
+  <p>1.&ordf; edição &mdash; Ouro Preto, 2026</p>
+
+  <div class="cip-section">
+    <div class="cip-titulo">Ficha Catalográfica (CIP)</div>
+    <div class="cip-bloco">A994t
+Azevedo, Julio Cesar Silva.
+    Trilha de aprendizagem T11 &mdash;
+Principais Forças da Mecânica Clássica / Julio
+Cesar Silva Azevedo; colaboração Felipe
+Beato. &mdash; 1. ed. &mdash; Ouro Preto, MG:
+Instituto Federal de Minas Gerais &mdash;
+Campus Ouro Preto, 2026.
+    ____ p.: il. color.; 14 x 21 cm.
+(Coleção Trilhas de Aprendizagem de
+Física Conceitual 1; T11)
+
+    ISBN [a definir].
+
+1. Física conceitual &mdash; Estudo e
+   ensino.
+2. Mineração &mdash; Ensino técnico
+   integrado ao ensino médio.
+3. Dinâmica &mdash; Principais Forças da Mecânica Clássica.
+I. Beato, Felipe. II. Título.
+III. Série.
+
+26-XXXXX         CDD-530.078
+                 CDU-53:622
+
+Índices para catálogo sistemático:
+1. Física conceitual 530.078
+2. Física aplicada à mineração 62:53
+
+[Bibliotecário(a) a definir
+ &mdash; CRB-X/XXXXX]
+
+Submissão formal à CBL prevista
+para setembro de 2026.</div>
+  </div>
+</aside>
+
+<!-- TOC SIDEBAR -->
+<nav class="toc-sidebar" id="tocSidebar">
+  <h3>Sumario</h3>
+  <a href="#capa" class="toc-extra">Capa</a>
+  <a href="#epigrafe" class="toc-extra">Epígrafe</a>
+  <a href="#ato-i" class="toc-ato">Ato I &mdash; O Gancho</a>
+  <a href="#explore" class="toc-extra">Explore &mdash; Google Maps</a>
+  <a href="#ato-ii" class="toc-ato">Ato II &mdash; O Desenvolvimento</a>
+  <a href="#topico-1" class="toc-topico">Tópico 1 &mdash; Força é interação (ação mútua trocada) entre dois corpos</a>
+  <a href="#topico-2" class="toc-topico">Tópico 2 &mdash; Peso e Empuxo</a>
+  <a href="#topico-3" class="toc-topico">Tópico 3 &mdash; Elástica e Tração</a>
+  <a href="#topico-4" class="toc-topico">Tópico 4 &mdash; Compressão: Normal e Atrito</a>
+  <a href="#topico-5" class="toc-topico">Tópico 5 &mdash; Aerodinâmica: Sustentação e Arrasto</a>
+  <a href="#ato-iii" class="toc-ato">Ato III &mdash; O Fechamento</a>
+  <a href="#conexoes" class="toc-extra">Problemas Interdisciplinares</a>
+  <a href="#ciencia-arte" class="toc-extra">Ciência e Arte</a>
+  <a href="#referencias" class="toc-extra">Referências</a>
+</nav>
+
+<!-- ═══════════════════ CAPA ═══════════════════ -->
+<div class="capa" id="capa">
+  <div class="capa-marca"><svg class="marca" viewBox="0 0 120 120" role="img" aria-label="Símbolo das Trilhas de Aprendizagem">
+    <g fill="none" stroke="#C8A84B" stroke-width="3">
+      <ellipse cx="60" cy="58" rx="46" ry="18"/>
+      <ellipse cx="60" cy="58" rx="46" ry="18" transform="rotate(60 60 58)"/>
+      <ellipse cx="60" cy="58" rx="46" ry="18" transform="rotate(120 60 58)"/>
+    </g>
+    <g fill="#C8A84B">
+      <circle cx="53" cy="53" r="7"/>
+      <circle cx="67" cy="53" r="7"/>
+      <circle cx="60" cy="64" r="9"/>
+      <circle cx="60" cy="110" r="4"/>
+    </g>
+  </svg></div>
+  <div class="capa-disciplina">Física Aplicada à Mineração</div>
+  <div class="capa-curso">Física Conceitual 1 - Curso Técnico em Mineração Integrado ao Ensino Médio</div>
+  <div class="capa-img"><img src="../_imagens/_web/T11-IT-00-v2.jpg" alt="Imagem de abertura da trilha"></div>
+  <div class="capa-trilha">Trilha de Aprendizagem T11</div>
+  <div class="capa-titulo">Principais Forças da Mecânica Clássica</div>
+  <div class="capa-autores"><strong>Julio Azevedo</strong> &middot; <strong>Felipe Beato</strong></div>
+  <div class="capa-inst">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T11 &middot; Primeira edição &middot; 2026</div>
+  <div class="capa-scroll">&#x25BC; role para ler</div>
+</div>
+
+<!-- AUDIO HINT -->
+<div class="audio-hint" id="audioHint" role="button" tabindex="0">&#9834; <em>Leia ouvindo</em> &mdash; clique aqui ou na aba <strong>MÚSICA</strong> e conheça a recomendação de Piazzi.</div>
+
+<div class="conteudo">
+
+<div class="epigrafe" id="epigrafe">
+  <blockquote>&ldquo;A força, com o movimento corporal, e a gravidade, com a resistência, são as quatro potências externas das quais dependem todas as ações dos mortais.&rdquo;</blockquote>
+  <div class="autor">&mdash; Leonardo da Vinci (1452&ndash;1519)<br><span style="font-size:0.8rem;">Cadernos de notas (Richter, 1883, &sect;&thinsp;859; tradução livre)</span></div>
+</div>
+
+<div class="ato" id="ato-i">
+  <div class="ato-titulo">Ato I &mdash; O Gancho</div>
+
+  <p>Sábado, nove da manhã, e a Praça Tiradentes ainda tinha mais pombos que turistas. Sofia trouxe a peteca de casa &mdash; bico de couro, penas brancas presas num anel de borracha &mdash;, Pedro trouxe a garrafa de água e Lucas, a disposição de quem acordou cedo sem querer. Os três atravessaram a praça rumo à coluna, como mostra a Figura&nbsp;1.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T11-IT-01-v2.jpg" alt="Chegada à Praça Tiradentes. Sofia, Pedro e Lucas chegam à praça com a peteca, sábado de manhã." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; <strong>Chegada à Praça Tiradentes.</strong> Sofia, Pedro e Lucas chegam à praça com a peteca, sábado de manhã.</figcaption>
+  </figure>
+
+  <p>Pedro deu um tapa torto, e a peteca saiu girando de lado, deu duas cambalhotas e &mdash; como se mudasse de ideia &mdash; endireitou-se e desceu de bico, com as penas para cima.</p>
+  <p>&mdash; Ela sempre cai de bico &mdash; reparou Lucas.</p>
+  <p>&mdash; Porque o bico é pesado &mdash; disse Pedro.</p>
+  <p>&mdash; Se fosse só isso &mdash; rebateu Sofia &mdash;, uma pedra também giraria no ar até achar o lado pesado.</p>
+  <p>&mdash; Então são as penas &mdash; disse Lucas. &mdash; Elas seguram o ar.</p>
+  <p>&mdash; O ar é vazio &mdash; insistiu Pedro.</p>
+  <p>Sofia bateu a peteca para cima de novo, mais alto. Ela subiu, parou lá em cima por um instante que pareceu longo e desceu de bico outra vez. Os três ficaram olhando, como se a peteca soubesse alguma coisa que eles não sabiam.</p>
+  <p>Foi nessa hora que o Prof. Julio atravessou a praça, vindo da Rua Direita com um saco de pão de queijo. Apanhou a peteca no ar, examinou-a como quem examina uma amostra de minério e a devolveu com uma pergunta:</p>
+  <p>&mdash; Lá em cima, ninguém encosta nela. Nenhuma mão, nenhuma raquete. <strong>Quem empurra a peteca?</strong></p>
+  <p>&mdash; A Terra, que puxa para baixo &mdash; arriscou Lucas. &mdash; E o ar, de algum jeito.</p>
+  <p>&mdash; &ldquo;De algum jeito&rdquo; é um começo honesto. Tragam a peteca na segunda-feira. Para quase tudo o que acontece numa mina, numa estrada ou numa praça, bastam seis nomes.</p>
+  <p>Ele seguiu ladeira abaixo. Sofia guardou a peteca na mochila com mais cuidado do que antes.</p>
+
+  <div class="separador"></div>
+  <div class="explore" id="explore">
+    <div class="explore-titulo">Explore este lugar &mdash; Praça Tiradentes, Ouro Preto, MG</div>
+
+  <p>Passeie pela praça no modo rua.</p>
+  <p>Ache três coisas paradas só porque alguma força as segura: um poste, uma placa, uma janela.</p>
+  <p>Para cada uma, pergunte: quem exerce essa força?</p>
+    <p style="margin-top:14px;"><a href="https://www.google.com/maps/search/Praca+Tiradentes,+Ouro+Preto,+MG" target="_blank" rel="noopener" style="display:inline-block;padding:8px 16px;background:var(--verde);color:oklch(0.10 0 0);font-weight:700;font-size:0.85rem;text-decoration:none;letter-spacing:0.5px;">Abrir no Google Maps</a></p>
+  </div>
+
+</div><!-- fim ato-i -->
+
+<div class="ato" id="ato-ii">
+  <div class="ato-titulo">Ato II &mdash; O Desenvolvimento</div>
+
+  <div class="topico" id="topico-1">
+    <div class="topico-titulo">Tópico 1 &mdash; Força é interação (ação mútua trocada) entre dois corpos</div>
+
+  <p>Na segunda-feira, o Prof. Julio entregou a peteca a Lucas e pediu um único golpe, devagar, com a palma da mão. A peteca subiu meio metro &mdash; veja a Figura&nbsp;2.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T11-IT-02-v2.jpg" alt="A mão e a peteca. A palma de Lucas golpeia o bico: mão e peteca trocam forças." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; <strong>A mão e a peteca.</strong> A palma de Lucas golpeia o bico: mão e peteca trocam forças.</figcaption>
+  </figure>
+
+  <p>&mdash; Quem exerceu esta força? &mdash; perguntou o professor.</p>
+  <p>&mdash; Eu, na peteca.</p>
+  <p>&mdash; E a peteca exerceu força em quê?</p>
+  <p>Lucas olhou a palma: tinha sentido o couro bater. &mdash; Na minha mão.</p>
+  <p>&mdash; Então houve uma <strong>ação mútua</strong> &mdash; disse o professor. &mdash; Toda força é uma ação mútua trocada entre dois corpos. O <strong>agente</strong> é quem exerce a força em um receptor; o <strong>receptor</strong> é quem recebe a ação da força exercida por um agente. Força sem agente não existe.</p>
+  <p>Lucas pensou na praça. Não houvera uma força só, mas duas: a mão na peteca e a peteca na mão. Lá em cima, sem mão nenhuma, os agentes da peteca tinham de ser outros: a Terra, que age à distância (interação de campo), e o ar, que a toca (interação de contato). A pergunta &ldquo;quem exerce esta força?&rdquo; atravessa séculos e ofícios. Aristóteles achava que a flecha voava porque o ar continuava a empurrá-la; Newton, em 1687, deu à força a forma de ação mútua; e numa galeria de mina ela é a primeira pergunta de segurança, porque um bloco preso no teto só cai se a rocha em volta deixar de exercer força sobre ele. Toda análise de um talude, de um cabo ou de uma correia começa pela lista de agentes:</p>
+
+    <div class="quadro">
+      <div class="quadro-titulo">Quadro 1 &mdash; Toda força tem agente e receptor</div>
+      <table>
+        <thead>
+          <tr><th><strong>Situação</strong></th><th><strong>Agente</strong></th><th><strong>Receptor</strong></th><th><strong>Interação</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Golpe na peteca</td><td>mão de Lucas</td><td>peteca</td><td>contato</td></tr>
+          <tr><td>Peteca caindo</td><td>Terra</td><td>peteca</td><td>campo</td></tr>
+          <tr><td>Minério sobre a correia</td><td>lona da correia</td><td>bloco de minério</td><td>contato</td></tr>
+          <tr><td>Caçamba pendurada</td><td>cabo de aço</td><td>caçamba</td><td>contato</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <p>Força é <strong>grandeza vetorial</strong>: só fica descrita com a intensidade, a direção (a reta em que age) e o sentido (um dos dois lados dessa reta). Quem sobe e quem desce a ladeira andam na mesma direção, em sentidos opostos. A intensidade se mede em <strong>newton</strong> (N), a unidade do Sistema Internacional; 1&nbsp;N é, mais ou menos, o Peso de uma maçã pequena.</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula">1 <em>N</em> = 1 kg &middot; <em>m</em>/s<sup>2</sup></div></div>
+
+  <p>Quando duas forças agem no mesmo corpo sobre a mesma reta, o efeito conjunto é a <strong>força resultante</strong>: somam-se as intensidades se os sentidos são iguais; subtraem-se se são opostos, e a resultante fica com o sentido da maior. Se as duas forças são perpendiculares, a resultante é a diagonal do retângulo que elas formam &mdash; veja o Esquema&nbsp;1.</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><em>F</em><sub>R</sub> = <em>F</em><sub>1</sub> &plusmn; <em>F</em><sub>2</sub></div></div>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T11-ESQ-01.png" alt="Força resultante" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 1</span> &mdash; <strong>Força resultante.</strong> Duas forças num caixote: mesmo sentido, sentidos opostos e direções perpendiculares.</figcaption>
+  </figure>
+
+  <p>Dois operários puxam uma vagoneta com 300&nbsp;N e 400&nbsp;N: no mesmo sentido, <em>F</em><sub>R</sub> = 700&nbsp;N, o valor máximo da resultante; em sentidos opostos, <em>F</em><sub>R</sub> = 100&nbsp;N, o valor mínimo, no sentido de quem puxa com 400&nbsp;N; perpendiculares, <em>F</em><sub>R</sub> = 500&nbsp;N, porque <em>F</em><sub>R</sub><sup>2</sup> = 300<sup>2</sup> + 400<sup>2</sup>. Resultante nula é equilíbrio: a estátua, o poste e a peteca na mão de Sofia estão parados porque as forças se anulam, não porque faltam forças.</p>
+
+  </div><!-- fim topico -->
+
+  <div class="topico" id="topico-2">
+    <div class="topico-titulo">Tópico 2 &mdash; Peso e Empuxo</div>
+
+  <p>Sofia lembrou de Lucas boiando de costas na represa, braços abertos, sem mexer um dedo. A Terra o puxava para baixo, como puxava a peteca; mas Lucas não afundava. Alguma coisa empurrava para cima.</p>
+  <p>O <strong>Peso</strong> é a força que a Terra exerce sobre um corpo: direção vertical, sentido para baixo. A Terra é o agente; o corpo, o receptor; e ela não precisa encostar. A intensidade depende da massa e do campo gravitacional local, <em>g</em>, que na superfície da Terra vale cerca de 9,8&nbsp;N/kg: cada quilograma é puxado com 9,8 newtons.</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><em>P</em> = <em>m</em> &middot; <em>g</em></div></div>
+
+  <p>A peteca, de 0,040&nbsp;kg, tem <em>P</em> = 0,39&nbsp;N; Lucas, com 60&nbsp;kg, tem <em>P</em> &asymp; 5,9 &times; 10<sup>2</sup>&nbsp;N. Pedro quis saber por que, então, as pessoas dizem &ldquo;eu peso sessenta quilos&rdquo;.</p>
+
+    <div class="quadro">
+      <div class="quadro-titulo">Quadro 2 &mdash; Massa não é Peso</div>
+      <table>
+        <thead>
+          <tr><th></th><th><strong>Massa</strong></th><th><strong>Peso</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>O que é</td><td>quantidade de matéria do corpo</td><td>força que a Terra exerce sobre o corpo</td></tr>
+          <tr><td>Tipo</td><td>grandeza escalar</td><td>grandeza vetorial</td></tr>
+          <tr><td>Unidade SI</td><td>quilograma (kg)</td><td>newton (N)</td></tr>
+          <tr><td>Na Lua</td><td>a mesma: 60&nbsp;kg</td><td>menor: 96&nbsp;N</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <p>&mdash; A balança da farmácia mede a força com que vocês apertam a plataforma e divide por 9,8 &mdash; explicou o professor. &mdash; Mostra quilogramas porque foi graduada para isso. Na Lua, a mesma balança mentiria.</p>
+  <p>O <strong>Empuxo</strong> é a força que um fluido (líquido ou gás) exerce sobre um corpo mergulhado nele: direção vertical, sentido para cima. Por volta de 250 a.C., em Siracusa, Arquimedes achou sua medida: o Empuxo é igual ao peso do fluido que o corpo desloca. Nas lavras de Vila Rica, a bateia do garimpeiro usava essa física: o ouro denso ficava no fundo, e a água levava o cascalho leve. Na mina de hoje, a caçamba da escavadeira trabalha às vezes meio submersa na lagoa da cava &mdash; veja a Figura&nbsp;3 &mdash;, e enquanto está na água os cabos sentem menos que o Peso inteiro.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T11-IT-03-v2.jpg" alt="A caçamba na lagoa. Caçamba meio submersa na lagoa da cava: a água exerce Empuxo para cima." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; <strong>A caçamba na lagoa.</strong> Caçamba meio submersa na lagoa da cava: a água exerce Empuxo para cima.</figcaption>
+  </figure>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><em>F</em><sub>emp</sub> = &rho;<sub>f</sub> &middot; <em>V</em><sub>sub</sub> &middot; <em>g</em></div></div>
+
+  <p>Aqui, &rho;<sub>f</sub> é a densidade do fluido (kg/m<sup>3</sup>) e <em>V</em><sub>sub</sub>, o volume do corpo que está dentro dele (m<sup>3</sup>). Lucas boia em repouso porque o Empuxo equilibra o Peso &mdash; veja o Esquema&nbsp;2: 588 = 1,0 &times; 10<sup>3</sup> &middot; <em>V</em><sub>sub</sub> &middot; 9,8, logo <em>V</em><sub>sub</sub> = 0,060&nbsp;m<sup>3</sup>, sessenta litros, quase o corpo inteiro.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T11-ESQ-10.png" alt="Lucas boiando" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 2</span> &mdash; <strong>Lucas boiando.</strong> Peso e Empuxo: mesma direção, sentidos opostos e mesma intensidade.</figcaption>
+  </figure>
+
+  <p>&mdash; Então o ar também exerce Empuxo? &mdash; perguntou Sofia.</p>
+  <p>&mdash; Exerce. Vocês estão mergulhados num fluido agora mesmo. Mas o ar é quase mil vezes menos denso que a água, e o Empuxo dele sobre uma pessoa vale menos de um newton. Para um balão de ar quente, faz toda a diferença.</p>
+  <p>Na usina de beneficiamento, a flotação separa minerais com a mesma física: bolhas de ar sobem na polpa e carregam para a superfície as partículas que se prendem a elas.</p>
+
+  </div><!-- fim topico -->
+
+  <div class="topico" id="topico-3">
+    <div class="topico-titulo">Tópico 3 &mdash; Elástica e Tração</div>
+
+  <p>Pedro tirou da mochila o estilingue herdado do avô: forquilha de goiabeira, duas tiras de borracha de câmara de pneu e uma alça de barbante. Esticou sem soltar. A borracha resistia, e resistia mais quanto mais ele puxava.</p>
+  <p>&mdash; Essa é a força <strong>Elástica</strong> &mdash; disse o professor. &mdash; A borracha deformada exerce força para voltar à forma original. A direção é a da deformação; o sentido, contrário a ela.</p>
+  <p>Em 1678, Robert Hooke mediu a regra com molas: a força é proporcional à deformação. A constante elástica <em>k</em> diz quão dura é a mola ou a borracha.</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><em>F</em><sub>el</sub> = <em>k</em> &middot; <em>x</em></div></div>
+
+  <p>Esticar o dobro dá o dobro da força. As duas tiras do estilingue, juntas, têm <em>k</em> = 2,0 &times; 10<sup>2</sup>&nbsp;N/m; esticadas <em>x</em> = 0,15&nbsp;m, exercem <em>F</em><sub>el</sub> = 30&nbsp;N &mdash; o esforço de segurar uma mochila de 3&nbsp;kg com a ponta dos dedos. Molas e coxins elásticos trabalham nas peneiras vibratórias, nos britadores e na suspensão de cada caminhão fora de estrada.</p>
+  <p>Lucas reparou que a pedrinha não toca a borracha: toca o barbante. A força que um fio, corda ou cabo esticado exerce é a <strong>Tração</strong>: tem a direção do fio e o sentido que sai do corpo para dentro do fio. Fio só puxa; ninguém empurra nada com um barbante. Num fio ideal, leve, a Tração tem a mesma intensidade nas duas pontas &mdash; veja o Esquema&nbsp;3.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T11-ESQ-11.png" alt="O estilingue esticado" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 3</span> &mdash; <strong>O estilingue esticado.</strong> A borracha exerce força Elástica; o barbante exerce Tração sobre a pedrinha.</figcaption>
+  </figure>
+
+  <p>Na Mina da Passagem, em Mariana, os vagonetes descem a galeria inclinada presos a um cabo de aço desde o século XIX &mdash; veja a Figura&nbsp;4. A NR-22 exige inspeção periódica desses cabos, dimensionados pela maior Tração que vão suportar; o varal do quintal trabalha com a mesma força.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T11-IT-04-v2.jpg" alt="O vagonete da Passagem. O cabo de aço segura o vagonete na galeria: Tração ao longo do cabo." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; <strong>O vagonete da Passagem.</strong> O cabo de aço segura o vagonete na galeria: Tração ao longo do cabo.</figcaption>
+  </figure>
+
+  <p>Um corpo pendurado em repouso por um cabo vertical recebe só Peso e Tração; como a resultante é nula:</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><em>T</em> = <em>P</em> = <em>m</em> &middot; <em>g</em></div></div>
+
+  <p>Uma caçamba de 500&nbsp;kg pendurada em repouso: <em>T</em> = 4,9 &times; 10<sup>3</sup>&nbsp;N, vertical, para cima.</p>
+  <p>Pedro já tinha ouvido o tio, eletricista, falar em &ldquo;tensão no cabo&rdquo;. O professor aproveitou para separar as palavras.</p>
+  <p><strong>Tração não é tensão.</strong> Tração é uma força, em newtons; tensão é força dividida pela área em que se distribui, em pascal (Pa = N/m<sup>2</sup>), e nesta disciplina não se aplica a fios e cabos ideais. A &ldquo;tensão&rdquo; do tio é ainda uma terceira grandeza, a tensão elétrica, em volts.</p>
+  <p>&mdash; Três grandezas, uma palavra só no dia a dia &mdash; disse o professor. &mdash; Na Física, cada uma tem o seu nome. Fio puxa com Tração.</p>
+
+  </div><!-- fim topico -->
+
+  <div class="topico" id="topico-4">
+    <div class="topico-titulo">Tópico 4 &mdash; Compressão: Normal e Atrito</div>
+
+  <p>Pedro conhecia a correia transportadora da usina, onde o tio trabalhava: a lona sobe inclinada, carregada de minério, e os blocos não escorregam &mdash; veja a Figura&nbsp;5.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T11-IT-05-v2.jpg" alt="Minério na correia. Blocos parados na correia inclinada: a lona exerce Compressão sobre o minério." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; <strong>Minério na correia.</strong> Blocos parados na correia inclinada: a lona exerce Compressão sobre o minério.</figcaption>
+  </figure>
+
+  <p>O professor pôs uma borracha sobre o caderno e levantou uma das pontas. A borracha ficou parada.</p>
+  <p>&mdash; Quem a segura? &mdash; perguntou.</p>
+  <p>&mdash; O caderno.</p>
+  <p>&mdash; Uma força só: a <strong>Compressão</strong>, que uma superfície exerce sobre outra quando as duas se apertam. Ela tem duas componentes: a <strong>Normal</strong> (<em>N</em>), perpendicular à superfície, que impede a borracha de afundar no papel, e o <strong>Atrito</strong> (<em>F</em><sub>at</sub>), paralelo a ela, que impede o escorregamento.</p>
+  <p>&mdash; Então são duas forças &mdash; disse Pedro.</p>
+  <p>&mdash; São duas <em>partes</em> de uma força, como a sombra de uma vara no chão e na parede. Quem conta forças conta a Compressão uma vez só.</p>
+  <p>Como as componentes são perpendiculares, a intensidade da Compressão sai do teorema de Pitágoras:</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><em>C</em><sup>2</sup> = <em>N</em><sup>2</sup> + <em>F</em><sub>at</sub><sup>2</sup></div></div>
+
+  <p>No bloco parado na correia, a Compressão da lona equilibra o Peso, e o Atrito aponta para cima, ao longo da lona &mdash; veja o Esquema&nbsp;4. O Atrito cresce para segurar o bloco só até um limite, que depende da Normal e do par de materiais:</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T11-ESQ-12.png" alt="Bloco na correia" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 4</span> &mdash; <strong>Bloco na correia.</strong> Peso e Compressão da lona, com as componentes Normal e Atrito tracejadas.</figcaption>
+  </figure>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><em>F</em><sub>at</sub> &le; &mu;<sub>e</sub> &middot; <em>N</em></div></div>
+
+  <p>O coeficiente de atrito estático, &mu;<sub>e</sub>, não tem unidade. Um bloco de 50&nbsp;kg (<em>P</em> = 490&nbsp;N) parado na correia a 20&deg; recebe da lona <em>N</em> = 461&nbsp;N e <em>F</em><sub>at</sub> = 168&nbsp;N; então <em>C</em> = &radic;(461<sup>2</sup> + 168<sup>2</sup>) &asymp; 491&nbsp;N, praticamente o Peso, em sentido oposto: a lona, sozinha, equilibra a Terra. Para lona de borracha e minério, &mu;<sub>e</sub> &asymp; 0,60, e o limite vale 0,60 &times; 461 = 277&nbsp;N. O bloco precisa de 168&nbsp;N: sobra margem. Se a correia sobe inclinada demais, o Atrito necessário passa do limite e o minério rola sobre quem trabalha embaixo.</p>
+  <p>Leonardo da Vinci foi um dos primeiros a medir o atrito, arrastando blocos sobre planos. As ladeiras de Ouro Preto foram calçadas no século XVIII com pé-de-moleque, pedras irregulares que dão aderência a cascos e rodas. O atrito era, literalmente, o que mantinha a cidade de pé. Na mina, o caminhão fora de estrada carregado sobe a rampa da cava porque a pista exerce Atrito nos pneus de tração, para cima da rampa; sem esse Atrito, as rodas girariam no mesmo lugar. Na cidade, o carro que desce a Rua Direita e freia depende do mesmo Atrito, agora entre o pneu travando e a pedra. Com chuva, cascalho solto ou pneu gasto, &mu;<sub>e</sub> cai, o limite cai junto, e a distância de frenagem cresce &mdash; na ladeira e na rampa da cava.</p>
+
+  </div><!-- fim topico -->
+
+  <div class="topico" id="topico-5">
+    <div class="topico-titulo">Tópico 5 &mdash; Aerodinâmica: Sustentação e Arrasto</div>
+
+  <p>Faltava a peteca. O Prof. Julio a soltou do alto, de lado; ela girou meia volta e desceu de bico &mdash; veja a Figura&nbsp;6.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T11-IT-06-v2.jpg" alt="A peteca cai de bico. Na queda, o ar freia mais as penas que o bico." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; <strong>A peteca cai de bico.</strong> Na queda, o ar freia mais as penas que o bico.</figcaption>
+  </figure>
+
+  <p>&mdash; Ponham a mão para fora da janela de um ônibus a 60&nbsp;km/h e me digam se o ar é vazio.</p>
+  <p>Pedro já tinha feito isso: a mão era empurrada para trás e, com a palma inclinada, também para cima. É uma força só, a <strong>Aerodinâmica</strong>, que o ar exerce sobre quem o atravessa. Suas componentes são o <strong>Arrasto</strong> (Ar), paralelo à velocidade em relação ao ar e de sentido oposto a ela, e a <strong>Sustentação</strong> (<em>S</em>), perpendicular a essa velocidade &mdash; a que segura a pipa e o avião.</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><em>F</em><sub>aer</sub><sup>2</sup> = <em>S</em><sup>2</sup> + Ar<sup>2</sup></div></div>
+
+  <p>O Arrasto cresce com a área de frente para o ar, com a densidade do ar (&rho;) e com o quadrado da velocidade: dobrar a velocidade quadruplica o Arrasto (<em>C</em><sub>A</sub> é o coeficiente de arrasto da forma, sem unidade).</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula">Ar = &frac12; &middot; <em>C</em><sub>A</sub> &middot; &rho; &middot; <em>A</em> &middot; <em>v</em><sup>2</sup></div></div>
+
+  <p>A peteca a 5,0&nbsp;m/s, com <em>C</em><sub>A</sub> = 0,8, <em>A</em> = 0,0050&nbsp;m<sup>2</sup> e o ar de Ouro Preto (&rho; = 1,1&nbsp;kg/m<sup>3</sup>, a 1&thinsp;100&nbsp;m de altitude), recebe Ar &asymp; 0,055&nbsp;N, cerca de um sétimo do seu Peso. Uma pipa que recebe do vento <em>S</em> = 3,0&nbsp;N e Ar = 4,0&nbsp;N recebe uma força Aerodinâmica de &radic;(9,0 + 16) = 5,0&nbsp;N.</p>
+  <p>Na peteca, a massa está no bico; o Arrasto, nas penas, leves e largas. Vindo de lado, o ar freia as penas mais que o bico: as penas ficam para trás, e o bico vai à frente &mdash; veja o Esquema&nbsp;5. Leonardo desenhou aves em voo; Santos-Dumont, mineiro de Cabangu, voou em 1906 apoiado na Sustentação; nas estradas da cava, o ar espalha a poeira que a NR-22 manda controlar com aspersão de água.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T11-ESQ-13.png" alt="A peteca em queda" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 5</span> &mdash; <strong>A peteca em queda.</strong> Peso no bico; força Aerodinâmica nas penas, quase só Arrasto, para cima.</figcaption>
+  </figure>
+
+  <p>Então o professor foi ao quadro e escreveu:</p>
+  <p><strong>P E T E C A</strong> &mdash; Peso, Elástica, Tração, Empuxo, Compressão, Aerodinâmica: as seis forças.</p>
+  <p><strong>N A S A</strong> &mdash; Normal, Atrito, Sustentação, Arrasto: as quatro componentes.</p>
+
+    <div class="quadro">
+      <div class="quadro-titulo">Quadro 3 &mdash; As seis forças e as quatro componentes</div>
+      <table>
+        <thead>
+          <tr><th><strong>Força</strong></th><th><strong>Agente</strong></th><th><strong>Direção e sentido</strong></th><th><strong>NASA</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Peso (<em>P</em>)</td><td>Terra</td><td>vertical, para baixo</td><td>&mdash;</td></tr>
+          <tr><td>Elástica (<em>F</em><sub>el</sub>)</td><td>mola ou borracha</td><td>da deformação, contrário a ela</td><td>&mdash;</td></tr>
+          <tr><td>Tração (<em>T</em>)</td><td>fio ou cabo</td><td>do fio, para dentro do fio</td><td>&mdash;</td></tr>
+          <tr><td>Empuxo (<em>F</em><sub>emp</sub>)</td><td>fluido</td><td>vertical, para cima</td><td>&mdash;</td></tr>
+          <tr><td>Compressão (<em>C</em>)</td><td>superfície de contato</td><td>depende do contato</td><td>Normal e Atrito</td></tr>
+          <tr><td>Aerodinâmica (<em>F</em><sub>aer</sub>)</td><td>ar ou outro fluido</td><td>depende da velocidade relativa</td><td>Sustentação e Arrasto</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <p>&mdash; Seis forças, quatro componentes. Componente não se conta como força. Agora, a folha: oito situações, da peteca ao vagonete. Desenhem as forças com seta cheia e as componentes com seta tracejada, cada uma com agente, direção e sentido.</p>
+
+  </div><!-- fim topico -->
+
+</div><!-- fim ato-ii -->
+
+<div class="ato" id="ato-iii">
+  <div class="ato-titulo">Ato III &mdash; O Fechamento</div>
+
+  <p>No fim da tarde de sexta-feira, os três voltaram à Praça Tiradentes. O sol já tinha descido atrás do Museu da Inconfidência, os postes começavam a acender, e o calçamento guardava o calor do dia. Na mochila de Sofia, junto da peteca, ia a folha das oito situações, já cheia de setas cheias e tracejadas. Atravessaram a praça rumo à coluna, como no sábado &mdash; veja a Figura&nbsp;7.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T11-IT-07-v2.jpg" alt="De volta à praça. O trio volta à praça ao entardecer, agora nomeando cada força da peteca." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; <strong>De volta à praça.</strong> O trio volta à praça ao entardecer, agora nomeando cada força da peteca.</figcaption>
+  </figure>
+
+  <p>Sofia bateu a peteca para cima, e os três falaram como num jogo combinado:</p>
+  <p>&mdash; Peso: a Terra, vertical, para baixo.</p>
+  <p>&mdash; Aerodinâmica: o ar. Arrasto contra o movimento, quase nada de Sustentação.</p>
+  <p>&mdash; E, no golpe &mdash; completou Pedro &mdash;, Compressão da mão: Normal e um pouco de Atrito.</p>
+  <p>A peteca desceu de bico e caiu na mão de Lucas.</p>
+  <p>&mdash; Ninguém encosta na peteca lá em cima &mdash; disse ele. &mdash; Quem exerce força nela está longe: a Terra embaixo e o ar em volta.</p>
+  <p>Sofia olhou as torres de São Francisco de Assis contra o céu do entardecer. Tudo o que estava parado na praça &mdash; a estátua, os postes, as janelas, eles três nos degraus &mdash; estava parado porque as forças se equilibravam; tudo o que se movia, porque alguma não se equilibrava. Na T12, as três Leis do Movimento de Isaac Newton vão dizer o que uma resultante não nula faz com o movimento &mdash; e por que a peteca continua subindo depois do golpe, sem mão nenhuma encostada nela.</p>
+
+</div><!-- fim ato-iii -->
+
+<div class="ato" id="conexoes">
+  <div class="ato-titulo">Problemas Interdisciplinares</div>
+
+  <p>Cinco problemas ligam a Física a outras áreas. Todos se resolvem com a Resolução Científica do Problema (RCP) em 5 passos: o primeiro aparece passo a passo; os demais, na resolução condensada. Neste capítulo, a incerteza das medidas não será considerada.</p>
+
+  <div class="c5-box">
+    <div class="c5-titulo">RCP &mdash; Resolução Científica do Problema em 5 passos</div>
+
+    <table class="c5-tabela">
+      <thead><tr><th>Passo</th><th>Pensamento Quantitativo<br><em>grandeza, equação e unidade</em></th><th>Pensamento Qualitativo<br><em>conceito ou leitura, sem conta</em></th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>O que a questão quer?</td><td>O que a questão quer?</td></tr>
+        <tr><td>2</td><td>O que eu tenho?</td><td>O que eu tenho?</td></tr>
+        <tr><td>3</td><td>Qual é o desenho?</td><td>Como eu separo as afirmações?</td></tr>
+        <tr><td>4</td><td>Minha solução</td><td>Julgo uma por uma</td></tr>
+        <tr><td>5</td><td>Confiro e respondo</td><td>Confiro e respondo</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px;">Depois dos cinco passos vem a <strong>resolução condensada</strong>: o mesmo caminho em poucas linhas.</p>
+  </div>
+
+  <div class="atividade">
+    <div class="atividade-titulo">1. Física e Engenharia de Minas: a caçamba na lagoa da cava</div>
+
+  <p></p>
+  <p>A caçamba de aço de uma escavadeira, de massa 2,0 &times; 10<sup>3</sup>&nbsp;kg, está em repouso, pendurada por dois cabos verticais iguais, com 0,15&nbsp;m<sup>3</sup> do seu volume dentro da água da lagoa da cava. Identifique as forças PETECA na caçamba, com agente, direção e sentido, e calcule a Tração em cada cabo. Compare com a caçamba fora da água.</p>
+
+    <details class="rcp">
+      <summary>Resolução Científica do Problema &mdash; Pensamento Quantitativo</summary>
+      <div class="rcp-step"><div class="rcp-step-label">1. O que a questão quer?</div><div class="rcp-step-text">A Tração em cada cabo com a caçamba parcialmente submersa e fora da água.</div></div>
+      <div class="rcp-step"><div class="rcp-step-label">2. O que eu tenho?</div><div class="rcp-step-text"><em>m</em> = 2,0 &times; 10<sup>3</sup>&nbsp;kg; <em>V</em><sub>sub</sub> = 0,15&nbsp;m<sup>3</sup>; &rho;<sub>água</sub> = 1,0 &times; 10<sup>3</sup>&nbsp;kg/m<sup>3</sup>; <em>g</em> = 9,8&nbsp;N/kg; dois cabos iguais; repouso.</div></div>
+      <div class="rcp-step"><div class="rcp-step-label">3. Qual é o desenho?</div><div class="rcp-step-text">A caçamba como um ponto: Peso (agente: Terra), vertical, para baixo; Empuxo (agente: água), vertical, para cima; duas Trações iguais (agentes: os cabos), verticais, para cima &mdash; veja o Esquema&nbsp;6. Repouso: resultante nula, 2T + <em>F</em><sub>emp</sub> = <em>P</em>.</div></div>
+      <div class="rcp-step"><div class="rcp-step-label">4. Minha solução</div><div class="rcp-step-text"><em>P</em> = 2&thinsp;000 &times; 9,8 = 19&thinsp;600&nbsp;N. <em>F</em><sub>emp</sub> = 1&thinsp;000 &times; 0,15 &times; 9,8 = 1&thinsp;470&nbsp;N. 2T = 19&thinsp;600 - 1&thinsp;470 = 18&thinsp;130&nbsp;N, logo <em>T</em> &asymp; 9,1 &times; 10<sup>3</sup>&nbsp;N. Fora da água: 2T' = 19&thinsp;600&nbsp;N, <em>T</em>' = 9,8 &times; 10<sup>3</sup>&nbsp;N.</div></div>
+      <div class="rcp-step"><div class="rcp-step-label">5. Confiro e respondo</div><div class="rcp-step-text">Cada cabo segura menos da metade do Peso, porque a água ajuda com 1,47&nbsp;kN; ao sair da água, a Tração sobe cerca de 8%. Resposta: <em>T</em> &asymp; 9,1&nbsp;kN na água e <em>T</em>' &asymp; 9,8&nbsp;kN fora dela; o cabo se dimensiona para a caçamba fora da água.</div></div>
+      <div class="rcp-step"><div class="rcp-step-label">Resolução condensada</div><div class="rcp-step-text"><em>T</em> = (<em>P</em> - <em>F</em><sub>emp</sub>)/2 = (19,6 - 1,47)/2 &asymp; 9,1&nbsp;kN em cada cabo; fora da água, <em>P</em>/2 = 9,8&nbsp;kN.</div></div>
+    </details>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T11-ESQ-14.png" alt="A caçamba na lagoa" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 6</span> &mdash; <strong>A caçamba na lagoa.</strong> Peso para baixo; Empuxo e duas Trações para cima, com os valores: resultante nula.</figcaption>
+  </figure>
+
+  </div>
+
+  <div class="atividade">
+    <div class="atividade-titulo">2. Física e Segurança do Trabalho: até que ângulo a correia pode subir?</div>
+
+  <p></p>
+  <p>Um bloco de minério de 50&nbsp;kg está parado na lona de uma correia que sobe a 20&deg;; o coeficiente de atrito estático entre lona e minério é 0,60. O bloco escorrega? Qual o maior ângulo em que ele ainda fica parado? Por que o projeto não deve usar esse ângulo? Use cos 20&deg; = 0,940 e sen&thinsp;20&deg; = 0,342.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T11-ESQ-15.png" alt="Bloco na correia a 20&amp;deg;" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 7</span> &mdash; <strong>Bloco na correia a 20&deg;.</strong> Peso e Compressão da lona; Normal e Atrito tracejados, com os valores.</figcaption>
+  </figure>
+
+  <p><strong>Resolução condensada.</strong> Veja o Esquema&nbsp;7. <em>P</em> = 490&nbsp;N; Normal = Pcos 20&deg; = 461&nbsp;N; Atrito necessário = <em>P</em>&thinsp;sen&thinsp;20&deg; = 168&nbsp;N; limite = 0,60 &times; 461 = 277&nbsp;N. Como 168&nbsp;N < 277&nbsp;N, o bloco <strong>não escorrega</strong>. No ângulo-limite, tg&thinsp;&theta; = &mu;<sub>e</sub> = 0,60, logo &theta; &asymp; 31&deg;, para qualquer massa. A 20&deg;, o Atrito usa só 61% do disponível. Mas lona molhada ou gasta e minério fino e úmido reduzem &mu;<sub>e</sub>: a correia opera bem abaixo de 31&deg;, com margem para chuva e desgaste, para o minério não rolar sobre quem trabalha embaixo.</p>
+
+  </div>
+
+  <div class="atividade">
+    <div class="atividade-titulo">3. Física e Educação Física: quantas forças agem na peteca?</div>
+
+  <p></p>
+  <p>Julgue as afirmações sobre a peteca em queda, depois do golpe. I. Agem nela exatamente duas forças: o Peso e a força Aerodinâmica. II. Sustentação e Arrasto são duas forças diferentes que o ar exerce sobre a peteca. A II justifica a I?</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T11-ESQ-16.png" alt="Quantas forças na peteca" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 8</span> &mdash; <strong>Quantas forças na peteca.</strong> Dois agentes, duas forças; Arrasto e Sustentação tracejados, componentes da Aerodinâmica.</figcaption>
+  </figure>
+
+  <p><strong>Resolução condensada.</strong> Veja o Esquema&nbsp;8. A peteca não toca nenhum sólido; os agentes são a Terra e o ar. I é <strong>verdadeira</strong>: dois agentes, duas forças (o Empuxo do ar é desprezível diante do Peso). II é <strong>falsa</strong>: Sustentação e Arrasto são componentes de uma força, a Aerodinâmica. Contá-las como forças daria quatro forças, e não duas. Com II falsa, ela não justifica a I; a justificativa correta de I é: há dois agentes, logo duas forças.</p>
+
+  </div>
+
+  <div class="atividade">
+    <div class="atividade-titulo">4. Física e Biologia: por que Lucas boia?</div>
+
+  <p></p>
+  <p>Com os pulmões cheios, o corpo humano tem densidade média de cerca de 970&nbsp;kg/m<sup>3</sup>. Lucas, de 60&nbsp;kg, boia parado na água doce. Calcule o volume do corpo, o volume submerso e a fração fora da água. Por que ele afunda devagar quando solta o ar dos pulmões?</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T11-ESQ-17.png" alt="Lucas boiando na água doce" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 9</span> &mdash; <strong>Lucas boiando na água doce.</strong> Peso e Empuxo de 588&nbsp;N: mesma direção, sentidos opostos.</figcaption>
+  </figure>
+
+  <p><strong>Resolução condensada.</strong> Veja o Esquema&nbsp;9. Boiando em repouso, <em>F</em><sub>emp</sub> = <em>P</em>. Volume do corpo: 60/970 &asymp; 0,062&nbsp;m<sup>3</sup> (62&nbsp;L). Volume submerso: 60/1&thinsp;000 = 0,060&nbsp;m<sup>3</sup> (60&nbsp;L). Fração submersa &asymp; 0,97: só <strong>cerca de 3%</strong> fica fora da água. Ao expirar, o volume cai e a massa não: a densidade passa de 1&thinsp;000&nbsp;kg/m<sup>3</sup>, e o Empuxo máximo fica menor que o Peso.</p>
+
+  </div>
+
+  <div class="atividade">
+    <div class="atividade-titulo">5. Física e História: o vagonete da Mina da Passagem</div>
+
+  <p></p>
+  <p>Um vagonete carregado de 800&nbsp;kg está parado numa galeria inclinada de 25&deg;, segurado só por um cabo paralelo aos trilhos; despreze o atrito. Calcule a Tração no cabo e a componente Normal dos trilhos. Use sen&thinsp;25&deg; = 0,423 e cos 25&deg; = 0,906.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T11-ESQ-18.png" alt="O vagonete na galeria a 25&amp;deg;" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 10</span> &mdash; <strong>O vagonete na galeria a 25&deg;.</strong> Peso, Tração do cabo e Compressão dos trilhos, só com a Normal.</figcaption>
+  </figure>
+
+  <p><strong>Resolução condensada.</strong> Veja o Esquema&nbsp;10. Forças: Peso (Terra), vertical, para baixo; Tração (cabo), paralela aos trilhos, para cima da rampa; Compressão dos trilhos, só com a componente Normal. <em>P</em> = 7&thinsp;840&nbsp;N; <em>T</em> = <em>P</em>&thinsp;sen&thinsp;25&deg; &asymp; 3,3 &times; 10<sup>3</sup>&nbsp;N; <em>N</em> = Pcos 25&deg; &asymp; 7,1 &times; 10<sup>3</sup>&nbsp;N. O cabo segura menos da metade do Peso, porque a Compressão dos trilhos equilibra a maior parte dele. Quanto mais inclinada a galeria, maior a Tração: num poço vertical, o cabo seguraria o Peso inteiro. Por isso os poços verticais exigem cabos mais robustos que as galerias inclinadas.</p>
+
+  </div>
+
+</div><!-- fim conexoes -->
+
+<div class="ciencia-arte" id="ciencia-arte">
+  <div class="ciencia-arte-titulo">Ciência e Arte</div>
+  <div class="ciencia-arte-obra"><strong>Pintura:</strong> <em>Ouro Preto: Noite de São João</em> &mdash; Alberto da Veiga Guignard, 1942, óleo sobre madeira &mdash; Museu de Arte Moderna de Nova York (MoMA)</div>
+  <blockquote>Balões acesos sobem entre as igrejas de Ouro Preto e ficam suspensos no ar da noite.</blockquote>
+  <p>Guignard pintou as festas de São João em paisagens sem chão firme. O balão sobe porque o ar quente de dentro é menos denso que o ar frio de fora: o Empuxo do ar supera o Peso. A Figura&nbsp;8 mostra uma cena noturna criada para esta trilha. Soltar balão, hoje, é crime ambiental (Lei 9.605/1998, art.&nbsp;42).</p>
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T11-IT-08-v2.jpg" alt="Balões sobre as igrejas. Balões acesos sobem sobre as igrejas: o Empuxo do ar supera o Peso." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; <strong>Balões sobre as igrejas.</strong> Balões acesos sobem sobre as igrejas: o Empuxo do ar supera o Peso.</figcaption>
+  </figure>
+  <p><em>Leonardo viu que toda ação humana depende da força, do peso e da resistência; Hooke mediu a mesma ideia na mola que se estica na proporção da força; Guignard a pôs em balões que flutuam sobre as igrejas de Ouro Preto. Três cérebros, o mesmo gesto.</em></p>
+</div>
+
+<!-- ═══════════════════ REFERÊNCIAS ═══════════════════ -->
+<div class="refs" id="referencias">
+  <div class="refs-titulo">Referências e autoria</div>
+  <p>Referências e declaração de autoria: <a href="https://nidecop-jafb.github.io/fc1-oa/" target="_blank" rel="noopener">nidecop-jafb.github.io/fc1-oa</a> (aba Documentos) e volume da Etapa.</p>
+</div>
+
+</div><!-- fim .conteudo -->
+
+<!-- ═══════════════════ ENCERRAMENTO ═══════════════════ -->
+<div class="encerramento">
+  <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
+</div>
+<div class="footer-line"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T11 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
+
+<!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
+<script>
+// ─── READING PROGRESS ───
+window.addEventListener('scroll', function() {
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  var pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+// ─── SAVE/RESTORE SCROLL POSITION ───
+var STORAGE_KEY = 'T11-TT-v3';
+window.addEventListener('beforeunload', function() {
+  try { localStorage.setItem(STORAGE_KEY + '-scroll', window.scrollY); } catch(e) {}
+});
+window.addEventListener('load', function() {
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY + '-scroll');
+    if (saved) { setTimeout(function() { window.scrollTo(0, parseInt(saved)); }, 100); }
+  } catch(e) {}
+});
+
+// ─── FONT SIZE ───
+var fontSteps = [1.0, 1.15, 1.30];
+var fontIdx = 1;
+try {
+  var savedFont = localStorage.getItem(STORAGE_KEY + '-font');
+  if (savedFont !== null) fontIdx = parseInt(savedFont);
+} catch(e) {}
+
+function applyFontSize() {
+  document.documentElement.style.setProperty('--fs-base', fontSteps[fontIdx] + 'rem');
+  document.getElementById('btnFontMinus').classList.toggle('active', fontIdx === 0);
+  document.getElementById('btnFontReset').classList.toggle('active', fontIdx === 1);
+  document.getElementById('btnFontPlus').classList.toggle('active', fontIdx === 2);
+  try { localStorage.setItem(STORAGE_KEY + '-font', fontIdx); } catch(e) {}
+}
+applyFontSize();
+
+document.getElementById('btnFontMinus').addEventListener('click', function() { fontIdx = 0; applyFontSize(); });
+document.getElementById('btnFontReset').addEventListener('click', function() { fontIdx = 1; applyFontSize(); });
+document.getElementById('btnFontPlus').addEventListener('click', function() { fontIdx = 2; applyFontSize(); });
+
+// ─── THEME TOGGLE ───
+function getTheme() {
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY + '-theme');
+    if (saved) return saved;
+  } catch(e) {}
+  return 'dark';
+}
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem(STORAGE_KEY + '-theme', t); } catch(e) {}
+}
+setTheme(getTheme());
+
+document.getElementById('btnTheme').addEventListener('click', function() {
+  var current = document.documentElement.getAttribute('data-theme');
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+// ─── TOC SIDEBAR ───
+var tocBtn = document.getElementById('tocToggle');
+var tocSidebar = document.getElementById('tocSidebar');
+tocBtn.addEventListener('click', function() {
+  tocSidebar.classList.toggle('open');
+  creditosSidebar.classList.remove('open');
+  musicaSidebar.classList.remove('open');
+  ineditismoSidebar.classList.remove('open');
+  figurasSidebar.classList.remove('open');
+});
+tocSidebar.querySelectorAll('a').forEach(function(a) {
+  a.addEventListener('click', function() { tocSidebar.classList.remove('open'); });
+});
+
+// ─── CREDITOS SIDEBAR ───
+var creditosBtn = document.getElementById('creditosToggle');
+var creditosSidebar = document.getElementById('creditosSidebar');
+creditosBtn.addEventListener('click', function() {
+  creditosSidebar.classList.toggle('open');
+  tocSidebar.classList.remove('open');
+  musicaSidebar.classList.remove('open');
+  ineditismoSidebar.classList.remove('open');
+  figurasSidebar.classList.remove('open');
+});
+
+// ─── MUSICA SIDEBAR ───
+var musicaBtn = document.getElementById('musicaToggle');
+var musicaSidebar = document.getElementById('musicaSidebar');
+musicaBtn.addEventListener('click', function() {
+  musicaSidebar.classList.toggle('open');
+  tocSidebar.classList.remove('open');
+  creditosSidebar.classList.remove('open');
+  ineditismoSidebar.classList.remove('open');
+  figurasSidebar.classList.remove('open');
+});
+
+// ─── INEDITISMO SIDEBAR ───
+var ineditismoBtn = document.getElementById('ineditismoToggle');
+var ineditismoSidebar = document.getElementById('ineditismoSidebar');
+ineditismoBtn.addEventListener('click', function() {
+  ineditismoSidebar.classList.toggle('open');
+  tocSidebar.classList.remove('open');
+  creditosSidebar.classList.remove('open');
+  musicaSidebar.classList.remove('open');
+  figurasSidebar.classList.remove('open');
+});
+
+// ─── FIGURAS SIDEBAR ───
+var figurasBtn = document.getElementById('figurasToggle');
+var figurasSidebar = document.getElementById('figurasSidebar');
+figurasBtn.addEventListener('click', function() {
+  figurasSidebar.classList.toggle('open');
+  tocSidebar.classList.remove('open');
+  creditosSidebar.classList.remove('open');
+  musicaSidebar.classList.remove('open');
+  ineditismoSidebar.classList.remove('open');
+});
+
+// Close all sidebars when clicking outside
+document.addEventListener('click', function(e) {
+  if (!tocSidebar.contains(e.target) && e.target !== tocBtn) {
+    tocSidebar.classList.remove('open');
+  }
+  if (!creditosSidebar.contains(e.target) && e.target !== creditosBtn) {
+    creditosSidebar.classList.remove('open');
+  }
+  if (!musicaSidebar.contains(e.target) && e.target !== musicaBtn) {
+    musicaSidebar.classList.remove('open');
+  }
+  if (!ineditismoSidebar.contains(e.target) && e.target !== ineditismoBtn) {
+    ineditismoSidebar.classList.remove('open');
+  }
+  if (!figurasSidebar.contains(e.target) && e.target !== figurasBtn) {
+    figurasSidebar.classList.remove('open');
+  }
+});
+var audioHint = document.getElementById('audioHint');
+if (audioHint) {
+  audioHint.addEventListener('click', function(e) {
+    e.stopPropagation();
+    tocSidebar.classList.remove('open');
+    creditosSidebar.classList.remove('open');
+    ineditismoSidebar.classList.remove('open');
+    figurasSidebar.classList.remove('open');
+    musicaSidebar.classList.add('open');
+  });
+}
+</script>
+<!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
+<style>
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle:hover { color: #C8A84B; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel.open { transform: translateX(0); }
+.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
+.aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
+/* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
+.musica-toggle { top: 128px !important; }
+.ineditismo-toggle { top: 210px !important; }
+.toc-toggle { top: 330px !important; }
+.creditos-toggle { top: 418px !important; }
+.figuras-toggle, .figuras-sidebar { display: none !important; }
+/* Celular: a aba fica sobre o conteudo, porque em tela estreita o texto ocupa
+   a largura toda e o trilho e `position: fixed` na borda esquerda. Abrir uma
+   faixa no body empurra TUDO para a direita — vale para a aba Site e para o
+   trilho do TT (Musica/Ineditismo/Sumario/Creditos), todos em left: 0.
+   Com `box-sizing: border-box` (padrao nos OAs) nao cria rolagem lateral. */
+@media (max-width: 600px) {
+  body { padding-left: 30px; }
+  .aba-site-toggle { font-size: .6rem; padding: 6px 6px; }
+  .aba-site-painel { width: 86vw; }
+}
+@media print { .aba-site-toggle, .aba-site-painel { display: none !important; } }
+</style>
+<button class="aba-site-toggle" id="abaSiteToggle">Site</button>
+<aside class="aba-site-painel" id="abaSitePainel">
+  <h3>Site</h3>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/#t11">Ver todos os OAs da trilha</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/">Início do site</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fe1-oa/">Disciplina irmã: FE1 — Física Experimental 1</a>
+</aside>
+<script>
+(function () {
+  var t = document.getElementById('abaSiteToggle');
+  var p = document.getElementById('abaSitePainel');
+  var outras = '.metodo-sidebar,.musica-sidebar,.ineditismo-sidebar,.toc-sidebar,.projeto-sidebar,.creditos-sidebar,.figuras-sidebar';
+  t.addEventListener('click', function () {
+    p.classList.toggle('open');
+    document.querySelectorAll(outras).forEach(function (s) { s.classList.remove('open'); });
+  });
+  document.addEventListener('click', function (e) {
+    if (!p.contains(e.target) && e.target !== t) { p.classList.remove('open'); }
+  });
+})();
+</script>
+</body>
+</html>
