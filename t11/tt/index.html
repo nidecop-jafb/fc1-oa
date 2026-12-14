@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T11 · Principais Forças da Mecânica Clássica — Texto Temático v3</title>
-<style>
-  input, button, select, textarea { font-family: inherit; }
+<title>T11 · Principais Forças da Mecânica Clássica — Texto Temático v4</title>
+<style data-fc1-tema="fixo">
 /* ═══ DESIGN SYSTEM: BRUTALISMO CIENTIFICO ═══ */
 :root {
   --azul: oklch(0.65 0.22 45);
@@ -68,51 +67,9 @@ body {
 .progress-top .bar { height: 100%; background: var(--ouro); width: 0%; transition: width 0.1s; }
 
 /* ═══ TOOLBAR (font size + theme) ═══ */
-.toolbar {
-  position: fixed; top: 3px; right: 0; z-index: 999;
-  display: flex; gap: 2px; padding: 6px 10px;
-  background: var(--superficie); border-bottom: 1px solid var(--cinza-borda); border-left: 1px solid var(--cinza-borda);
-}
-.toolbar button {
-  background: none; border: 1px solid var(--cinza-borda); color: var(--cinza);
-  font-family: var(--font); font-size: 0.75rem; padding: 4px 8px; cursor: pointer;
-  border-radius: 0; transition: color 0.15s, border-color 0.15s;
-}
-.toolbar button:hover { color: var(--texto); border-color: var(--texto); }
-.toolbar button.active { color: var(--ouro); border-color: var(--ouro); }
 
 /* ═══ TOC SIDEBAR ═══ */
-.toc-toggle {
-  position: fixed; top: 275px; left: 0; z-index: 998;
-  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
-  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
-  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
-  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
-  transition: color 0.15s;
-}
-.toc-toggle:hover { color: var(--ouro); }
 
-.toc-sidebar {
-  position: fixed; top: 60px; left: 0; z-index: 997;
-  width: 280px; max-height: calc(100vh - 80px); overflow-y: auto;
-  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
-  padding: 20px 16px 20px 40px; transform: translateX(-100%); transition: transform 0.25s;
-}
-.toc-sidebar.open { transform: translateX(0); }
-.toc-sidebar h3 {
-  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px;
-  color: var(--cinza); margin-bottom: 12px;
-}
-.toc-sidebar a {
-  display: block; padding: 6px 0; font-size: 0.85rem; color: oklch(0.75 0 0);
-  text-decoration: none; border-bottom: 1px solid oklch(0.22 0.02 260);
-  transition: color 0.15s;
-}
-[data-theme="light"] .toc-sidebar a { border-bottom-color: oklch(0.90 0.02 260); }
-.toc-sidebar a:hover { color: var(--ouro); }
-.toc-sidebar a.toc-ato { font-weight: 700; color: var(--azul); font-size: 0.9rem; }
-.toc-sidebar a.toc-topico { padding-left: 16px; font-size: 0.8rem; }
-.toc-sidebar a.toc-extra { font-style: italic; color: var(--cinza); font-size: 0.8rem; }
 
 /* ═══ HEADER ═══ */
 .header {
@@ -297,126 +254,13 @@ p strong { color: var(--branco); }
 [data-theme="light"] .audio-hint { background: oklch(0.94 0.03 95); color: oklch(0.30 0 0); }
 
 /* ═══ CREDITOS / CIP SIDEBAR ═══ */
-.creditos-toggle {
-  position: fixed; top: 365px; left: 0; z-index: 998;
-  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
-  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
-  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
-  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
-  transition: color 0.15s;
-}
-.creditos-toggle:hover { color: var(--ouro); }
 
 /* ═══ MUSICA TOGGLE + SIDEBAR ═══ */
-.musica-toggle {
-  position: fixed; top: 60px; left: 0; z-index: 998;
-  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
-  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
-  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
-  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
-  transition: color 0.15s;
-}
-.musica-toggle:hover { color: var(--ouro); }
-.musica-sidebar {
-  position: fixed; top: 0; left: 0; z-index: 996;
-  width: 340px; height: 100vh; overflow-y: auto;
-  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
-  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
-  font-family: var(--font); font-size: 0.95rem; line-height: 1.7;
-  color: var(--texto);
-}
-.musica-sidebar.open { transform: translateX(0); }
-.musica-sidebar .musica-titulo {
-  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
-  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
-}
-.musica-sidebar .musica-ref { font-style: italic; color: var(--cinza); margin-bottom: 16px; display: block; }
-.musica-sidebar .musica-tags { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-.musica-sidebar .musica-tag {
-  background: var(--ouro); color: oklch(0.12 0 0); font-weight: 700;
-  font-size: 0.75rem; padding: 4px 10px; text-transform: uppercase; letter-spacing: 1px;
-}
-.musica-sidebar .musica-album { font-weight: 700; color: var(--branco); margin-bottom: 8px; }
-.musica-sidebar .musica-detail { color: var(--cinza); font-size: 0.85rem; margin-bottom: 16px; }
-.musica-sidebar .musica-link {
-  display: inline-block; padding: 8px 16px; background: var(--erro);
-  color: oklch(0.98 0 0); font-weight: 700; font-size: 0.8rem;
-  text-decoration: none; letter-spacing: 0.5px; transition: opacity 0.15s;
-}
-.musica-sidebar .musica-link:hover { opacity: 0.85; }
 
 /* ═══ INEDITISMO TOGGLE + SIDEBAR ═══ */
-.ineditismo-toggle {
-  position: fixed; top: 145px; left: 0; z-index: 998;
-  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
-  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
-  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
-  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
-  transition: color 0.15s;
-}
-.ineditismo-toggle:hover { color: var(--ouro); }
-.ineditismo-sidebar {
-  position: fixed; top: 0; left: 0; z-index: 996;
-  width: 340px; height: 100vh; overflow-y: auto;
-  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
-  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
-  font-family: var(--font); font-size: 0.95rem; line-height: 1.7;
-  color: var(--texto);
-}
-.ineditismo-sidebar.open { transform: translateX(0); }
-.ineditismo-sidebar .ineditismo-titulo {
-  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
-  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
-}
-.ineditismo-sidebar p {
-  font-size: 0.95rem; color: oklch(0.65 0 0); line-height: 1.7; margin-bottom: 10px;
-}
-[data-theme="light"] .ineditismo-sidebar p { color: oklch(0.40 0 0); }
 
 /* ═══ FIGURAS TOGGLE + SIDEBAR ═══ */
-.figuras-toggle {
-  position: fixed; top: 460px; left: 0; z-index: 998;
-  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
-  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
-  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
-  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
-  transition: color 0.15s;
-}
-.figuras-toggle:hover { color: var(--ouro); }
-.figuras-sidebar {
-  position: fixed; top: 0; left: 0; z-index: 996;
-  width: 380px; height: 100vh; overflow-y: auto;
-  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
-  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
-  font-family: var(--font); font-size: 0.88rem; line-height: 1.7;
-  color: var(--texto);
-}
-.figuras-sidebar.open { transform: translateX(0); }
-.figuras-sidebar .figuras-titulo {
-  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
-  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
-}
-.figuras-sidebar p {
-  font-size: 0.85rem; color: var(--texto); margin-bottom: 8px; line-height: 1.5;
-}
-.figuras-sidebar .figura-num { color: var(--azul); font-weight: 700; }
 
-.creditos-sidebar {
-  position: fixed; top: 0; left: 0; z-index: 996;
-  width: 340px; height: 100vh; overflow-y: auto;
-  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
-  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
-  font-family: var(--font); font-size: 0.85rem; line-height: 1.7;
-  color: var(--texto);
-}
-.creditos-sidebar.open { transform: translateX(0); }
-.creditos-sidebar p {
-  font-family: var(--font); font-size: 0.85rem; color: var(--texto);
-  line-height: 1.6; margin-bottom: 4px;
-}
 .creditos-titulo, .cip-titulo {
   font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
@@ -623,9 +467,6 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
   /* Gutter para as abas laterais: sem ele, as abas fixas da borda esquerda
      cobrem o texto durante a rolagem em tela estreita. */
   .conteudo { padding: 0 14px 0 46px; }
-  .toc-toggle, .musica-toggle, .ineditismo-toggle, .creditos-toggle, .figuras-toggle { font-size: 0.6rem; padding: 6px 6px; }
-  .toc-sidebar, .musica-sidebar, .ineditismo-sidebar, .creditos-sidebar, .figuras-sidebar { width: 82vw; }
-  .toolbar { padding: 4px 8px; }
   .ato-titulo { font-size: 1rem; letter-spacing: 2px; }
   .topico-titulo { font-size: 1.2rem; }
   .equacao-formula { font-size: 1.2rem; }
@@ -641,7 +482,6 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
 /* ═══ PRINT ═══ */
 @media print {
   body { background: white !important; color: #1A1A1A !important; padding-bottom: 0 !important; }
-  .progress-top, .toolbar, .toc-toggle, .toc-sidebar, .creditos-toggle, .creditos-sidebar, .musica-toggle, .musica-sidebar, .ineditismo-toggle, .ineditismo-sidebar, .figuras-toggle, .figuras-sidebar, .capa-scroll, .audio-hint { display: none !important; }
   .capa { min-height: auto !important; background: none !important; padding: 30px 20px !important; }
   .header { background: none !important; }
   .ato-titulo { color: #1F3864 !important; border-top-color: #CCC !important; }
@@ -656,8 +496,6 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
 /* PADRAO-ABAS-CREDITOS (decisao do autor 2026-09-02): cargos dos Creditos na secundaria (verde), caixa normal. */
 .creditos-cargo { color: var(--verde); text-transform: none; }
 /* PADRAO-ABAS-MUSICA (decisao do autor 2026-09-02): album e artistas na cor primaria (ouro). */
-.musica-sidebar .musica-album { color: var(--ouro); }
-.musica-sidebar .musica-detail strong { color: var(--ouro); }
 .fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
 .fecho-marcas svg { width: 30px; height: 30px; display: block; }
 .fecho-marcas a, .fa-marcas a { display: flex; }
@@ -665,171 +503,580 @@ blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal
 .desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
 .desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 </style>
+<style>
+  input, button, select, textarea { font-family: inherit; }
+/* ABAS:CSS-INICIO */
+/* ==== ABAS LATERAIS (padrao dos TT digitais) ==== */
+.aba-toggle { position: fixed; left: 0; z-index: 998; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #999; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; }
+.aba-toggle:hover { color: #C8A84B; }
+#abaSiteT { top: 56px; }
+#abaMetodoT { top: 120px; }
+#abaMusicaT { top: 208px; }
+#abaEtapa1T { top: 296px; }
+#abaEtapa2T { top: 396px; }
+#abaEtapa3T { top: 496px; }
+#abaDocumentosT { top: 596px; }
+#abaCreditosT { top: 732px; }
+.aba-painel { position: fixed; top: 0; left: 0; z-index: 997; width: 380px; max-width: 88vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-painel.open { transform: translateX(0); }
+.aba-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 14px; }
+.aba-painel p { margin-bottom: 11px; }
+.aba-painel strong { color: #C8A84B; font-weight: normal; }
+.aba-painel em { color: #ddd; }
+.aba-painel a.aba-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
+.aba-painel a.aba-btn:hover { border-color: #C8A84B; color: #C8A84B; }
+.aba-painel .aba-nota { font-size: .8rem; color: #888; }
+.aba-painel ol { margin: 0 0 14px 0; padding-left: 22px; }
+.aba-painel ol li { margin-bottom: 7px; font-size: .88rem; }
+.aba-painel ul.apoio { list-style: none; margin: 0 0 14px 0; padding-left: 22px; border-left: 1px dashed #444; }
+.aba-painel ul.apoio li { margin-bottom: 7px; font-size: .88rem; }
+#abaMetodo b { color: #C8A84B; }
+#abaMusica b { color: #C8A84B; }
+.aba-painel .parada-t { font-family: 'Courier New', Courier, monospace; font-size: .82rem; letter-spacing: 1px; color: #4CAF7D; font-weight: 700; margin: 20px 0 6px; }
+.aba-painel .parada-n { font-size: 1.05rem; text-transform: uppercase; }
+.aba-painel .parada-q { text-transform: lowercase; }
+.aba-painel .parada-porque { color: #ddd; font-size: .88rem; margin-bottom: 11px; }
+.aba-painel .aba-sec { font-family: 'Courier New', Courier, monospace; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 20px 0 12px; }
+.aba-painel .aba-tags { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+.aba-painel .aba-tag { background: #C8A84B; color: #14120d; font-weight: 700; font-size: .72rem; padding: 4px 10px; text-transform: uppercase; letter-spacing: 1px; }
+.aba-painel b { color: #C8A84B; font-weight: 700; }
+.aba-painel .aba-cargo { font-family: 'Courier New', Courier, monospace; font-size: .8rem; font-weight: 700; letter-spacing: 1px; color: #4CAF7D; border-bottom: 1px solid #444; padding-bottom: 3px; margin: 14px 0 4px; }
+.aba-painel .aba-nome { margin-bottom: 0; color: #ddd; }
+.aba-painel .regra { border: 1px solid #C8A84B; padding: 12px 14px; margin: 14px 0 4px; font-size: .88rem; }
+.aba-painel .rcp-ramo { border-left: 3px solid #C8A84B; padding: 2px 0 2px 12px; margin: 0 0 14px; }
+.aba-painel .rcp-qual { border-left-color: #4CAF7D; }
+.aba-painel .rcp-t { font-family: 'Courier New', Courier, monospace; font-size: .82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #C8A84B; margin: 0 0 2px; }
+.aba-painel .rcp-qual .rcp-t { color: #4CAF7D; }
+.aba-painel .rcp-l { font-size: .82rem; color: #aaa; font-style: italic; margin: 0 0 8px; }
+.aba-painel .rcp-ramo ol { margin-bottom: 4px; }
+.aba-painel .rcp-c { font-size: .88rem; }
+.aba-painel .rcp-f { font-size: .88rem; color: #ddd; font-style: italic; }
+@media (max-width: 800px) {
+  /* gutter: as abas fixas nao cobrem o conteudo em tela estreita */
+  .wrap { padding-left: 46px; }
+  .aba-toggle { font-size: .6rem; padding: 6px 6px; }
+}
+/* painel Site no molde da Oficina IA (FC1, 2026-11-26) */
+#abaSite { font-size: 1rem; }
+#abaSite .site-end { font-family: 'Courier New', Courier, monospace; font-size: .95rem; color: #7FB2D6; background: #26272c; border-left: 3px solid #C8A84B; padding: 10px 12px; }
+#abaSite .site-end span { white-space: nowrap; }
+#abaSite .fis-intro { color: #e8e8e8; font-size: 1.05rem; }
+#abaSite .qr-box { display: flex; flex-direction: column; align-items: center; text-align: center; background: #26272c; padding: 16px 12px 10px; margin: 18px 0 14px; }
+#abaSite .qr-box img { width: 200px; height: 200px; max-width: 100%; background: white; padding: 8px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+#abaSite .qr-box p { color: #aaa; font-size: .9rem; margin: 10px 0 0; }
+#abaSite a.aba-btn { text-align: center; font-weight: 700; padding: 13px 14px; }
+#abaSite a.aba-btn.sug { background: #C8A84B; border-color: #C8A84B; color: #fff; }
+#abaSite a.aba-btn.sug:hover { background: #D4B65E; color: #fff; }
+  .aba-painel .etapa-tr { margin: 0 0 12px; }
+  .aba-painel .etapa-tr a.aba-btn { margin: 0; }
+  .aba-painel .etapa-tr .prep { display: block; padding: 11px 14px; border: 1px dashed #444; color: #9a9a9a; font-size: .88rem; }
+  .aba-painel .etapa-tr .prep em { display: block; font-size: .78rem; color: #7f7f7f; margin-top: 4px; font-style: normal; }
+/* ABAS:CSS-FIM */
+
+</style>
+<!-- TOPO-FC1-CABECA:INICIO -->
+<script data-fc1-tema="fixo">(function () {
+  var h = document.documentElement, t, l;
+  try { t = localStorage.getItem('fc1-tema'); l = localStorage.getItem('fc1-letra'); } catch (e) { /* sem localStorage */ }
+  if (t !== 'claro' && t !== 'escuro') { t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro'; }
+  h.setAttribute('data-tema', t);
+  if (l === 'g' || l === 'gg') { h.setAttribute('data-letra', l); }
+  var vistas = [], regras = [], el = document.createElement('style'), meta = document.querySelector('meta[name="theme-color"]');
+  var metaEsc = meta ? meta.getAttribute('content') : '';
+  el.id = 'fc1Claro'; el.setAttribute('data-fc1-tema', 'fixo');
+  function hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, d = mx - mn, H = 0, S = 0;
+    if (d) { S = d / (1 - Math.abs(2 * L - 1)); H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) { H += 360; } }
+    return [H, S, L];
+  }
+  function rgb(H, S, L) {
+    var c = (1 - Math.abs(2 * L - 1)) * S, x = c * (1 - Math.abs((H / 60) % 2 - 1)), m = L - c / 2, p;
+    p = H < 60 ? [c, x, 0] : H < 120 ? [x, c, 0] : H < 180 ? [0, c, x] : H < 240 ? [0, x, c] : H < 300 ? [x, 0, c] : [c, 0, x];
+    return [Math.round((p[0] + m) * 255), Math.round((p[1] + m) * 255), Math.round((p[2] + m) * 255)];
+  }
+  function lum(c) {
+    var v = c.map(function (k) { k /= 255; return k <= 0.03928 ? k / 12.92 : Math.pow((k + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function saida(c, a) { return a < 1 ? 'rgba(' + c.join(', ') + ', ' + a + ')' : 'rgb(' + c.join(', ') + ')'; }
+  function oklch(L, C, H) {
+    var A = C * Math.cos(H * Math.PI / 180), B = C * Math.sin(H * Math.PI / 180);
+    var l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3),
+        s = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3);
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+            -0.0041960863 * l - 0.7034186147 * m + 1.7076127010 * s].map(function (k) {
+      k = k <= 0.0031308 ? 12.92 * k : 1.055 * Math.pow(k, 1 / 2.4) - 0.055; return Math.round(Math.min(1, Math.max(0, k)) * 255); });
+  }
+  /* texto e borda precisam de 4,5:1 sobre o cinza-claro dos paineis (luminancia ~0,75), e entao tambem sobre o branco */
+  function escurecer(x, n, alvo) { var L = x[2], b = alvo || 0.70; while (L > 0.03 && (b / (lum(n) + 0.05)) < 4.6) { L -= 0.02; n = rgb(x[0], x[1], L); } return n; }
+  /* fundo: neutro escuro vira claro; cor de marca fica. Texto e borda: neutro inverte (e escurece se ficou
+     cinza-medio); cor de marca escurece. manter=true: texto sobre fundo de cor (botao) fica como esta. */
+  /* fundo: true = fundo; 'var' = variavel CSS (o uso e desconhecido: neutro so inverte, marca escura vira clara) */
+  function cor(c, a, fundo, manter) {
+    var x = hsl(c[0], c[1], c[2]), neutro = (Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2])) < 40;
+    if (neutro) {
+      if (manter) { return null; }
+      var y = [x[0], x[1], 1 - x[2]], n = rgb(y[0], y[1], y[2]);
+      return saida(fundo || a < 0.5 ? n : escurecer(y, n), a);
+    }
+    if (fundo === 'var' && x[2] < 0.22) { return saida(rgb(x[0], x[1], 1 - x[2]), a); }
+    if (fundo === true) { return x[2] < 0.22 ? saida(rgb(x[0], x[1], 1 - x[2]), a) : null; }
+    if (a < 0.5) { return null; }
+    var e = escurecer(x, c);
+    return e === c ? null : saida(e, a);
+  }
+  var NOMES = { white: [255, 255, 255], black: [0, 0, 0] };
+  function ler1(m, hx, nome) {
+    var c, a = 1, p;
+    if (hx) {
+      if (hx.length === 3 || hx.length === 4) { hx = hx.replace(/./g, '$&$&'); }
+      c = [0, 2, 4].map(function (i) { return parseInt(hx.substr(i, 2), 16); });
+      if (hx.length === 8) { a = parseInt(hx.substr(6, 2), 16) / 255; }
+      return [c, a];
+    }
+    if (nome) { return [NOMES[nome.toLowerCase()], 1]; }
+    p = m.replace(/^[a-z]+\(|\)$/gi, '').split(/[\s,\/]+/).filter(Boolean).map(function (k) { return /%$/.test(k) ? parseFloat(k) / 100 : parseFloat(k); });
+    if (p.length < 3 || p.slice(0, 3).some(isNaN)) { return null; }
+    if (/^oklch/i.test(m)) { c = oklch(p[0], p[1], p[2]); } else { c = p.slice(0, 3).map(Math.round); }
+    if (p.length > 3) { a = p[3]; }
+    return [c, a];
+  }
+  var COR = /#([0-9a-f]{3,8})\b|(?:rgba?|oklch)\([^)]*\)|\b(white|black)\b/gi;
+  function trocar(v, fundo, manter) {
+    return v.replace(COR, function (m, hx, nome) {
+      var x = ler1(m, hx, nome);
+      return (x && cor(x[0], x[1], fundo, manter)) || m;
+    });
+  }
+  function um(v) {     /* a primeira cor de um valor, como [rgb, alfa] */
+    var m = (v || '').match(COR); if (!m) { return null; }
+    var t = m[0]; return ler1(t, t.charAt(0) === '#' ? t.slice(1) : '', /^(white|black)$/i.test(t) ? t : '');
+  }
+  var VARS = {};       /* valor ORIGINAL (tema escuro) das variaveis da raiz, lido antes da folha clara valer */
+  function original(nome) {
+    if (!(nome in VARS)) { VARS[nome] = getComputedStyle(h).getPropertyValue(nome).trim(); }
+    return VARS[nome];
+  }
+  function deCor(v) {   /* o fundo da regra e uma cor de marca opaca (botao verde, etiqueta azul)? */
+    var k = /var\(\s*(--[\w-]+)/.exec(v || '');
+    if (k) { v = original(k[1]); }
+    var x = um(v);
+    return !!x && x[1] >= 0.5 && (Math.max.apply(null, x[0]) - Math.min.apply(null, x[0])) >= 40;
+  }
+  var PROP = /color$|^background|^border-(top|right|bottom|left)-color$|^outline-color$|^fill$|^stroke$|^--/;
+  function regra(r, sai) {
+    if (r.cssRules && r.type !== 1) {
+      var dentro = []; ler(r.cssRules, dentro);
+      if (dentro.length && r.media) { sai.push('@media ' + r.media.mediaText + ' {\n' + dentro.join('\n') + '\n}'); }
+      else if (dentro.length && r.conditionText) { sai.push('@supports ' + r.conditionText + ' {\n' + dentro.join('\n') + '\n}'); }
+      return;
+    }
+    if (r.type !== 1 || /\bimg\b/i.test(r.selectorText)) { return; }
+    /* com var() no atalho `background`, o longhand vem vazio: ler o atalho tambem */
+    var s = r.style, comCor = deCor(s.getPropertyValue('background-color') || s.getPropertyValue('background')), out = [];
+    for (var i = 0; i < s.length; i++) {
+      var n = s[i];
+      if (n === 'box-shadow') {   /* sombra preta forte faz faixa escura no fundo claro: suaviza */
+        var sv = s.getPropertyValue(n), sw = sv.replace(/rgba\(\s*0,\s*0,\s*0,\s*([\d.]+)\s*\)/g, function (m, a) { return 'rgba(0, 0, 0, ' + Math.min(+a, 0.16) + ')'; });
+        if (sw !== sv) { out.push('box-shadow: ' + sw); }
+        continue;
+      }
+      if (!PROP.test(n)) { continue; }
+      var v = s.getPropertyValue(n), f = /^background/.test(n) ? true : /^--/.test(n) ? 'var' : false;
+      var w = trocar(v, f, n === 'color' && comCor);
+      if (n === 'background-color' && comCor) {   /* botao de cor com letra branca: escurece o fundo ate ler bem */
+        var cl = um(s.getPropertyValue('color')), bx = um(v);
+        if (cl && bx && lum(cl[0]) > 0.8) { var hb = hsl(bx[0][0], bx[0][1], bx[0][2]); w = saida(escurecer(hb, bx[0], 1.05), bx[1]); }
+      }
+      if (w !== v) { out.push(n + ': ' + w + (s.getPropertyPriority(n) ? ' !important' : '')); }
+    }
+    if (comCor) {   /* botao de cor com letra escura e fundo por variavel: o fundo fica com a cor original */
+      var bv = s.getPropertyValue('background-color') || s.getPropertyValue('background'), kv = /var\(\s*(--[\w-]+)/.exec(bv),
+          lc = um(s.getPropertyValue('color'));
+      if (kv && lc && lum(lc[0]) < 0.2) { out.push('background-color: ' + original(kv[1])); }
+    }
+    if (out.length) { sai.push(r.selectorText + ' { ' + out.join('; ') + ' }'); }
+  }
+  function ler(lista, sai) { for (var i = 0; i < lista.length; i++) { regra(lista[i], sai); } }
+  function varrer() {
+    var fs = document.styleSheets;
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i], dono = f.ownerNode;
+      if (vistas.indexOf(f) >= 0 || (dono && dono.getAttribute && dono.getAttribute('data-fc1-tema'))) { continue; }
+      vistas.push(f);
+      try { ler(f.cssRules, regras); } catch (e) { /* folha de outra origem */ }
+    }
+    el.textContent = regras.join('\n');
+    [].forEach.call(document.querySelectorAll('[style]'), function (n) {
+      if (n.hasAttribute('data-fc1-esc')) { return; }
+      var v = n.getAttribute('style'), w = v.replace(/(^|;)\s*((?:background|color|border)[a-z-]*)\s*:([^;]*)/gi, function (m, a, p, val) {
+        return a + p + ':' + trocar(val, /^background/i.test(p), false); });
+      if (w !== v) { n.setAttribute('data-fc1-esc', v); n.setAttribute('data-fc1-cla', w); }
+    });
+    aplicar();
+  }
+  function aplicar() {
+    var claro = h.getAttribute('data-tema') === 'claro';
+    el.media = claro ? 'all' : 'not all';
+    if (meta) { meta.setAttribute('content', claro ? '#ffffff' : metaEsc); }
+    [].forEach.call(document.querySelectorAll('[data-fc1-esc]'), function (n) {
+      n.setAttribute('style', n.getAttribute(claro ? 'data-fc1-cla' : 'data-fc1-esc')); });
+  }
+  window.fc1Tema = function (novo) {
+    h.setAttribute('data-tema', novo);
+    try { localStorage.setItem('fc1-tema', novo); } catch (e) { /* sem localStorage */ }
+    aplicar();
+  };
+  document.head.appendChild(el);
+  varrer();
+  document.addEventListener('DOMContentLoaded', function () { varrer(); document.body.appendChild(el); });
+})();</script>
+<!-- TOPO-FC1-CABECA:FIM -->
+<script data-fc1-tema="fixo">(function () {
+  var h = document.documentElement;
+  function ponte() { h.setAttribute("data-theme", h.getAttribute("data-tema") === "claro" ? "light" : "dark"); }
+  ponte();
+  new MutationObserver(ponte).observe(h, { attributes: true, attributeFilter: ["data-tema"] });
+})();</script>
 </head>
 <body>
+<!-- TOPO-FC1:INICIO -->
+<style data-fc1-tema="fixo">
+html[data-letra="g"] { font-size: 125%; }
+html[data-letra="gg"] { font-size: 137.5%; }
+.fc1-topo { position: fixed; top: 8px; right: 8px; z-index: 999; display: flex; gap: 6px; font-family: 'Courier New', Courier, monospace; }
+.fc1-topo .tb { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; margin: 0;
+  background: #1a1b1f; color: #4CAF7D; border: 1px solid #444; border-radius: 6px; cursor: pointer; text-decoration: none;
+  font: 700 18px/1 'Courier New', Courier, monospace; letter-spacing: 0; }
+.fc1-topo .tb:hover, .fc1-topo .tb.ativo { border-color: #C8A84B; background: #C8A84B; color: #fff; }
+.fc1-topo .tb:disabled { opacity: .4; cursor: default; background: #1a1b1f; color: #4CAF7D; border-color: #444; }
+.fc1-topo .tb svg { width: 20px; height: 20px; display: block; }
+.fc1-topo .tb .lua, html[data-tema="claro"] .fc1-topo .tb .sol { display: none; }
+html[data-tema="claro"] .fc1-topo .tb .lua { display: block; }
+.fc1-topo .tb.crono-btn { min-width: 38px; width: auto; padding: 0 8px; font-size: 15px; }
+.fc1-topo .fc1-caixa { position: relative; }
+.fc1-menu { position: absolute; top: 44px; right: 0; min-width: 250px; background: #1a1b1f; border: 1px solid #444;
+  border-top: 3px solid #C8A84B; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.fc1-menu[hidden] { display: none; }
+.fc1-menu a, .fc1-menu span { display: block; padding: 11px 16px; color: #e8e8e8; text-decoration: none; font-size: 15px; line-height: 1.4; }
+.fc1-menu a + a, .fc1-menu a + span, .fc1-menu span + a, .fc1-menu span + span { border-top: 1px solid #333; }
+.fc1-menu a:hover { background: #26272c; color: #4CAF7D; }
+.fc1-menu small { display: block; color: #9a9a9a; font-size: 12px; }
+.fc1-menu .off { color: #8a8a8a; cursor: default; }
+.fc1-menu .tit { color: #4CAF7D; font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding-bottom: 6px; }
+.fc1-estilo { position: fixed; top: 54px; right: 8px; z-index: 999; width: 400px; max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 66px); overflow-y: auto; background: #1a1b1f; color: #c4c4c4; border: 1px solid #444;
+  border-top: 3px solid #C8A84B; padding: 18px 20px 16px; font-size: 15px; line-height: 1.6; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.fc1-estilo[hidden] { display: none; }
+.fc1-estilo h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444;
+  padding: 0 30px 8px 0; margin: 0 0 14px; }
+.fc1-estilo .fechar { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: none; border: 1px solid #444;
+  color: #c4c4c4; font: 700 18px/1 'Courier New', Courier, monospace; cursor: pointer; }
+.fc1-estilo p { margin: 0 0 11px; max-width: none; }
+.fc1-estilo .est-lead { color: #e8e8e8; font-size: 16px; line-height: 1.5; }
+.fc1-estilo ul.dims { list-style: none; margin: 0 0 14px; padding: 0; }
+.fc1-estilo ul.dims li { background: #26272c; border-left: 3px solid #4CAF7D; padding: 9px 12px; margin: 0 0 8px; max-width: none; }
+.fc1-estilo ul.dims strong { display: block; color: #4CAF7D; font-weight: 700; }
+.fc1-estilo .est-ref { border-top: 1px solid #444; padding-top: 10px; margin-top: 14px; font-size: 12.5px; color: #9a9a9a; }
+.fc1-estilo a.est-btn { display: block; text-align: center; padding: 12px 14px; margin: 0 0 8px; border: 1px solid #C8A84B;
+  background: #C8A84B; color: #fff; font-weight: 700; text-decoration: none; line-height: 1.35; }
+.fc1-estilo a.est-btn small { display: block; font-weight: 400; font-size: 12.5px; opacity: .9; }
+.fc1-estilo a.est-btn-2 { background: #26272c; color: #4CAF7D; border-color: #4CAF7D; }
+.fc1-estilo a.est-btn:hover { filter: brightness(1.12); }
+html[data-tema="claro"] .fc1-topo .tb { background: #fff; color: #2E7A52; border-color: #c8c8c8; }
+html[data-tema="claro"] .fc1-topo .tb:hover, html[data-tema="claro"] .fc1-topo .tb.ativo { background: #7A5F12; border-color: #7A5F12; color: #fff; }
+html[data-tema="claro"] .fc1-topo .tb:disabled { background: #fff; color: #2E7A52; border-color: #c8c8c8; }
+html[data-tema="claro"] .fc1-menu, html[data-tema="claro"] .fc1-estilo { background: #fff; border-color: #d5d8dd; border-top-color: #7A5F12;
+  box-shadow: 0 10px 28px rgba(0,0,0,.18); color: #2a2a2a; }
+html[data-tema="claro"] .fc1-menu a, html[data-tema="claro"] .fc1-menu span { color: #1c1c1c; border-top-color: #e0e2e6; }
+html[data-tema="claro"] .fc1-menu a:hover { background: #eef2f7; color: #2E7A52; }
+html[data-tema="claro"] .fc1-menu small, html[data-tema="claro"] .fc1-menu .off { color: #6a6a6a; }
+html[data-tema="claro"] .fc1-menu .tit { color: #2E7A52; }
+html[data-tema="claro"] .fc1-estilo h3 { color: #7A5F12; border-bottom-color: #d5d8dd; }
+html[data-tema="claro"] .fc1-estilo .fechar { color: #2a2a2a; border-color: #c8c8c8; }
+html[data-tema="claro"] .fc1-estilo .est-lead { color: #1c1c1c; }
+html[data-tema="claro"] .fc1-estilo ul.dims li { background: #f3f5f7; border-left-color: #2E7A52; }
+html[data-tema="claro"] .fc1-estilo ul.dims strong { color: #2E7A52; }
+html[data-tema="claro"] .fc1-estilo .est-ref { border-top-color: #d5d8dd; color: #5f5f5f; }
+html[data-tema="claro"] .fc1-estilo a.est-btn { background: #7A5F12; border-color: #7A5F12; color: #fff; }
+html[data-tema="claro"] .fc1-estilo a.est-btn-2 { background: #fff; color: #2E7A52; border-color: #2E7A52; }
+/* as barras de navegacao fixas das paginas de documento descem para baixo dos icones */
+.doc-barra, .agr-barra { top: 54px !important; }
+.doc-barra:not(.vis) { transform: translateY(calc(-100% - 60px)) !important; }
+@media (max-width: 900px) { body { padding-top: 54px; } }
+@media (max-width: 420px) {
+  .fc1-topo { gap: 4px; right: 6px; }
+  .fc1-topo .tb { width: 34px; height: 34px; font-size: 16px; }
+  .fc1-topo .tb.crono-btn { min-width: 34px; width: auto; padding: 0 5px; font-size: 13px; }
+  .fc1-topo .tb svg { width: 18px; height: 18px; }
+  .fc1-menu { top: 40px; }
+}
+#fc1CronoMenu { right: auto; left: 0; }
+@media print { .fc1-topo, .fc1-estilo { display: none !important; } }
+.fc1-topo .tb:hover, .fc1-topo .tb.ativo { color: #14120D; }
+.fc1-estilo a.est-btn { color: #14120D; }
+html[data-tema="claro"] .fc1-topo .tb:hover, html[data-tema="claro"] .fc1-topo .tb.ativo, html[data-tema="claro"] .fc1-estilo a.est-btn { color: #fff; }
+.fc1-estilo a.est-btn-2 { color: #4CAF7D; }
+html[data-tema="claro"] .fc1-estilo a.est-btn-2 { color: #2E7A52; }
+body > header { padding-top: 54px !important; }
+#fc1AvaMenu { right: auto; left: 0; }
+footer a.fc1-voltar { display: inline-block; margin: 4px 0 16px; padding: 11px 20px; min-height: 44px; box-sizing: border-box; border: 2px solid #C8A84B; border-radius: 6px; background: #1a1b1f; color: #E8C96B; font: 700 1rem/1.3 'Courier New', Courier, monospace; letter-spacing: 0; text-decoration: none; }
+footer a.fc1-voltar:hover, footer a.fc1-voltar:focus-visible { background: #C8A84B; color: #14120D; }
+html[data-tema="claro"] footer a.fc1-voltar { background: #fff; color: #6B5414; border-color: #9A7B22; }
+html[data-tema="claro"] footer a.fc1-voltar:hover { background: #9A7B22; color: #fff; }
+</style>
+<div class="fc1-topo"><a class="tb" href="../../index.html" aria-label="Início" title="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a><div class="fc1-caixa"><button class="tb" id="fc1AvaBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fc1AvaMenu" aria-label="Fique ligado" title="Fique ligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg></button><nav class="fc1-menu" id="fc1AvaMenu" hidden><span class="tit">Fique ligado</span><a href="../../avisos/">Avisos<small>novidades, prazos e notas</small></a><a href="../../presenca/">Lista de Presença<small>durante a aula no Wi-Fi do IFMG</small></a><a href="../../sugestoes/">Dúvidas e Sugestões<small>texto ou áudio para a equipe</small></a><a href="../../rubricas/">Rubricas<small>pontos e notas por etapas</small></a><a href="../../retorno/">Ficha de Retorno (FR)<small>o retorno da sua prova</small></a><a href="../../celular/">Problema no Site<small>problema de tela, funcionamento · print, texto ou áudio</small></a><a href="https://nidecop-jafb.github.io/painel-ecossistema/monitoria-v1.html?de=fc1" target="_blank" rel="noopener">Monitoria<small>registro das entregas</small></a><a href="../../correcao/">Professor(a)<small>correção de provas</small></a></nav></div><div class="fc1-caixa"><button class="tb" id="fc1CronoBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fc1CronoMenu" aria-label="Cronometrar" title="Cronometrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M12 2.5v3"/></svg></button><nav class="fc1-menu" id="fc1CronoMenu" hidden><span class="tit">Cronometrar uma sessão</span><a href="../../sessao/pre/">Pré-aula · T0A a T10<small>até 20 min</small></a><a href="../../sessao/aula/">Aula · T0A a T10<small>até 45 min</small></a><a href="../../sessao/pos/">Pós-aula · T0A a T10<small>até 20 min</small></a><a href="../../sessao/aula-livro/">Aula · da T11 em diante<small>até 100 min</small></a><a href="../../index.html#etapa3">Pré-aula e Pós-aula da T11 em diante<small>sessão de 30 min na página de cada trilha</small></a></nav></div><button class="tb" id="fc1LetraMenos" type="button" aria-label="Diminuir a letra" title="Diminuir a letra">A&minus;</button><button class="tb" id="fc1LetraMais" type="button" aria-label="Aumentar a letra" title="Aumentar a letra">A+</button><button class="tb" id="fc1TemaBtn" type="button" aria-label="Mudar o tema"><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button><a class="tb" href="../../instalar/" aria-label="Instalar" title="Instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7"/><path d="M9 11l3 3 3-3"/><path d="M10 18h4"/></svg></a><button class="tb" id="fc1EstiloBtn" type="button" aria-controls="fc1Estilo" aria-expanded="false" aria-label="Estilo de aprendizagem" title="Estilo de aprendizagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button></div>
+<aside class="fc1-estilo" id="fc1Estilo" hidden aria-label="Estilo de aprendizagem"><h3>Estilo de aprendizagem</h3><button class="fechar" id="fc1EstiloFechar" type="button" aria-label="Fechar">&times;</button>
+  <p class="est-lead">Conhecer o seu estilo de aprendizagem é descobrir como você prefere receber, processar e organizar o
+  que aprende — na aula e na hora de estudar em casa. O Índice de Estilos de Aprendizagem de Felder e Soloman olha
+  para quatro dimensões, cada uma com dois polos:</p>
+  <ul class="dims">
+    <li><strong>Ativo ou Reflexivo</strong>Aprender resolvendo e discutindo com os colegas, ou pensando sozinho antes de responder.</li>
+    <li><strong>Sensorial ou Intuitivo</strong>Partir de exemplos concretos — a correia, a britagem, o dia a dia —, ou da ideia geral e do modelo.</li>
+    <li><strong>Visual ou Verbal</strong>Lembrar melhor do gráfico, do esquema e da figura, ou do texto escrito e da explicação falada.</li>
+    <li><strong>Sequencial ou Global</strong>Seguir a trilha passo a passo, ou ver o assunto inteiro antes de entrar nos detalhes.</li>
+  </ul>
+  <p>Ninguém é um polo só: cada um pende para um lado, com mais ou menos força, e isso muda com a prática. Não existe
+  estilo melhor nem pior.</p>
+  <p>Vale duas vezes: saber o seu jeito ajuda a escolher como estudar a trilha, e lembrar que cada colega tem o dele
+  ajuda no estudo em grupo — um explica pelo desenho, outro pela conta, outro pela história.</p>
+  <p>Com esse retrato, você escolhe estratégias (e usos da IA) que combinam com o seu jeito e treina, de propósito, o polo que usa menos. Responda de novo em cada Etapa e veja como o seu perfil muda.</p>
+  <a class="est-btn" href="../../estilo/">Responder o questionário<small>20 perguntas · cerca de 5 min</small></a>
+  <p class="est-ref">FELDER, R. M.; SOLOMAN, B. A. <em>Index of Learning Styles Questionnaire</em>. Raleigh: North Carolina State University.</p>
+</aside>
+<script>(function () {
+  var h = document.documentElement, $ = function (id) { return document.getElementById(id); };
+  var menos = $('fc1LetraMenos'), mais = $('fc1LetraMais'), passos = ['', 'g', 'gg'];
+  function atual() { return Math.max(0, passos.indexOf(h.getAttribute('data-letra') || '')); }
+  function mostrar() { var i = atual(); menos.disabled = i === 0; mais.disabled = i === passos.length - 1; }
+  function letra(d) {
+    var i = Math.min(passos.length - 1, Math.max(0, atual() + d));
+    if (passos[i]) { h.setAttribute('data-letra', passos[i]); } else { h.removeAttribute('data-letra'); }
+    try { localStorage.setItem('fc1-letra', passos[i]); } catch (e) { /* sem localStorage */ }
+    mostrar(); window.dispatchEvent(new Event('resize'));
+  }
+  menos.addEventListener('click', function (e) { e.stopPropagation(); letra(-1); });
+  mais.addEventListener('click', function (e) { e.stopPropagation(); letra(1); });
+  mostrar();
+  var tb = $('fc1TemaBtn');
+  function rotulo() { var r = h.getAttribute('data-tema') === 'claro' ? 'Mudar para o modo escuro' : 'Mudar para o modo claro'; tb.setAttribute('aria-label', r); tb.title = r; }
+  tb.addEventListener('click', function (e) { e.stopPropagation(); if (window.fc1Tema) { window.fc1Tema(h.getAttribute('data-tema') === 'claro' ? 'escuro' : 'claro'); } rotulo(); });
+  rotulo();
+  var abertos = [['fc1CronoBtn', 'fc1CronoMenu'], ['fc1AvaBtn', 'fc1AvaMenu'], ['fc1EstiloBtn', 'fc1Estilo']];
+  function fechar(menos1) { abertos.forEach(function (p) { var b = $(p[0]), m = $(p[1]); if (b && m && p[0] !== menos1) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); b.classList.remove('ativo'); } }); }
+  abertos.forEach(function (p) {
+    var b = $(p[0]), m = $(p[1]);
+    if (!b || !m) { return; }
+    b.addEventListener('click', function (e) { e.stopPropagation(); var abre = m.hidden; fechar(p[0]); m.hidden = !abre; b.setAttribute('aria-expanded', abre ? 'true' : 'false'); b.classList.toggle('ativo', abre); });
+    m.addEventListener('click', function (e) { e.stopPropagation(); });
+  });
+  var x = $('fc1EstiloFechar'); if (x) { x.addEventListener('click', function () { fechar(''); }); }
+  document.addEventListener('click', function () { fechar(''); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fechar(''); } });
+})();</script>
+<!-- TOPO-FC1:FIM -->
+<!-- TT-NAVEGADOR-FC1 (tt_navegador_fc1.py) -->
+<!-- ABAS:INICIO -->
+<!-- ABAS:INICIO -->
+<!-- ABAS LATERAIS -->
+<button class="aba-toggle" id="abaSiteT">Site</button>
+<aside class="aba-painel" id="abaSite">
+  <h3>Site</h3>
+  <p>O endereço do site é</p>
+  <p class="site-end"><span>nidecop-jafb.github.io</span><wbr>/<span>fc1-oa</span></p>
+  <p class="fis-intro">Ele abre direto, sem senha nem cadastro. Nos OAs com envio, você se identifica só pelo RA.</p>
+  <div class="qr-box"><img src="../../_qr/fc1-oa-qr.png" alt="QR code que abre o site da Física Conceitual 1" width="200" height="200">
+    <p>Aponte a câmera do celular para o QR code para abrir o site.</p></div>
+  <p>Funciona no celular e no computador. Para instalar, toque no ícone <strong>Instalar</strong>, no topo.</p>
+  <a class="aba-btn" href="../../_qr/">QR do site e cartaz A3 · imprimir</a>
+  <a class="aba-btn" href="../../ineditismo/">Ineditismo · por que estas Trilhas são inéditas</a>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fe1-oa/">Disciplina irmã: FE1 — Física Experimental 1</a>
+  <a class="aba-btn" href="../../agradecimentos/">Agradecimentos · Física e Poesia</a>
+</aside>
+
+<button class="aba-toggle" id="abaMetodoT">Método</button>
+<aside class="aba-painel" id="abaMetodo">
+  <h3>Método de Estudo</h3>
+  <p>A ordem não é burocracia: ela segue como o cérebro aprende — preparação (pergunta antes da resposta), construção ativa (recuperar em vez de reler) e consolidação (revisão no mesmo dia e revisões espaçadas, com o sono fazendo a parte dele).</p>
+  <p class="parada-t"><span class="parada-n">Pré-Aula</span> · <span class="parada-q">em casa, antes da aula</span></p>
+  <p class="parada-porque">Preparar o cérebro para o que será discutido em sala: chegar à aula com pergunta na cabeça, não com a página em branco.</p>
+  <ol>
+    <li><b>Ponto de Partida (PP)</b> — vale nota · antes da aula · 10 min<br><span class="aba-nota">Responder antes de estudar cria erro produtivo: o cérebro marca a lacuna e passa a procurar a resposta. Testar antes de ensinar aumenta o que fica depois — e a curiosidade aberta aqui melhora a fixação do que vem a seguir.</span></li>
+    <li><b>Resumo em Áudio (MD)</b> — ouvir · 6 min (curto) ou 20 min (padrão)<br><span class="aba-nota">O áudio monta o esqueleto do assunto antes da leitura. Com o mapa geral pronto, a memória de trabalho gasta menos esforço para entender o texto — menos carga cognitiva, mais compreensão.</span></li>
+    <li><b>Texto Temático (TT)</b> — leitura · ~40 min<br><span class="aba-nota">Leitura profunda sobre um esquema já ativado: o detalhe novo gruda no que você acabou de ouvir. Ouvir e depois ler codifica o mesmo conteúdo por duas vias e deixa dois caminhos de recuperação.</span></li>
+    <li><b>Cartões Didáticos (CD)</b> — 25 cartões · revisão ativa<br><span class="aba-nota">Recuperação ativa: lembrar custa esforço, e é esse esforço que fixa. Reler dá a sensação de saber; tentar lembrar produz memória de verdade.</span></li>
+    <li><b>Infográfico (IG)</b> — painel visual · sem nota<br><span class="aba-nota">Organiza em imagem o que foi lido em palavras: codificação dupla (verbal e visual) e visão do todo. O cérebro guarda muito melhor o que está estruturado do que o que está solto.</span></li>
+    <li><b>Testinho (TN)</b> — vale nota · antes da aula · 10 min<br><span class="aba-nota">Fecha a Pré-Aula medindo o que ficou, com correção na hora. Erro corrigido na véspera vira aprendizagem; erro descoberto na prova, não.</span></li>
+  </ol>
+  <p class="parada-t"><span class="parada-n">Aula</span> · <span class="parada-q">no encontro presencial, com o professor</span></p>
+  <p class="parada-porque">Construir o conhecimento junto: é aqui que o professor sustenta o raciocínio no ponto em que você ainda não anda sozinho.</p>
+  <ol>
+    <li><b>Folha de Atividades (FA)</b> — impressa · escrever à mão e entregar na monitoria de Física — Pavilhão de Física<br><span class="aba-nota">Escrever à mão obriga a traduzir com as próprias palavras em vez de copiar: o que a gente gera fica mais do que o que a gente transcreve.</span></li>
+    <li><b>Apresentação da Aula (AP)</b> — slides da aula · rever depois<br><span class="aba-nota">Atenção conjunta e fio condutor. O professor é o andaime: sustenta o que você ainda não faz sozinho — e o andaime sai quando a estrutura para em pé.</span></li>
+    <li><b>Provinha (PR)</b> — vale nota · nos últimos minutos da aula<br><span class="aba-nota">Teste curto logo após a construção: consolida enquanto o traço ainda está fresco e mostra, ali mesmo, o que precisa voltar.</span></li>
+  </ol>
+  <p class="parada-t"><span class="parada-n">Pós-Aula</span> · <span class="parada-q">a partir do mesmo dia da aula</span></p>
+  <p class="parada-porque">Consolidar. A memória não se fixa no momento da aula, e sim depois — em boa parte durante o sono da noite em que ocorreu a aula.</p>
+  <ol>
+    <li><b>Tarefa Mínima (TM)</b> — vale nota · no mesmo dia da aula<br><span class="aba-nota">O que é revisto ANTES de dormir entra na fila de consolidação da noite. É o "aula dada, aula estudada hoje" de Piazzi — e a neurociência do sono explica por que funciona.</span></li>
+    <li><b>Tarefa Complementar (TC)</b> — até 3 dias após a aula<br><span class="aba-nota">Repetição espaçada: voltar quando a lembrança já começou a cair rende muito mais do que repetir tudo no mesmo dia. É a resposta direta à curva do esquecimento.</span></li>
+    <li><b>Trabalho (TR)</b> — vale nota · até 6 dias após a aula · peso 20%<br><span class="aba-nota">Segundo intervalo de espaçamento, agora com transferência: aplicar o conceito a um problema novo é o que transforma memória em competência.</span></li>
+  </ol>
+  <div class="aba-sec">Da Trilha 11 em diante</div>
+  <p>Da Trilha 11 em diante, cada trilha é um encontro sobre o livro <em>Física Identidade</em> (Bonjorno), a partir do Tema 06, Leis de Newton e força. A Pré-aula e a Pós-aula são uma sessão de estudo de 30 min cada, aberta no site, com o livro impresso e o caderno; no meio, a aula presencial de 100 min.</p>
+  <ol>
+    <li><b>Fase 1 · Aquecimento — até 10 min</b><br><span class="aba-nota">Responda no celular as 3 perguntas iniciais, abra o livro na página da sessão, ouça o Resumo em Áudio e refaça o exemplo resolvido.</span></li>
+    <li><b>Fase 2 · Estudo focado — até 15 min</b><br><span class="aba-nota">Resolva no caderno 3 questões do livro pelos 5 passos, cada uma com a resolução condensada. Travou? Grave a dúvida em áudio logo abaixo da questão.</span></li>
+    <li><b>Fase 3 · Atividade final — até 5 min</b><br><span class="aba-nota">Analise e refine: refaça a questão em que mais travou e use o prompt da página para a IA apontar o primeiro erro, sem dar a resposta. Na última sessão do tema, faça também a Folha de Atividades e entregue na monitoria.</span></li>
+  </ol>
+  <p class="parada-porque">Toque no cronômetro, no alto da página da sessão, e aperte “Começar o aquecimento”. Ele passa de uma fase para a outra sozinho, avisa quando falta 1 minuto e, aos 30, é hora da pausa.</p>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fc1-oa/_cartazes/FC1-cartaz-sessao-A3-v1.pdf" target="_blank" rel="noopener">Cartaz A3 da sessão de 30 min · Abrir o PDF (1 página)</a>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fc1-oa/_cartazes/FC1-qr-sessoes-A4-v2.pdf" target="_blank" rel="noopener">QR das 15 sessões · Abrir o PDF (1 página)</a>
+  <div class="aba-sec">Resolução Científica do Problema (RCP) — os 5 passos</div>
+  <div class="rcp-ramo rcp-quant">
+    <p class="rcp-t">Pensamento Quantitativo</p>
+    <p class="rcp-l">Problema com grandeza, equação e unidade.</p>
+    <ol>
+      <li><b>O que a questão quer?</b><br><span class="aba-nota">Reescrever o que a questão quer que eu responda</span></li>
+      <li><b>O que eu tenho?</b><br><span class="aba-nota">Separar dados: números, medidas e unidades</span></li>
+      <li><b>Qual é o desenho?</b><br><span class="aba-nota">Escolher estratégia ou estimar o resultado</span></li>
+      <li><b>Minha solução</b><br><span class="aba-nota">Equacionar, calcular e comparar com as alternativas</span></li>
+      <li><b>Confiro e respondo</b><br><span class="aba-nota">Conferir se o número faz sentido, comparar e marcar uma ou mais alternativas</span></li>
+    </ol>
+  </div>
+  <div class="rcp-ramo rcp-qual">
+    <p class="rcp-t">Pensamento Qualitativo</p>
+    <p class="rcp-l">Questão conceitual ou de leitura, sem conta.</p>
+    <ol>
+      <li><b>O que a questão quer?</b><br><span class="aba-nota">Reescrever o que a questão quer que eu interprete</span></li>
+      <li><b>O que eu tenho?</b><br><span class="aba-nota">Separar evidências do texto, da imagem e da fonte</span></li>
+      <li><b>Como eu separo as afirmações?</b><br><span class="aba-nota">Propor uma leitura com base nas evidências</span></li>
+      <li><b>Julgo uma por uma</b><br><span class="aba-nota">Confrontar cada alternativa com as evidências</span></li>
+      <li><b>Confiro e respondo</b><br><span class="aba-nota">Marcar e justificar em uma frase</span></li>
+    </ol>
+  </div>
+  <p class="rcp-c"><strong>A resolução condensada.</strong> É o caminho dos 5 passos em poucas linhas, do tamanho que cabe no tempo da Pré-Aula, Aula e Pós-Aula.</p>
+  <p class="rcp-f">Errar faz parte: cada erro anotado vira o degrau da próxima trilha.</p>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fc1-oa/_cartazes/FC1-cartaz-rcp-A3-v1.pdf" target="_blank" rel="noopener">Cartaz A3 da RCP · Abrir o PDF (1 página)</a>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fc1-oa/_cartazes/FC1-folha-rcp-A4-v1.pdf" target="_blank" rel="noopener">Folha A4 da RCP, frente e verso · Abrir o PDF (2 páginas)</a>
+  <div class="regra"><strong>Não pule nenhum objeto de aprendizagem. Se pulou, volte.</strong><br>Cada objeto de aprendizagem prepara o terreno do seguinte: sem o Ponto de Partida o texto não encontra pergunta; sem o texto a aula vira cópia; sem a Pós-Aula do mesmo dia o que foi construído se dissolve. Pular um objeto de aprendizagem não adianta a trilha — atrasa. Se você pulou, volte ao que ficou para trás e siga dali.</div>
+</aside>
+
+<button class="aba-toggle" id="abaMusicaT">Música</button>
+<aside class="aba-painel" id="abaMusica">
+  <h3>Música</h3>
+  <p style="color:#C8A84B;font-weight:700">&#9733; A desta trilha: Orquestra Ouro Preto &mdash; sele&ccedil;&atilde;o instrumental</p>
+  <p>orquestra &middot; ouça em repetição enquanto lê.</p>
+  <a class="aba-btn" href="https://music.youtube.com/playlist?list=PLLck6FRNMdAs" target="_blank" rel="noopener">YouTube Music</a>
+  <p>Por que estudar ouvindo? Miguel Nicolelis responde em <em>O Verdadeiro Criador de Tudo</em>: ciência e arte saem do mesmo lugar — o cérebro humano. E Pierluigi Piazzi, em <em>Aprendendo Inteligência</em>, acrescenta a parte prática: música sem letra não disputa com a leitura as áreas da linguagem. A palavra cantada rouba a palavra lida; a música instrumental sustenta, e some.</p>
+  <p>Daí a regra do projeto — <strong>uma trilha, uma música</strong>: <strong>ler, escrever e medir</strong> ouvindo música instrumental. A peça de cada trilha aparece na barra do topo dos OAs e na aba Música do Texto Temático.</p>
+  <div class="aba-tags"><span class="aba-tag">Ler</span><span class="aba-tag">Escrever</span><span class="aba-tag">Medir</span></div>
+  <div class="aba-sec">O acervo — as oito playlists</div>
+  <p><b>1 · Baden Powell</b> — nos Afro-sambas cabem a bossa, o candomblé e a harmonia de câmara. Somar mundos é o ofício de quem estuda Física: a bancada mede, o caderno deduz, a mina explica por que importa.</p>
+  <p><b>2 · Yamandu Costa</b> — improvisa porque conhece a estrutura até o último traste. Improviso não é sorte: é o nome da liberdade de quem estudou.</p>
+  <p><b>3 · Orquestra Ouro Preto</b> — no ano 2000, numa cidade de igrejas barrocas e de uma escola de minas, o professor Ronaldo R. B. Toffolo e o compositor e bandoneonista argentino Rufo Herrera decidiram que Ouro Preto merecia uma orquestra sua. Deu certo: hoje ela leva a música brasileira ao repertório de concerto — de <em>Ritmos Brasileiros</em> às óperas <em>Auto da Compadecida</em> e <em>Hilda Furacão</em> — e forma jovens músicos na Academia Jovem e no Núcleo de Apoio a Bandas.</p>
+  <p>É, literalmente, uma casa: dos filhos de Ronaldo, Rodrigo rege a orquestra, Rodolfo é o violino solo e as gêmeas Marina e Mara também estão nos violinos.</p>
+  <p>E é a casa desta escola. Ronaldo R. B. Toffolo foi aluno, professor e diretor-geral da Escola Técnica Federal de Ouro Preto — a instituição que hoje é o IFMG Campus Ouro Preto — e defende, hoje como então, a audição de música instrumental como hábito saudável. A orquestra da cidade nasceu, em boa parte, dentro de casa. Estudar Física com ela ao fundo é estudar ouvindo a própria escola.</p>
+  <p><b>4 · Filarmônica de Minas Gerais</b> — noventa músicos, um único referencial de tempo, erro na casa dos milissegundos: ordem de grandeza, sincronia, medida.</p>
+  <p><b>5 · J. S. Bach</b> — a fuga é a definição de sistema físico: muitas vozes, uma lei só.</p>
+  <p><b>6 · W. A. Mozart</b> — nada sobra, nada falta. Elegância é saber o que pode ser retirado sem quebrar o todo — no pentagrama e na montagem experimental.</p>
+  <p><b>7 · L. van Beethoven</b> — de quatro notas, uma sinfonia; de duas ou três letras, uma lei. Muda a escala; a lei, não. E a Nona, composta já na surdez, lembra: o modelo vem antes da medida.</p>
+  <p><b>8 · Marco Antônio Araújo</b> — violoncelista da Sinfônica de Minas e compositor que fez o barroco mineiro, a modinha e a seresta caberem no rock progressivo. A obra, interrompida aos 36 anos, ficou inacabada — e é isso que ela ensina: todo caderno fechado deixa uma pergunta aberta.</p>
+  <p class="aba-nota">Na FC1, as playlists 1 a 4 giram em ciclo pelas trilhas T01-T12; a partir da T13 entram Bach, Mozart e Beethoven. Marco Antônio Araújo completa o acervo de oito e ganha trilha própria na próxima edição.</p>
+  <div class="aba-sec">Ampliando o acervo — em preparação</div>
+  <p><b>Raphael Rabello</b> (Petrópolis, 1962 — Rio de Janeiro, 1995) — primeiro registro profissional aos treze anos; discípulo de Dino 7 Cordas e parceiro de Radamés Gnattali, levou o violão de sete cordas do acompanhamento ao centro do palco. Morreu aos 32 anos, deixando uma obra relevante e inacabada: cabe a quem ouve — e a quem estuda — continuá-la.</p>
+</aside>
+
+<button class="aba-toggle" id="abaEtapa1T">Etapa 1</button>
+<aside class="aba-painel" id="abaEtapa1">
+  <h3>Etapa 1 &middot; Introdução à Física Conceitual</h3>
+  <p>As trilhas desta Etapa, na ordem em que você vai fazê-las.</p>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t01">T01 &middot; Física, uma linguagem básica da ciência</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t02">T02 &middot; Sistema de Numeração de Base 12</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t03">T03 &middot; Sistema de Numeração de Base 10</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t04">T04 &middot; O SI e a Metrologia no Brasil</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t05">T05 &middot; Notação Científica</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t06">T06 &middot; Ordem de Grandeza</a></div>
+</aside>
+
+<button class="aba-toggle" id="abaEtapa2T">Etapa 2</button>
+<aside class="aba-painel" id="abaEtapa2">
+  <h3>Etapa 2 &middot; Cinemática</h3>
+  <p>As trilhas desta Etapa, na ordem em que você vai fazê-las.</p>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t07">T07 &middot; Referencial, Posição e Tempo</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t08">T08 &middot; Velocidade Média e Instantânea</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t09">T09 &middot; Aceleração Média e Instantânea</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t10">T10 &middot; O Movimento Uniforme (MU)</a></div>
+</aside>
+
+<button class="aba-toggle" id="abaEtapa3T">Etapa 3</button>
+<aside class="aba-painel" id="abaEtapa3">
+  <h3>Etapa 3 &middot; Dinâmica, Estática e Hidrostática</h3>
+  <p>As trilhas desta Etapa, na ordem em que você vai fazê-las.</p>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t11" style="border-color:#C8A84B;color:#C8A84B">T11 &middot; Principais forças da Mecânica Clássica</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t12">T12 &middot; As 3 Leis do Movimento de Isaac Newton</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t14">T13 &middot; Trabalho, Energia e Potência na Mecânica</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t16">T14 &middot; Hidrostática</a></div>
+</aside>
+<script>
+(function () {
+  [].slice.call(document.querySelectorAll('.etapa-tr a[href^="#"]')).forEach(function (a) {
+    a.addEventListener('click', function () {
+      var d = document.getElementById(a.getAttribute('href').slice(1));
+      if (d && d.tagName === 'DETAILS') { d.open = true; }
+      var p = a.closest('.aba-painel'); if (p) { p.classList.remove('open'); }
+    });
+  });
+})();
+</script>
+
+<button class="aba-toggle" id="abaDocumentosT">Documentos</button>
+<aside class="aba-painel" id="abaDocumentos">
+  <h3>Documentos</h3>
+  <p>Os documentos que regem o seu curso e a Física I — em HTML, para ler no celular, cada um com PDF e QR próprios. No fim, o projeto das Trilhas, escrito para professores e coordenação.</p>
+  <a class="aba-btn" href="../../documentos/ppc/">Projeto Pedagógico do Curso (PPC) · guia + PDF integral</a>
+  <a class="aba-btn" href="../../documentos/matriz/">Matriz Curricular · guia + PDF</a>
+  <a class="aba-btn" href="../../documentos/ementa/">Ementa · em vigor (PPC) e proposta</a>
+  <a class="aba-btn" href="../../documentos/plano/">Plano de Ensino · 2026 · proposta</a>
+  <a class="aba-btn" href="../../documentos/trilhas/">Etapas e Trilhas · as 3 Etapas e as 20 trilhas</a>
+  <a class="aba-btn" href="../../documentos/regulamento/">Regulamento de Ensino · resumo + PDF oficial</a>
+  <a class="aba-btn" href="https://ouropreto.ifmg.edu.br/ouropreto/ensino/legislacao-e-normas-de-ensino" target="_blank" rel="noopener">Legislação e Normas de Ensino · página oficial do IFMG</a>
+  <a class="aba-btn" href="../../projeto/">O projeto — versão executiva · 20 páginas</a>
+  <p class="aba-nota">A proposta de nova ementa e o Plano de Ensino seguem para a Coordenadoria da Área de Física (CODAFIS) e, em seguida, para a Coordenadoria da Área de Mineração (CODAMIN); até a aprovação, vale a ementa em vigor.</p>
+</aside>
+
+<button class="aba-toggle" id="abaCreditosT">Créditos</button>
+<aside class="aba-painel" id="abaCreditos">
+  <h3>Créditos</h3>
+  <p class="aba-cargo">Reitor</p>
+  <p class="aba-nome">Rafael Bastos Teixeira</p>
+  <p class="aba-cargo">Pró-Reitor de Ensino</p>
+  <p class="aba-nome">Mário Luiz Viana Alvarenga</p>
+  <p class="aba-cargo">Diretor-Geral do Campus Ouro Preto</p>
+  <p class="aba-nome">Reginato Fernandes dos Santos</p>
+  <p class="aba-cargo">Diretora de Ensino</p>
+  <p class="aba-nome">Talita Valadares</p>
+  <p class="aba-cargo">Coordenador do Curso Técnico em Mineração Integrado ao Ensino Médio</p>
+  <p class="aba-nome">Salatiel Assis Resende</p>
+  <p class="aba-cargo">Coordenador da Área de Física (CODAFIS)</p>
+  <p class="aba-nome">Lázaro Souza Lima</p>
+  <p class="aba-cargo">Autor da Trilha</p>
+  <p class="aba-nome">Julio Azevedo — Professor do Ensino Técnico e Tecnológico do Instituto Federal de Minas Gerais (IFMG), atuando na Área de Física do campus Ouro Preto desde 1985. Criador do Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) em 2016. Ex-aluno do Curso de Engenharia de Minas e do Curso de Física, ambos da Universidade Federal de Ouro Preto (UFOP).</p>
+  <p class="aba-cargo">Colaborador</p>
+  <p class="aba-nome">Felipe Beato — Professor, pesquisador, colaborador do Núcleo de Inovação e Desenvolvimento de Experimentos Científicos do IFMG campus Ouro Preto. Licenciado em Física, Mestre em Física dos Materiais.</p>
+  <p class="aba-cargo">Edição</p>
+  <p class="aba-nome">1.ª edição — Ouro Preto, 2026</p>
+  <p class="aba-cargo">Equipe</p>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/painel-ecossistema/acompanhamento/" target="_blank" rel="noopener">Acompanhamento (professor) · TE2 e TE2-2</a>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/painel-ecossistema/monitoria-v1.html" target="_blank" rel="noopener">Monitoria · registro das entregas</a>
+</aside>
+<!-- ABAS:FIM -->
+<!-- ABAS:FIM -->
 
 <!-- PROGRESS BAR -->
 <div class="progress-top"><div class="bar" id="progressBar"></div></div>
 
-<!-- TOOLBAR -->
-<div class="toolbar">
-  <button id="btnFontMinus" title="Diminuir fonte">A&minus;</button>
-  <button id="btnFontReset" title="Fonte padrão" class="active">A</button>
-  <button id="btnFontPlus" title="Aumentar fonte">A+</button>
-  <button id="btnTheme" title="Alternar tema claro/escuro">Tema</button>
-</div>
-
-<!-- TOC TOGGLE -->
-<button class="toc-toggle" id="tocToggle">Sumario</button>
-
-<!-- CREDITOS TOGGLE -->
-<button class="creditos-toggle" id="creditosToggle">Creditos</button>
-
-<!-- MUSICA TOGGLE -->
-<button class="musica-toggle" id="musicaToggle">Musica</button>
-
-<!-- INEDITISMO TOGGLE -->
-<button class="ineditismo-toggle" id="ineditismoToggle">Ineditismo</button>
-
-<!-- INEDITISMO SIDEBAR -->
-<aside class="ineditismo-sidebar" id="ineditismoSidebar">
-  <div class="ineditismo-titulo">Ineditismo</div>
-  <p>Trilhas de Aprendizagem é uma metodologia que faz parte do esforço do projeto Física Conceitual 1 + Física Experimental 1 aprovados pela Coordenadoria da Área de Física em inovar na publicação didática da física aplicada aos cursos técnicos ofertados gratuitamente pelo IFMG campus Ouro Preto, fazendo dialogar narrativa, contextualização tripla (técnica, histórico-cultural, cotidiana), metodologia experimental rigorosa e modelagem científica.</p>
-  <p>Até onde a pesquisa dos autores alcançou, este é o primeiro Texto Temático de Física aplicada ao ensino técnico em mineração integrado ao ensino médio estruturado em Trilhas de Aprendizagem publicado no Brasil. Os livros didáticos de física aprovados pelo PNLD abordam a física do ensino médio, mas não há uma linguagem e nem aplicações em contexto de cursos técnicos em mineração.</p>
-</aside>
-
-<!-- FIGURAS TOGGLE -->
-<button class="figuras-toggle" id="figurasToggle">Figuras</button>
-
-<!-- FIGURAS SIDEBAR -->
-<aside class="figuras-sidebar" id="figurasSidebar">
-  <div class="figuras-titulo">Índice de Figuras</div>
-  <p><span class="figura-num">Capa</span> &mdash; Imagem de abertura da trilha</p>
-  <p><span class="figura-num">Figura 1</span> &mdash; Chegada à Praça Tiradentes</p>
-  <p><span class="figura-num">Figura 2</span> &mdash; A mão e a peteca</p>
-  <p><span class="figura-num">Figura 3</span> &mdash; A caçamba na lagoa</p>
-  <p><span class="figura-num">Figura 4</span> &mdash; O vagonete da Passagem</p>
-  <p><span class="figura-num">Figura 5</span> &mdash; Minério na correia</p>
-  <p><span class="figura-num">Figura 6</span> &mdash; A peteca cai de bico</p>
-  <p><span class="figura-num">Figura 7</span> &mdash; De volta à praça</p>
-  <p><span class="figura-num">Figura 8</span> &mdash; Balões sobre as igrejas</p>
-</aside>
-
-<!-- MUSICA SIDEBAR -->
-<aside class="musica-sidebar" id="musicaSidebar">
-<!-- PADRAO-ABAS-MUSICA -->
-  <div class="musica-titulo">Música desta trilha</div>
-  <div class="musica-detail">Por que estudar ouvindo? Miguel Nicolelis responde em <em>O Verdadeiro Criador de Tudo</em>: ciência e arte saem do mesmo lugar — o cérebro humano. E Pierluigi Piazzi, em <em>Aprendendo Inteligência</em>, acrescenta a parte prática: música sem letra não disputa com a leitura as áreas da linguagem. A palavra cantada rouba a palavra lida; a música instrumental sustenta, e some. Daí a regra do projeto: <strong>uma trilha, uma música</strong>.</div>
-  <div class="musica-tags"><span class="musica-tag">Ler</span><span class="musica-tag">Escrever</span><span class="musica-tag">Medir</span></div>
-  <div class="musica-album">&#9733; A desta trilha: Orquestra Ouro Preto &mdash; sele&ccedil;&atilde;o instrumental</div>
-  <div class="musica-detail">orquestra &middot; ouça em repetição enquanto lê.</div>
-  <a class="musica-link" href="https://music.youtube.com/playlist?list=PLLck6FRNMdAs" target="_blank" rel="noopener">YouTube Music</a>
-  <div class="musica-titulo" style="margin-top:20px;">O acervo — as oito playlists</div>
-  <div class="musica-detail"><strong>1 · Baden Powell</strong> — nos Afro-sambas cabem a bossa, o candomblé e a harmonia de câmara. Somar mundos é o ofício de quem estuda Física: a bancada mede, o caderno deduz, a mina explica por que importa.</div>
-  <div class="musica-detail"><strong>2 · Yamandu Costa</strong> — improvisa porque conhece a estrutura até o último traste. Improviso não é sorte: é o nome da liberdade de quem estudou.</div>
-  <div class="musica-detail"><strong>3 · Orquestra Ouro Preto</strong> — no ano 2000, numa cidade de igrejas barrocas e de uma escola de minas, o professor Ronaldo R. B. Toffolo e o compositor e bandoneonista argentino Rufo Herrera decidiram que Ouro Preto merecia uma orquestra sua. Deu certo: hoje ela leva a música brasileira ao repertório de concerto — de <em>Ritmos Brasileiros</em> às óperas <em>Auto da Compadecida</em> e <em>Hilda Furacão</em> — e forma jovens músicos na Academia Jovem e no Núcleo de Apoio a Bandas.</div>
-  <div class="musica-detail">É, literalmente, uma casa: dos filhos de Ronaldo, Rodrigo rege a orquestra, Rodolfo é o violino solo e as gêmeas Marina e Mara também estão nos violinos.</div>
-  <div class="musica-detail">E é a casa desta escola. Ronaldo R. B. Toffolo foi aluno, professor e diretor-geral da Escola Técnica Federal de Ouro Preto — a instituição que hoje é o IFMG Campus Ouro Preto — e defende, hoje como então, a audição de música instrumental como hábito saudável. A orquestra da cidade nasceu, em boa parte, dentro de casa. Estudar Física com ela ao fundo é estudar ouvindo a própria escola.</div>
-  <div class="musica-detail"><strong>4 · Filarmônica de Minas Gerais</strong> — noventa músicos, um único referencial de tempo, erro na casa dos milissegundos: ordem de grandeza, sincronia, medida.</div>
-  <div class="musica-detail"><strong>5 · J. S. Bach</strong> — a fuga é a definição de sistema físico: muitas vozes, uma lei só.</div>
-  <div class="musica-detail"><strong>6 · W. A. Mozart</strong> — nada sobra, nada falta. Elegância é saber o que pode ser retirado sem quebrar o todo — no pentagrama e na montagem experimental.</div>
-  <div class="musica-detail"><strong>7 · L. van Beethoven</strong> — de quatro notas, uma sinfonia; de duas ou três letras, uma lei. Muda a escala; a lei, não. E a Nona, composta já na surdez, lembra: o modelo vem antes da medida.</div>
-  <div class="musica-detail"><strong>8 · Marco Antônio Araújo</strong> — violoncelista da Sinfônica de Minas e compositor que fez o barroco mineiro, a modinha e a seresta caberem no rock progressivo. A obra, interrompida aos 36 anos, ficou inacabada — e é isso que ela ensina: todo caderno fechado deixa uma pergunta aberta.</div>
-  <div class="musica-detail" style="margin-top:8px;">Na FC1, as playlists 1 a 4 giram em ciclo pelas trilhas T01-T12; a partir da T13 o ciclo passa a oito, com a entrada de Bach, Mozart, Beethoven e Marco Antônio Araújo — que estreia na T16.</div>
-  <div class="musica-titulo" style="margin-top:20px;">Ampliando o acervo — em preparação</div>
-  <div class="musica-detail"><strong>Raphael Rabello</strong> (Petrópolis, 1962 — Rio de Janeiro, 1995) — primeiro registro profissional aos treze anos; discípulo de Dino 7 Cordas e parceiro de Radamés Gnattali, levou o violão de sete cordas do acompanhamento ao centro do palco. Morreu aos 32 anos, deixando uma obra relevante e inacabada: cabe a quem ouve — e a quem estuda — continuá-la.</div>
-</aside>
-
-<!-- CREDITOS / CIP SIDEBAR -->
-<aside class="creditos-sidebar" id="creditosSidebar">
-  <div class="creditos-titulo">Créditos</div>
-
-  <div class="creditos-instituicao">Instituto Federal de Minas Gerais</div>
-
-  <div class="creditos-cargo">Reitor</div>
-  <p class="creditos-nome">Rafael Bastos Teixeira</p>
-
-  <div class="creditos-cargo">Pró-Reitor de Ensino</div>
-  <p class="creditos-nome">Mário Luiz Viana Alvarenga</p>
-
-  <div class="creditos-cargo">Diretor-Geral do Campus Ouro Preto</div>
-  <p class="creditos-nome">Reginato Fernandes dos Santos</p>
-
-  <div class="creditos-cargo">Diretora de Ensino</div>
-  <p class="creditos-nome">Talita Valadares</p>
-
-  <div class="creditos-cargo">Coordenador do Curso Técnico em Mineração Integrado ao Ensino Médio</div>
-  <p class="creditos-nome">Salatiel Assis Resende</p>
-
-  <div class="creditos-cargo">Coordenador da Área de Física (CODAFIS)</div>
-  <p class="creditos-nome">Lázaro Souza Lima</p>
-
-  <div class="creditos-subtitulo">Autores da Trilha</div>
-
-  <p class="creditos-bio"><strong>Julio Azevedo</strong> &mdash; Professor do Ensino Técnico e Tecnológico do IFMG, atuando na Área de Física do campus Ouro Preto desde 1985. Criador do Núcleo de Inovação de Desenvolvimento de Experimentos Científicos em 2016 (NIDEC). Ex-aluno do Curso de Engenharia de Minas e Curso de Física ambos da UFOP.</p>
-
-  <p class="creditos-bio"><strong>Felipe Beato</strong> &mdash; Professor, pesquisador, colaborador do Núcleo de Inovação de Desenvolvimento de Experimentos Científicos do IFMG campus Ouro Preto, Licenciado em Física, Mestre em Física dos Materiais.</p>
-
-  <div class="creditos-subtitulo">Edição</div>
-  <p>1.&ordf; edição &mdash; Ouro Preto, 2026</p>
-
-  <div class="cip-section">
-    <div class="cip-titulo">Ficha Catalográfica (CIP)</div>
-    <div class="cip-bloco">A994t
-Azevedo, Julio Cesar Silva.
-    Trilha de aprendizagem T11 &mdash;
-Principais Forças da Mecânica Clássica / Julio
-Cesar Silva Azevedo; colaboração Felipe
-Beato. &mdash; 1. ed. &mdash; Ouro Preto, MG:
-Instituto Federal de Minas Gerais &mdash;
-Campus Ouro Preto, 2026.
-    ____ p.: il. color.; 14 x 21 cm.
-(Coleção Trilhas de Aprendizagem de
-Física Conceitual 1; T11)
-
-    ISBN [a definir].
-
-1. Física conceitual &mdash; Estudo e
-   ensino.
-2. Mineração &mdash; Ensino técnico
-   integrado ao ensino médio.
-3. Dinâmica &mdash; Principais Forças da Mecânica Clássica.
-I. Beato, Felipe. II. Título.
-III. Série.
-
-26-XXXXX         CDD-530.078
-                 CDU-53:622
-
-Índices para catálogo sistemático:
-1. Física conceitual 530.078
-2. Física aplicada à mineração 62:53
-
-[Bibliotecário(a) a definir
- &mdash; CRB-X/XXXXX]
-
-Submissão formal à CBL prevista
-para setembro de 2026.</div>
-  </div>
-</aside>
-
-<!-- TOC SIDEBAR -->
-<nav class="toc-sidebar" id="tocSidebar">
-  <h3>Sumario</h3>
-  <a href="#capa" class="toc-extra">Capa</a>
-  <a href="#epigrafe" class="toc-extra">Epígrafe</a>
-  <a href="#ato-i" class="toc-ato">Ato I &mdash; O Gancho</a>
-  <a href="#explore" class="toc-extra">Explore &mdash; Google Maps</a>
-  <a href="#ato-ii" class="toc-ato">Ato II &mdash; O Desenvolvimento</a>
-  <a href="#topico-1" class="toc-topico">Tópico 1 &mdash; Força é interação (ação mútua trocada) entre dois corpos</a>
-  <a href="#topico-2" class="toc-topico">Tópico 2 &mdash; Peso e Empuxo</a>
-  <a href="#topico-3" class="toc-topico">Tópico 3 &mdash; Elástica e Tração</a>
-  <a href="#topico-4" class="toc-topico">Tópico 4 &mdash; Compressão: Normal e Atrito</a>
-  <a href="#topico-5" class="toc-topico">Tópico 5 &mdash; Aerodinâmica: Sustentação e Arrasto</a>
-  <a href="#ato-iii" class="toc-ato">Ato III &mdash; O Fechamento</a>
-  <a href="#conexoes" class="toc-extra">Problemas Interdisciplinares</a>
-  <a href="#ciencia-arte" class="toc-extra">Ciência e Arte</a>
-  <a href="#referencias" class="toc-extra">Referências</a>
-</nav>
 
 <!-- ═══════════════════ CAPA ═══════════════════ -->
 <div class="capa" id="capa">
@@ -851,7 +1098,7 @@ para setembro de 2026.</div>
   <div class="capa-img"><img src="../_imagens/_web/T11-IT-00-v2.jpg" alt="Imagem de abertura da trilha"></div>
   <div class="capa-trilha">Trilha de Aprendizagem T11</div>
   <div class="capa-titulo">Principais Forças da Mecânica Clássica</div>
-  <div class="capa-autores"><strong>Julio Azevedo</strong> &middot; <strong>Felipe Beato</strong></div>
+  <div class="capa-autores"><strong>Julio Azevedo</strong></div>
   <div class="capa-inst">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T11 &middot; Primeira edição &middot; 2026</div>
   <div class="capa-scroll">&#x25BC; role para ler</div>
 </div>
@@ -865,6 +1112,8 @@ para setembro de 2026.</div>
   <blockquote>&ldquo;A força, com o movimento corporal, e a gravidade, com a resistência, são as quatro potências externas das quais dependem todas as ações dos mortais.&rdquo;</blockquote>
   <div class="autor">&mdash; Leonardo da Vinci (1452&ndash;1519)<br><span style="font-size:0.8rem;">Cadernos de notas (Richter, 1883, &sect;&thinsp;859; tradução livre)</span></div>
 </div>
+
+<div class="epigrafe-img" style="text-align:center;margin:8px auto 32px;max-width:520px;"><img src="../_imagens/_web/T11-IT-EP-v2.jpg" alt="Desenho que ilustra a epígrafe" loading="lazy" style="width:100%;height:auto;border-radius:6px;"></div>
 
 <div class="ato" id="ato-i">
   <div class="ato-titulo">Ato I &mdash; O Gancho</div>
@@ -1250,22 +1499,41 @@ para setembro de 2026.</div>
 
 </div><!-- fim conexoes -->
 
-<div class="ciencia-arte" id="ciencia-arte">
-  <div class="ciencia-arte-titulo">Ciência e Arte</div>
-  <div class="ciencia-arte-obra"><strong>Pintura:</strong> <em>Ouro Preto: Noite de São João</em> &mdash; Alberto da Veiga Guignard, 1942, óleo sobre madeira &mdash; Museu de Arte Moderna de Nova York (MoMA)</div>
-  <blockquote>Balões acesos sobem entre as igrejas de Ouro Preto e ficam suspensos no ar da noite.</blockquote>
-  <p>Guignard pintou as festas de São João em paisagens sem chão firme. O balão sobe porque o ar quente de dentro é menos denso que o ar frio de fora: o Empuxo do ar supera o Peso. A Figura&nbsp;8 mostra uma cena noturna criada para esta trilha. Soltar balão, hoje, é crime ambiental (Lei 9.605/1998, art.&nbsp;42).</p>
+  <div class="topico" id="ciencia-arte">
+    <div class="topico-titulo">Ciência e Arte</div>
+  <p>Balões acesos sobem entre as igrejas de Ouro Preto e ficam suspensos no ar da noite.</p>
   <figure class="figura">
-    <img class="figura-img" src="../_imagens/_web/T11-IT-08-v2.jpg" alt="Balões sobre as igrejas. Balões acesos sobem sobre as igrejas: o Empuxo do ar supera o Peso." loading="lazy">
-    <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; <strong>Balões sobre as igrejas.</strong> Balões acesos sobem sobre as igrejas: o Empuxo do ar supera o Peso.</figcaption>
+    <img class="figura-img" src="../_imagens/_web/T11-IT-08-v2.jpg" alt="Balões sobre as igrejas" loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; Balões sobre as igrejas</figcaption>
   </figure>
-  <p><em>Leonardo viu que toda ação humana depende da força, do peso e da resistência; Hooke mediu a mesma ideia na mola que se estica na proporção da força; Guignard a pôs em balões que flutuam sobre as igrejas de Ouro Preto. Três cérebros, o mesmo gesto.</em></p>
-</div>
+  <p><strong>Pintura:</strong> <em>Ouro Preto: Noite de São João</em> &mdash; Alberto da Veiga Guignard, 1942, óleo sobre madeira &mdash; Museu de Arte Moderna de Nova York (MoMA)</p>
+  <p>Guignard pintou as festas de São João em paisagens sem chão firme. O balão sobe porque o ar quente de dentro é menos denso que o ar frio de fora: o Empuxo do ar supera o Peso. A Figura&nbsp;8 mostra uma cena noturna criada para esta trilha. Soltar balão, hoje, é crime ambiental (Lei 9.605/1998, art.&nbsp;42).</p>
+  <p>Leonardo viu que toda ação humana depende da força, do peso e da resistência; Hooke mediu a mesma ideia na mola que se estica na proporção da força; Guignard a pôs em balões que flutuam sobre as igrejas de Ouro Preto. Três cérebros, o mesmo gesto.</p>
+  </div>
 
 <!-- ═══════════════════ REFERÊNCIAS ═══════════════════ -->
 <div class="refs" id="referencias">
-  <div class="refs-titulo">Referências e autoria</div>
-  <p>Referências e declaração de autoria: <a href="https://nidecop-jafb.github.io/fc1-oa/" target="_blank" rel="noopener">nidecop-jafb.github.io/fc1-oa</a> (aba Documentos) e volume da Etapa.</p>
+  <div class="refs-titulo">Referências &mdash; Bibliografia Básica de Física</div>
+  <p>BONJORNO, J. R. <em>Identidade Saraiva: Física</em>. São Paulo: Saraiva, 2024.</p>
+  <p>MÁXIMO, A. et al. <em>Física: contexto &amp; aplicações</em>. São Paulo: Scipione, 2013.</p>
+  <p>TALAVEIRA, A. C. et al. <em>Física: ensino médio</em>, v. único. São Paulo: Nova Geração, 2005.</p>
+
+  <div class="refs-titulo" style="margin-top:24px;">Referências &mdash; Bibliografia Pedagógica Científica</div>
+  <p>BLOOM, Benjamin S. (org.). <em>O desenvolvimento de talentos na juventude</em>. Porto Alegre: Globo, 1988.</p>
+  <p>HEWITT, Paul G. <em>Física conceitual</em>. 12. ed. Porto Alegre: Bookman, 2015.</p>
+  <p>NICOLELIS, Miguel. <em>O verdadeiro criador de tudo: como o cérebro humano esculpiu o universo que conhecemos</em>. São Paulo: Planeta, 2020.</p>
+  <p>PIAZZI, Pierluigi. <em>Aprendendo inteligência: manual de instruções do cérebro para estudantes em geral</em>. São Paulo: Aleph, 2008.</p>
+  <p>PIAZZI, Pierluigi. <em>Inteligência em concursos: manual de instruções do cérebro para concurseiros e universitários</em>. São Paulo: Aleph, 2013.</p>
+
+  <div class="refs-titulo" style="margin-top:24px;">Referências &mdash; Bibliografia Complementar</div>
+  <p>RICHTER, J. P. (org.). <em>The notebooks of Leonardo da Vinci</em>. London: Sampson Low, Marston, Searle &amp; Rivington, 1883. 2 v.</p>
+  <p>HOOKE, R. <em>Lectures de potentia restitutiva, or of spring</em>: explaining the power of springing bodies. London: John Martyn, 1678.</p>
+  <p>GUIGNARD, A. da V. <em>Ouro Preto</em>: noite de São João. 1942. Óleo sobre madeira. Museum of Modern Art (MoMA), Nova York.</p>
+
+  <div class="refs-titulo" style="margin-top:24px;">Declaração de autoria</div>
+  <p>Todos os Objetos de Aprendizagem de todas as Trilhas de Aprendizagem são concebidos, dirigidos e revisados por uma equipe humana &mdash; autor, coautor, colaboradores, monitores e a equipe do Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC).</p>
+  <p>A inteligência artificial entra no processo como ferramenta, nunca como autora: é usada sob curadoria humana, com princípios claros, diretrizes pedagógicas explícitas e honestidade intelectual.</p>
+  <p>Assim, declaramos o uso de IA como assistente de elaboração de todos os Objetos de Aprendizagem (Claude Opus 5.5 e Claude Code, Anthropic, 2026; Gemini, Google, 2026), do mesmo modo que se declara o uso de qualquer ferramenta de autoria.</p>
 </div>
 
 </div><!-- fim .conteudo -->
@@ -1274,7 +1542,7 @@ para setembro de 2026.</div>
 <div class="encerramento">
   <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
 </div>
-<div class="footer-line"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T11 &middot; Julio Azevedo &amp; Felipe Beato &middot; 1&ordf; edição 2026.</div>
+<div class="footer-line"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T11 &middot; Julio Azevedo &middot; 1.<sup>a</sup> edição 2026.</div>
 
 <!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
 <script>
@@ -1286,7 +1554,7 @@ window.addEventListener('scroll', function() {
 });
 
 // ─── SAVE/RESTORE SCROLL POSITION ───
-var STORAGE_KEY = 'T11-TT-v3';
+var STORAGE_KEY = 'T11-TT-v4';
 window.addEventListener('beforeunload', function() {
   try { localStorage.setItem(STORAGE_KEY + '-scroll', window.scrollY); } catch(e) {}
 });
@@ -1297,180 +1565,105 @@ window.addEventListener('load', function() {
   } catch(e) {}
 });
 
-// ─── FONT SIZE ───
-var fontSteps = [1.0, 1.15, 1.30];
-var fontIdx = 1;
-try {
-  var savedFont = localStorage.getItem(STORAGE_KEY + '-font');
-  if (savedFont !== null) fontIdx = parseInt(savedFont);
-} catch(e) {}
 
-function applyFontSize() {
-  document.documentElement.style.setProperty('--fs-base', fontSteps[fontIdx] + 'rem');
-  document.getElementById('btnFontMinus').classList.toggle('active', fontIdx === 0);
-  document.getElementById('btnFontReset').classList.toggle('active', fontIdx === 1);
-  document.getElementById('btnFontPlus').classList.toggle('active', fontIdx === 2);
-  try { localStorage.setItem(STORAGE_KEY + '-font', fontIdx); } catch(e) {}
-}
-applyFontSize();
-
-document.getElementById('btnFontMinus').addEventListener('click', function() { fontIdx = 0; applyFontSize(); });
-document.getElementById('btnFontReset').addEventListener('click', function() { fontIdx = 1; applyFontSize(); });
-document.getElementById('btnFontPlus').addEventListener('click', function() { fontIdx = 2; applyFontSize(); });
-
-// ─── THEME TOGGLE ───
-function getTheme() {
-  try {
-    var saved = localStorage.getItem(STORAGE_KEY + '-theme');
-    if (saved) return saved;
-  } catch(e) {}
-  return 'dark';
-}
-function setTheme(t) {
-  document.documentElement.setAttribute('data-theme', t);
-  try { localStorage.setItem(STORAGE_KEY + '-theme', t); } catch(e) {}
-}
-setTheme(getTheme());
-
-document.getElementById('btnTheme').addEventListener('click', function() {
-  var current = document.documentElement.getAttribute('data-theme');
-  setTheme(current === 'dark' ? 'light' : 'dark');
-});
-
-// ─── TOC SIDEBAR ───
-var tocBtn = document.getElementById('tocToggle');
-var tocSidebar = document.getElementById('tocSidebar');
-tocBtn.addEventListener('click', function() {
-  tocSidebar.classList.toggle('open');
-  creditosSidebar.classList.remove('open');
-  musicaSidebar.classList.remove('open');
-  ineditismoSidebar.classList.remove('open');
-  figurasSidebar.classList.remove('open');
-});
-tocSidebar.querySelectorAll('a').forEach(function(a) {
-  a.addEventListener('click', function() { tocSidebar.classList.remove('open'); });
-});
-
-// ─── CREDITOS SIDEBAR ───
-var creditosBtn = document.getElementById('creditosToggle');
-var creditosSidebar = document.getElementById('creditosSidebar');
-creditosBtn.addEventListener('click', function() {
-  creditosSidebar.classList.toggle('open');
-  tocSidebar.classList.remove('open');
-  musicaSidebar.classList.remove('open');
-  ineditismoSidebar.classList.remove('open');
-  figurasSidebar.classList.remove('open');
-});
-
-// ─── MUSICA SIDEBAR ───
-var musicaBtn = document.getElementById('musicaToggle');
-var musicaSidebar = document.getElementById('musicaSidebar');
-musicaBtn.addEventListener('click', function() {
-  musicaSidebar.classList.toggle('open');
-  tocSidebar.classList.remove('open');
-  creditosSidebar.classList.remove('open');
-  ineditismoSidebar.classList.remove('open');
-  figurasSidebar.classList.remove('open');
-});
-
-// ─── INEDITISMO SIDEBAR ───
-var ineditismoBtn = document.getElementById('ineditismoToggle');
-var ineditismoSidebar = document.getElementById('ineditismoSidebar');
-ineditismoBtn.addEventListener('click', function() {
-  ineditismoSidebar.classList.toggle('open');
-  tocSidebar.classList.remove('open');
-  creditosSidebar.classList.remove('open');
-  musicaSidebar.classList.remove('open');
-  figurasSidebar.classList.remove('open');
-});
-
-// ─── FIGURAS SIDEBAR ───
-var figurasBtn = document.getElementById('figurasToggle');
-var figurasSidebar = document.getElementById('figurasSidebar');
-figurasBtn.addEventListener('click', function() {
-  figurasSidebar.classList.toggle('open');
-  tocSidebar.classList.remove('open');
-  creditosSidebar.classList.remove('open');
-  musicaSidebar.classList.remove('open');
-  ineditismoSidebar.classList.remove('open');
-});
-
-// Close all sidebars when clicking outside
-document.addEventListener('click', function(e) {
-  if (!tocSidebar.contains(e.target) && e.target !== tocBtn) {
-    tocSidebar.classList.remove('open');
-  }
-  if (!creditosSidebar.contains(e.target) && e.target !== creditosBtn) {
-    creditosSidebar.classList.remove('open');
-  }
-  if (!musicaSidebar.contains(e.target) && e.target !== musicaBtn) {
-    musicaSidebar.classList.remove('open');
-  }
-  if (!ineditismoSidebar.contains(e.target) && e.target !== ineditismoBtn) {
-    ineditismoSidebar.classList.remove('open');
-  }
-  if (!figurasSidebar.contains(e.target) && e.target !== figurasBtn) {
-    figurasSidebar.classList.remove('open');
-  }
-});
-var audioHint = document.getElementById('audioHint');
-if (audioHint) {
-  audioHint.addEventListener('click', function(e) {
-    e.stopPropagation();
-    tocSidebar.classList.remove('open');
-    creditosSidebar.classList.remove('open');
-    ineditismoSidebar.classList.remove('open');
-    figurasSidebar.classList.remove('open');
-    musicaSidebar.classList.add('open');
-  });
-}
 </script>
-<!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
-<style>
-.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
-.aba-site-toggle:hover { color: #C8A84B; }
-.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
-.aba-site-painel.open { transform: translateX(0); }
-.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
-.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
-.aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
-/* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
-.musica-toggle { top: 128px !important; }
-.ineditismo-toggle { top: 210px !important; }
-.toc-toggle { top: 330px !important; }
-.creditos-toggle { top: 418px !important; }
-.figuras-toggle, .figuras-sidebar { display: none !important; }
-/* Celular: a aba fica sobre o conteudo, porque em tela estreita o texto ocupa
-   a largura toda e o trilho e `position: fixed` na borda esquerda. Abrir uma
-   faixa no body empurra TUDO para a direita — vale para a aba Site e para o
-   trilho do TT (Musica/Ineditismo/Sumario/Creditos), todos em left: 0.
-   Com `box-sizing: border-box` (padrao nos OAs) nao cria rolagem lateral. */
-@media (max-width: 600px) {
-  body { padding-left: 30px; }
-  .aba-site-toggle { font-size: .6rem; padding: 6px 6px; }
-  .aba-site-painel { width: 86vw; }
-}
-@media print { .aba-site-toggle, .aba-site-painel { display: none !important; } }
-</style>
-<button class="aba-site-toggle" id="abaSiteToggle">Site</button>
-<aside class="aba-site-painel" id="abaSitePainel">
-  <h3>Site</h3>
-  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/#t11">Ver todos os OAs da trilha</a>
-  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/">Início do site</a>
-  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fe1-oa/">Disciplina irmã: FE1 — Física Experimental 1</a>
-</aside>
+<!-- ABAS-JS:INICIO -->
 <script>
+/* Abas laterais: uma aberta por vez; com a aba aberta, UM clique em qualquer
+   regiao fecha (celular e PC) — dentro do painel so link e botao agem; fora
+   dele o clique so fecha, nao aciona o que estiver embaixo. */
 (function () {
-  var t = document.getElementById('abaSiteToggle');
-  var p = document.getElementById('abaSitePainel');
-  var outras = '.metodo-sidebar,.musica-sidebar,.ineditismo-sidebar,.toc-sidebar,.projeto-sidebar,.creditos-sidebar,.figuras-sidebar';
-  t.addEventListener('click', function () {
-    p.classList.toggle('open');
-    document.querySelectorAll(outras).forEach(function (s) { s.classList.remove('open'); });
+  var pares = [['abaSiteT', 'abaSite'],
+               ['abaMetodoT', 'abaMetodo'],
+               ['abaMusicaT', 'abaMusica'],
+               ['abaEtapa1T', 'abaEtapa1'],
+               ['abaEtapa2T', 'abaEtapa2'],
+               ['abaEtapa3T', 'abaEtapa3'],
+               ['abaDocumentosT', 'abaDocumentos'],
+               ['abaCreditosT', 'abaCreditos']];
+  /* Espacamento UNIFORME entre as linguetas: o rotulo e vertical e a altura
+     real varia com a fonte do navegador — medir e empilhar com folga fixa
+     garante o que a estimativa em CSS (12px por letra) so aproximava. */
+  var y = 56;
+  pares.forEach(function (p) {
+    var t = document.getElementById(p[0]);
+    t.style.top = y + 'px';
+    y += t.offsetHeight + 14;
   });
+  var abas = pares.map(function (p) {
+    return [document.getElementById(p[0]), document.getElementById(p[1])];
+  });
+  abas.forEach(function (par) {
+    par[0].addEventListener('click', function () {
+      abas.forEach(function (outro) {
+        if (outro[1] === par[1]) { outro[1].classList.toggle('open'); }
+        else { outro[1].classList.remove('open'); }
+      });
+    });
+  });
+  function aberta() {
+    for (var i = 0; i < abas.length; i++) { if (abas[i][1].classList.contains('open')) { return abas[i]; } }
+    return null;
+  }
   document.addEventListener('click', function (e) {
-    if (!p.contains(e.target) && e.target !== t) { p.classList.remove('open'); }
+    var par = aberta();
+    if (!par) { return; }
+    var t = e.target;
+    for (var i = 0; i < abas.length; i++) {
+      if (abas[i][0].contains(t)) { return; }            /* lingueta: troca ou fecha no proprio botao */
+    }
+    if (par[1].contains(t)) {
+      if (t.closest('a, button, input, select, textarea, audio, video, summary, label')) { return; }
+      var sel = window.getSelection && String(window.getSelection());
+      if (sel) { return; }                               /* arrastou para selecionar texto: nao fecha */
+    } else {
+      e.preventDefault();                                /* fora do painel: so fecha */
+      e.stopPropagation();
+    }
+    par[1].classList.remove('open');
+  }, true);
+
+  /* Um link de fora pode pedir uma aba: .../#abaDocumentos ja chega com ela
+     aberta. Sem hash, nada muda. */
+  function porHash() {
+    var id = (location.hash || '').replace(/^#/, '').replace(/T$/, '');
+    if (!id) { return; }
+    var achou = false;
+    abas.forEach(function (par) {
+      if (par[1].id === id) { achou = true; }
+    });
+    if (!achou) { return; }
+    abas.forEach(function (par) {
+      par[1].classList.toggle('open', par[1].id === id);
+    });
+  }
+  window.addEventListener('hashchange', porHash);
+  porHash();
+})();
+</script>
+<!-- ABAS-JS:FIM -->
+<script>
+// Links do site (Inicio/casinha, menus e abas) sao relativos a t{nn}/tt/. Aberto fora do site (arquivo da
+// pasta Pre_Aula, anexo, download), apontam para o fc1-oa publicado (autor, 2026-12-13: link da casinha).
+(function () {
+  if (/\/t\d\w\/tt\/(index\.html)?$/i.test(location.pathname)) { return; }
+  var base = 'https://nidecop-jafb.github.io/fc1-oa/';
+  document.querySelectorAll('a[href^="../../"]').forEach(function (a) {
+    a.setAttribute('href', base + a.getAttribute('href').slice(6));
   });
+})();
+// convite "Leia ouvindo" abre a aba Musica do trilho do indice
+(function () {
+  var hint = document.getElementById('audioHint');
+  if (!hint) { return; }
+  function abrir(e) {
+    if (e) { e.stopPropagation(); }
+    var b = document.getElementById('abaMusicaT');
+    var p = document.getElementById('abaMusica');
+    if (b && p && !p.classList.contains('open')) { b.click(); }
+  }
+  hint.addEventListener('click', abrir);
+  hint.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(e); } });
 })();
 </script>
 </body>
