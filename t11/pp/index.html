@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T11 · Principais Forças da Mecânica Clássica — Estudante</title>
+<style>
+  input, button, select, textarea { font-family: inherit; }
+:root {
+  --azul: oklch(0.65 0.22 45);
+  --azul-claro: oklch(0.72 0.19 45);
+  --azul-bg: oklch(0.28 0.05 45);
+  --ouro: oklch(0.85 0.18 95);
+  --ouro-claro: oklch(0.25 0.04 95);
+  --verde: oklch(0.7 0.15 150);
+  --verde-claro: oklch(0.25 0.04 150);
+  --erro: oklch(0.6 0.22 25);
+  --erro-claro: oklch(0.22 0.05 25);
+  --cinza: oklch(0.55 0.02 260);
+  --cinza-claro: oklch(0.18 0.02 260);
+  --cinza-borda: oklch(0.38 0.02 260);
+  --texto: oklch(0.93 0 0);
+  --branco: oklch(0.93 0 0);
+  --superficie: oklch(0.24 0.02 260);
+  --input-bg: oklch(0.2 0.02 260);
+  --hover-bg: oklch(0.22 0.02 260);
+  --r: 0px;
+  --r-sm: 0px;
+  --shadow: 0 1px 0 oklch(0.3 0.02 260);
+  --font: 'Courier New', Courier, monospace;
+  --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
+  --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: oklch(0.10 0.02 260);
+  color: var(--texto);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.container { max-width: 800px; margin: 0 auto; padding: 24px 16px 80px; }
+
+/* HEADER */
+.header { background: oklch(0.14 0.02 260); border-top: 3px solid var(--ouro); padding: 14px 20px; margin-bottom: 20px; }
+.header-inner { max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.header h1 { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; }
+.header h1 .trilha-code { color: var(--azul); }
+.badge {
+  display: inline-block;
+  background: var(--azul); color: var(--branco);
+  padding: 4px 12px; border-radius: var(--r-sm);
+  font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.header-sub {
+  max-width: 800px; margin: 4px auto 0;
+  font-size: 0.88rem;
+  color: var(--cinza);
+}
+
+/* PIAZZI BAR */
+.piazzi-bar { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; background:oklch(0.14 0.02 260); border:1px solid var(--cinza-borda); padding:10px 16px; margin-bottom:16px; font-size:.78rem; }
+.piazzi-bar .piazzi-ref { color:var(--cinza); }
+.piazzi-bar .piazzi-tag { display:inline-block; border:1px solid var(--ouro); color:var(--ouro); padding:2px 10px; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.piazzi-bar .piazzi-text { color:var(--texto); font-style:italic; font-size:.74rem; }
+.piazzi-bar .piazzi-yt { display:inline-flex; align-items:center; gap:5px; background:var(--erro); color:var(--branco); padding:4px 12px; font-size:.72rem; font-weight:700; text-decoration:none; cursor:pointer; }
+.piazzi-bar .piazzi-yt::before { content:'\25B6'; font-size:.6rem; }
+
+/* INTRO */
+.intro-box {
+  background: var(--superficie);
+  border: 1px solid var(--cinza-borda);
+  border-left: 4px solid var(--azul);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--texto);
+}
+.intro-box strong { color: var(--ouro); }
+
+/* ENCERRAMENTO */
+.encerramento { max-width:800px; margin:30px auto 10px; padding:20px 16px; border-top:2px solid var(--ouro); text-align:center; }
+.encerramento .fecho-frase { font-family:var(--serif); font-size:1.02rem; line-height:1.5; }
+.encerramento .fecho-acao { color:var(--ouro); font-size:.95rem; text-transform:uppercase; font-weight:700; margin-top:10px; line-height:1.5; }
+.encerramento .fecho-nidec { color:var(--cinza); font-size:.9rem; margin-top:14px; line-height:1.55; }
+.footer-line { text-align:center; font-size:.85rem; color:var(--cinza); padding:16px 12px; line-height:1.5; }
+
+/* RESTORATION BANNER */
+.restore-banner {
+  display: none;
+  background: var(--ouro-claro);
+  border: 1px solid var(--ouro);
+  border-radius: var(--r);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+  color: var(--ouro);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.restore-banner.show { display: flex; }
+.restore-banner button {
+  background: var(--ouro);
+  color: oklch(0.10 0.02 260);
+  border: none;
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.restore-banner .btn-discard {
+  background: transparent;
+  color: var(--ouro);
+  border: 1px solid var(--ouro);
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  margin-bottom: 24px;
+}
+.progress-seg {
+  height: 6px;
+  background: var(--cinza-claro);
+  border-radius: var(--r-sm);
+  transition: background 0.3s;
+}
+.progress-seg.resp { background: var(--azul); }
+.progress-seg.done { background: var(--verde); }
+
+/* STUDENT ID FORM */
+.id-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--cinza-borda);
+  padding: 16px;
+  margin-bottom: 28px;
+  border-radius: var(--r);
+}
+.id-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--cinza);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.id-form input,
+.id-form select {
+  background: var(--input-bg);
+  border: 1px solid var(--cinza-borda);
+  color: var(--texto);
+  padding: 8px 10px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  border-radius: var(--r-sm);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.id-form input:focus,
+.id-form select:focus { border-color: var(--azul); }
+.id-form input:disabled,
+.id-form select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* PHASE SEPARATOR */
+.phase-sep {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 32px 0 16px;
+  padding: 10px 16px;
+  background: oklch(0.14 0.02 260);
+  border-left: 4px solid var(--ouro);
+}
+.phase-sep .phase-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ouro);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.phase-sep .phase-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+.phase-sep .phase-range {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--cinza);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.phase-desc {
+  font-size: 0.82rem;
+  color: var(--cinza);
+  margin: -8px 0 16px;
+  padding: 0 16px;
+  line-height: 1.5;
+}
+
+/* QUESTION CARD */
+.q-card {
+  background: var(--superficie);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--r);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.q-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.q-num {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--azul-bg);
+  border: 2px solid var(--azul);
+  color: var(--azul-claro);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.q-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tag-bloom { background: var(--azul-bg); color: var(--azul-claro); border: 1px solid var(--azul); }
+.tag-pts { background: var(--ouro-claro); color: var(--ouro); border: 1px solid var(--ouro); }
+.tag-tipo { background: var(--verde-claro); color: var(--verde); border: 1px solid var(--verde); }
+
+.q-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  color: var(--texto);
+}
+.q-text strong { color: var(--ouro); font-weight: 700; }
+.q-text em { color: var(--azul-claro); font-style: italic; }
+
+/* TEXTAREA (JUSTIFICATIVA OPCIONAL) */
+.q-textarea-wrap { position: relative; margin-top: 12px; }
+.just-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--cinza);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 6px;
+}
+.q-textarea {
+  width: 100%;
+  min-height: 64px;
+  background: var(--input-bg);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--r);
+  color: var(--texto);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  padding: 12px 14px 28px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.q-textarea:focus { border-color: var(--azul); }
+.q-textarea:disabled { opacity: 0.5; cursor: not-allowed; resize: none; }
+.char-counter {
+  position: absolute;
+  bottom: 6px;
+  right: 10px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--cinza);
+  pointer-events: none;
+}
+
+/* ALTERNATIVES (MC / AUTOAVALIACAO) */
+.alt-list { display: flex; flex-direction: column; gap: 6px; }
+.alt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  text-align: left;
+  width: 100%;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  color: var(--texto);
+  line-height: 1.5;
+}
+.alt-btn:hover:not(.locked) { background: var(--hover-bg); border-color: var(--azul); }
+.alt-btn.selected { background: var(--azul-bg); border-color: var(--azul); }
+.alt-btn.locked { cursor: default; opacity: 0.7; }
+.alt-btn.correta { border-color: var(--verde); background: var(--verde-claro); opacity: 1; }
+.alt-btn.errada { border-color: var(--erro); background: var(--erro-claro); opacity: 1; }
+.alt-letra {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--cinza);
+  min-width: 20px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.alt-btn.selected .alt-letra { color: var(--azul-claro); }
+.alt-btn.correta .alt-letra { color: var(--verde); }
+.alt-btn.errada .alt-letra { color: var(--erro); }
+
+/* FEEDBACK BOX (POS-ENVIO) */
+.fb-box {
+  display: none;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--r);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--texto);
+}
+.fb-box.show { display: block; }
+.fb-box.ok { border-color: var(--verde); }
+.fb-box.err { border-color: var(--erro); }
+.fb-titulo {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.fb-box.ok .fb-titulo { color: var(--verde); }
+.fb-box.err .fb-titulo { color: var(--erro); }
+
+/* CONFIRMATION BOX */
+.confirm-box {
+  display: none;
+  background: var(--superficie);
+  border: 2px solid var(--verde);
+  border-radius: var(--r);
+  padding: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.confirm-box.show { display: block; }
+.confirm-icon {
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+.confirm-title {
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--verde);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.confirm-text {
+  font-size: 0.88rem;
+  color: var(--cinza);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.confirm-score {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: var(--verde);
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+/* BUTTONS */
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.btn {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: var(--r);
+  transition: opacity 0.2s;
+}
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn-submit { background: var(--azul); color: oklch(0.10 0.02 260); }
+.btn-submit:hover:not(:disabled) { background: var(--azul-claro); }
+.btn-export { background: var(--verde); color: oklch(0.10 0.02 260); display: none; }
+.btn-export.show { display: inline-block; }
+.btn-export:hover:not(:disabled) { background: oklch(0.75 0.15 150); }
+.btn-reset { background: transparent; color: var(--erro); border: 1px solid var(--erro); }
+.btn-reset:hover { background: var(--erro-claro); }
+
+/* TOAST */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toast {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  padding: 10px 16px;
+  border-radius: var(--r);
+  color: var(--texto);
+  border: 1px solid;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+  max-width: 320px;
+}
+.toast-info { background: var(--azul-bg); border-color: var(--azul); }
+.toast-success { background: var(--verde-claro); border-color: var(--verde); color: var(--verde); }
+.toast-error { background: var(--erro-claro); border-color: var(--erro); color: var(--erro); }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { from { opacity: 1; } to { opacity: 0; } }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .container { padding: 16px 12px 60px; }
+  .header h1 { font-size: 1.2rem; }
+  .id-form { grid-template-columns: 1fr; }
+  .q-card { padding: 14px; }
+  .alt-btn { padding: 10px 12px; font-size: 0.85rem; }
+  .actions { flex-direction: column; }
+  .btn { width: 100%; text-align: center; }
+  .restore-banner { flex-direction: column; align-items: stretch; }
+  .phase-sep { flex-wrap: wrap; }
+  .phase-sep .phase-range { margin-left: 0; }
+}
+
+/* PRINT */
+@media print {
+  body { background: #fff; color: #111; }
+  .container { max-width: 100%; padding: 0; }
+  .header h1 { color: #111; }
+  .badge { border-color: #333; color: #333; }
+  .header-sub { color: #555; }
+  .progress-bar, .toast-container, .restore-banner, .actions { display: none !important; }
+  .q-card { background: #fff; border-color: #ccc; break-inside: avoid; page-break-inside: avoid; }
+  .q-num { border-color: #333; color: #333; background: #eee; }
+  .tag { border-color: #999; color: #555; background: #f5f5f5; }
+  .q-text { color: #111; }
+  .q-text strong { color: #111; }
+  .alt-btn { background: #fff; border-color: #ccc; color: #111; }
+  .alt-letra { color: #333; }
+  .q-textarea { background: #fff; border-color: #ccc; color: #111; }
+  .char-counter { color: #999; }
+  .phase-sep { background: #f5f5f5; border-color: #333; }
+  .phase-sep .phase-label { color: #333; }
+  .phase-sep .phase-range { color: #555; }
+  .phase-desc { color: #555; }
+  .intro-box { background: #f5f5f5; border-color: #ccc; color: #111; }
+  .confirm-box { display: block !important; border-color: #333; background: #fff; }
+  .confirm-title { color: #333; }
+  .confirm-text { color: #555; }
+  .fb-box { border-color: #ccc; color: #111; }
+  .id-form { background: #f5f5f5; border-color: #ccc; }
+  .id-form label { color: #555; }
+  .id-form input, .id-form select { background: #fff; border-color: #ccc; color: #111; }
+}
+  .q-fig{max-width:100%;height:auto;display:block;margin:.8rem auto 0;border-radius:6px;background:#fff;}
+/* ── Coleta (login RA + envio) ── */
+.coleta-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.coleta-overlay[hidden], .coleta-status[hidden], .coleta-retry[hidden] { display: none !important; }
+.coleta-card { background: #101010; border: 2px solid var(--ouro, #C8A84B); max-width: 440px; width: 100%; padding: 28px 24px; }
+.coleta-titulo { font-family: var(--mono, monospace); font-size: 1.05rem; font-weight: 700; color: var(--ouro, #C8A84B); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.05em; }
+.coleta-label { display: block; font-size: 0.85rem; margin-bottom: 8px; color: #ddd; }
+#coletaRA { width: 100%; font-family: var(--mono, monospace); font-size: 1.4rem; letter-spacing: 0.35em; padding: 10px 12px; background: #000; color: #fff; border: 1px solid #555; margin-bottom: 12px; }
+#coletaRA:focus { outline: 2px solid var(--ouro, #C8A84B); }
+.coleta-btn { background: var(--ouro, #C8A84B); color: #000; border: none; font-family: var(--mono, monospace); font-weight: 700; padding: 10px 18px; cursor: pointer; }
+.coleta-btn-sec { background: transparent; color: #ccc; border: 1px solid #555; font-family: var(--mono, monospace); padding: 10px 18px; cursor: pointer; }
+.coleta-erro { font-size: 0.82rem; color: var(--erro, #E05252); margin-top: 10px; }
+.coleta-confirma { font-size: 1rem; color: #fff; margin-bottom: 16px; line-height: 1.5; }
+.coleta-botoes { display: flex; gap: 10px; }
+.coleta-nota { font-size: 0.72rem; color: #888; margin-top: 18px; line-height: 1.5; border-top: 1px solid #333; padding-top: 12px; }
+.coleta-status { margin: 14px 0; padding: 12px 16px; border: 1px solid #555; font-family: var(--mono, monospace); font-size: 0.85rem; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.coleta-status.ok { border-color: var(--verde, #4CAF7D); color: var(--verde, #4CAF7D); }
+.coleta-status.falha { border-color: var(--erro, #E05252); color: var(--erro, #E05252); }
+.coleta-retry { background: transparent; border: 1px solid var(--erro, #E05252); color: var(--erro, #E05252); font-family: var(--mono, monospace); font-size: 0.8rem; padding: 6px 12px; cursor: pointer; }
+.coleta-pend { flex-basis: 100%; font-family: var(--mono, monospace); font-size: 0.85rem; line-height: 1.5; color: #ddd; border-top: 1px solid #333; padding-top: 10px; }
+.coleta-pend p { margin: 0 0 8px; }
+.coleta-pend-lista { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; }
+.coleta-pend-lista span, .coleta-pend-lista a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border: 1px solid #555; text-decoration: none; font-weight: 700; }
+.coleta-pend-lista span { color: var(--verde, #4CAF7D); border-color: var(--verde, #4CAF7D); }
+.coleta-pend-lista a { color: #000; background: var(--ouro, #C8A84B); border-color: var(--ouro, #C8A84B); }
+@media print { .coleta-overlay, .coleta-status { display: none !important; } }
+.fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
+.fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
+</style>
+<!-- TOPO-FC1-CABECA:INICIO -->
+<script data-fc1-tema="fixo">(function () {
+  var h = document.documentElement, t, l;
+  try { t = localStorage.getItem('fc1-tema'); l = localStorage.getItem('fc1-letra'); } catch (e) { /* sem localStorage */ }
+  if (t !== 'claro' && t !== 'escuro') { t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro'; }
+  h.setAttribute('data-tema', t);
+  if (l === 'g' || l === 'gg') { h.setAttribute('data-letra', l); }
+  var vistas = [], regras = [], el = document.createElement('style'), meta = document.querySelector('meta[name="theme-color"]');
+  var metaEsc = meta ? meta.getAttribute('content') : '';
+  el.id = 'fc1Claro'; el.setAttribute('data-fc1-tema', 'fixo');
+  function hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, d = mx - mn, H = 0, S = 0;
+    if (d) { S = d / (1 - Math.abs(2 * L - 1)); H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) { H += 360; } }
+    return [H, S, L];
+  }
+  function rgb(H, S, L) {
+    var c = (1 - Math.abs(2 * L - 1)) * S, x = c * (1 - Math.abs((H / 60) % 2 - 1)), m = L - c / 2, p;
+    p = H < 60 ? [c, x, 0] : H < 120 ? [x, c, 0] : H < 180 ? [0, c, x] : H < 240 ? [0, x, c] : H < 300 ? [x, 0, c] : [c, 0, x];
+    return [Math.round((p[0] + m) * 255), Math.round((p[1] + m) * 255), Math.round((p[2] + m) * 255)];
+  }
+  function lum(c) {
+    var v = c.map(function (k) { k /= 255; return k <= 0.03928 ? k / 12.92 : Math.pow((k + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function saida(c, a) { return a < 1 ? 'rgba(' + c.join(', ') + ', ' + a + ')' : 'rgb(' + c.join(', ') + ')'; }
+  function oklch(L, C, H) {
+    var A = C * Math.cos(H * Math.PI / 180), B = C * Math.sin(H * Math.PI / 180);
+    var l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3),
+        s = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3);
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+            -0.0041960863 * l - 0.7034186147 * m + 1.7076127010 * s].map(function (k) {
+      k = k <= 0.0031308 ? 12.92 * k : 1.055 * Math.pow(k, 1 / 2.4) - 0.055; return Math.round(Math.min(1, Math.max(0, k)) * 255); });
+  }
+  /* texto e borda precisam de 4,5:1 sobre o cinza-claro dos paineis (luminancia ~0,75), e entao tambem sobre o branco */
+  function escurecer(x, n, alvo) { var L = x[2], b = alvo || 0.70; while (L > 0.03 && (b / (lum(n) + 0.05)) < 4.6) { L -= 0.02; n = rgb(x[0], x[1], L); } return n; }
+  /* fundo: neutro escuro vira claro; cor de marca fica. Texto e borda: neutro inverte (e escurece se ficou
+     cinza-medio); cor de marca escurece. manter=true: texto sobre fundo de cor (botao) fica como esta. */
+  /* fundo: true = fundo; 'var' = variavel CSS (o uso e desconhecido: neutro so inverte, marca escura vira clara) */
+  function cor(c, a, fundo, manter) {
+    var x = hsl(c[0], c[1], c[2]), neutro = (Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2])) < 40;
+    if (neutro) {
+      if (manter) { return null; }
+      var y = [x[0], x[1], 1 - x[2]], n = rgb(y[0], y[1], y[2]);
+      return saida(fundo || a < 0.5 ? n : escurecer(y, n), a);
+    }
+    if (fundo === 'var' && x[2] < 0.22) { return saida(rgb(x[0], x[1], 1 - x[2]), a); }
+    if (fundo === true) { return x[2] < 0.22 ? saida(rgb(x[0], x[1], 1 - x[2]), a) : null; }
+    if (a < 0.5) { return null; }
+    var e = escurecer(x, c);
+    return e === c ? null : saida(e, a);
+  }
+  var NOMES = { white: [255, 255, 255], black: [0, 0, 0] };
+  function ler1(m, hx, nome) {
+    var c, a = 1, p;
+    if (hx) {
+      if (hx.length === 3 || hx.length === 4) { hx = hx.replace(/./g, '$&$&'); }
+      c = [0, 2, 4].map(function (i) { return parseInt(hx.substr(i, 2), 16); });
+      if (hx.length === 8) { a = parseInt(hx.substr(6, 2), 16) / 255; }
+      return [c, a];
+    }
+    if (nome) { return [NOMES[nome.toLowerCase()], 1]; }
+    p = m.replace(/^[a-z]+\(|\)$/gi, '').split(/[\s,\/]+/).filter(Boolean).map(function (k) { return /%$/.test(k) ? parseFloat(k) / 100 : parseFloat(k); });
+    if (p.length < 3 || p.slice(0, 3).some(isNaN)) { return null; }
+    if (/^oklch/i.test(m)) { c = oklch(p[0], p[1], p[2]); } else { c = p.slice(0, 3).map(Math.round); }
+    if (p.length > 3) { a = p[3]; }
+    return [c, a];
+  }
+  var COR = /#([0-9a-f]{3,8})\b|(?:rgba?|oklch)\([^)]*\)|\b(white|black)\b/gi;
+  function trocar(v, fundo, manter) {
+    return v.replace(COR, function (m, hx, nome) {
+      var x = ler1(m, hx, nome);
+      return (x && cor(x[0], x[1], fundo, manter)) || m;
+    });
+  }
+  function um(v) {     /* a primeira cor de um valor, como [rgb, alfa] */
+    var m = (v || '').match(COR); if (!m) { return null; }
+    var t = m[0]; return ler1(t, t.charAt(0) === '#' ? t.slice(1) : '', /^(white|black)$/i.test(t) ? t : '');
+  }
+  var VARS = {};       /* valor ORIGINAL (tema escuro) das variaveis da raiz, lido antes da folha clara valer */
+  function original(nome) {
+    if (!(nome in VARS)) { VARS[nome] = getComputedStyle(h).getPropertyValue(nome).trim(); }
+    return VARS[nome];
+  }
+  function deCor(v) {   /* o fundo da regra e uma cor de marca opaca (botao verde, etiqueta azul)? */
+    var k = /var\(\s*(--[\w-]+)/.exec(v || '');
+    if (k) { v = original(k[1]); }
+    var x = um(v);
+    return !!x && x[1] >= 0.5 && (Math.max.apply(null, x[0]) - Math.min.apply(null, x[0])) >= 40;
+  }
+  var PROP = /color$|^background|^border-(top|right|bottom|left)-color$|^outline-color$|^fill$|^stroke$|^--/;
+  function regra(r, sai) {
+    if (r.cssRules && r.type !== 1) {
+      var dentro = []; ler(r.cssRules, dentro);
+      if (dentro.length && r.media) { sai.push('@media ' + r.media.mediaText + ' {\n' + dentro.join('\n') + '\n}'); }
+      else if (dentro.length && r.conditionText) { sai.push('@supports ' + r.conditionText + ' {\n' + dentro.join('\n') + '\n}'); }
+      return;
+    }
+    if (r.type !== 1 || /\bimg\b/i.test(r.selectorText)) { return; }
+    /* com var() no atalho `background`, o longhand vem vazio: ler o atalho tambem */
+    var s = r.style, comCor = deCor(s.getPropertyValue('background-color') || s.getPropertyValue('background')), out = [];
+    for (var i = 0; i < s.length; i++) {
+      var n = s[i];
+      if (n === 'box-shadow') {   /* sombra preta forte faz faixa escura no fundo claro: suaviza */
+        var sv = s.getPropertyValue(n), sw = sv.replace(/rgba\(\s*0,\s*0,\s*0,\s*([\d.]+)\s*\)/g, function (m, a) { return 'rgba(0, 0, 0, ' + Math.min(+a, 0.16) + ')'; });
+        if (sw !== sv) { out.push('box-shadow: ' + sw); }
+        continue;
+      }
+      if (!PROP.test(n)) { continue; }
+      var v = s.getPropertyValue(n), f = /^background/.test(n) ? true : /^--/.test(n) ? 'var' : false;
+      var w = trocar(v, f, n === 'color' && comCor);
+      if (n === 'background-color' && comCor) {   /* botao de cor com letra branca: escurece o fundo ate ler bem */
+        var cl = um(s.getPropertyValue('color')), bx = um(v);
+        if (cl && bx && lum(cl[0]) > 0.8) { var hb = hsl(bx[0][0], bx[0][1], bx[0][2]); w = saida(escurecer(hb, bx[0], 1.05), bx[1]); }
+      }
+      if (w !== v) { out.push(n + ': ' + w + (s.getPropertyPriority(n) ? ' !important' : '')); }
+    }
+    if (comCor) {   /* botao de cor com letra escura e fundo por variavel: o fundo fica com a cor original */
+      var bv = s.getPropertyValue('background-color') || s.getPropertyValue('background'), kv = /var\(\s*(--[\w-]+)/.exec(bv),
+          lc = um(s.getPropertyValue('color'));
+      if (kv && lc && lum(lc[0]) < 0.2) { out.push('background-color: ' + original(kv[1])); }
+    }
+    if (out.length) { sai.push(r.selectorText + ' { ' + out.join('; ') + ' }'); }
+  }
+  function ler(lista, sai) { for (var i = 0; i < lista.length; i++) { regra(lista[i], sai); } }
+  function varrer() {
+    var fs = document.styleSheets;
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i], dono = f.ownerNode;
+      if (vistas.indexOf(f) >= 0 || (dono && dono.getAttribute && dono.getAttribute('data-fc1-tema'))) { continue; }
+      vistas.push(f);
+      try { ler(f.cssRules, regras); } catch (e) { /* folha de outra origem */ }
+    }
+    el.textContent = regras.join('\n');
+    [].forEach.call(document.querySelectorAll('[style]'), function (n) {
+      if (n.hasAttribute('data-fc1-esc')) { return; }
+      var v = n.getAttribute('style'), w = v.replace(/(^|;)\s*((?:background|color|border)[a-z-]*)\s*:([^;]*)/gi, function (m, a, p, val) {
+        return a + p + ':' + trocar(val, /^background/i.test(p), false); });
+      if (w !== v) { n.setAttribute('data-fc1-esc', v); n.setAttribute('data-fc1-cla', w); }
+    });
+    aplicar();
+  }
+  function aplicar() {
+    var claro = h.getAttribute('data-tema') === 'claro';
+    el.media = claro ? 'all' : 'not all';
+    if (meta) { meta.setAttribute('content', claro ? '#ffffff' : metaEsc); }
+    [].forEach.call(document.querySelectorAll('[data-fc1-esc]'), function (n) {
+      n.setAttribute('style', n.getAttribute(claro ? 'data-fc1-cla' : 'data-fc1-esc')); });
+  }
+  window.fc1Tema = function (novo) {
+    h.setAttribute('data-tema', novo);
+    try { localStorage.setItem('fc1-tema', novo); } catch (e) { /* sem localStorage */ }
+    aplicar();
+  };
+  document.head.appendChild(el);
+  varrer();
+  document.addEventListener('DOMContentLoaded', function () { varrer(); document.body.appendChild(el); });
+})();</script>
+<!-- TOPO-FC1-CABECA:FIM -->
+<!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
+@media screen {
+:root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
+/* tema claro: o cinza de apoio das paginas fixas (#A69C82 invertido) fica em 3,8:1 no fundo claro */
+html[data-tema="claro"]:root { --texto-dim: #5E5644; --cinza: oklch(0.45 0.02 260); }
+/* cinza de apoio dos OAs (oklch .55) fica em 3,4:1 no fundo escuro. So onde a cabeca do tema
+   marcou data-tema: TT e AP tem tema proprio e ficam como estao. A folha leva data-fc1-tema="fixo"
+   para o motor do tema claro nao inverter estes valores. */
+html[data-tema="escuro"]:root { --cinza: oklch(0.72 0.02 260); }
+body, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *)) { font-family: var(--fc1-sans) !important; }
+body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::before, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::after { font-family: var(--fc1-sans) !important; }
+body :is(code, pre, kbd, samp, input[type="number"], .fc1-num, .badge, .selo, .contador, .contador *, #seloAcessos, .q-num, .figura-num, .fc1-acessos-num) { font-family: var(--fc1-mono) !important; }
+/* cartao de QR (_qr/) com largura fixa de 344 px passava 4 px da tela de 375 px */
+@media (max-width: 400px) { body .qr { max-width: 100%; box-sizing: border-box; } }
+
+body :is(p, li, dd, blockquote):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary)) {
+  font-size: 1.0625rem; line-height: 1.6; }
+body p:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { max-width: 72ch; }
+body .fc1-corrido { font-size: 1.0625rem !important; line-height: 1.6 !important; }
+body :is(h1, h2, h3):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { letter-spacing: normal; line-height: 1.25; }
+body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { font-weight: 700; }
+}
+</style><script>
+(function () {
+  var RE = /^[\s(±+\-−–]*\d[\d\s.,]*(\s*[±]\s*[\d.,]+)?\s*[)]?\s*([a-zA-Zµμ°%²³·\/]{1,8}\)?)?\s*$/;
+  var NAO = 'header, footer, nav, aside, figcaption, small, svg, table, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="legenda"], [class*="card"], [class*="header"], [class*="piazzi"], [class*="selo"], .badge, button, label, summary';
+  function marcar() {
+    var cs = document.querySelectorAll('td, th'), i, e, n, t;
+    for (i = 0; i < cs.length; i++) {
+      t = cs[i].textContent;
+      if (t && t.length < 40 && RE.test(t)) cs[i].classList.add('fc1-num');
+    }
+    if (!true) return;
+    var raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var todos = document.body.querySelectorAll('div, span, p, li, dd, blockquote');
+    for (i = 0; i < todos.length; i++) {
+      e = todos[i];
+      if (e.closest(NAO)) continue;
+      t = 0;
+      for (n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.textContent.trim().length;
+      if (t < 60) continue;
+      if (parseFloat(getComputedStyle(e).fontSize) / raiz < 1.06) e.classList.add('fc1-corrido');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcar);
+  else marcar();
+})();
+</script><!-- VISUAL:FIM -->
+</head>
+<body data-pagina="t11:pp">
+<div class="container">
+
+  <!-- BANNER DE ESTADO SALVO (Protocolo CFG-OA v1) -->
+  <div class="restore-banner" id="restoreBanner">
+    <span id="restoreMsg"></span>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <button id="btnRestaurar" style="display:none;" onclick="restoreData()">Restaurar</button>
+      <button class="btn-discard" id="btnDescartar" onclick="discardData()">Descartar</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <h1><span class="trilha-code">T11</span> &middot; Principais For&ccedil;as da Mec&acirc;nica Cl&aacute;ssica</h1>
+      <span class="badge">Ponto de Partida (PP)</span>
+    </div>
+    <div class="header-sub">Parte I &middot; Percep&ccedil;&atilde;o Inicial (5 autoavalia&ccedil;&otilde;es) + Parte II &middot; Conhecimento Pr&eacute;vio (5 MC) &middot; (8 &plusmn; 2) min</div>
+  </header>
+
+  <!-- PIAZZI BAR -->
+  <div class="piazzi-bar">
+    <span class="piazzi-ref">Pierluigi Piazzi recomenda em <em>Aprendendo Intelig&ecirc;ncia</em>:</span>
+    <span class="piazzi-tag">Ler</span>
+    <span class="piazzi-tag">Escrever</span>
+    <span class="piazzi-tag">Medir</span>
+    <span class="piazzi-text">ouvindo m&uacute;sica instrumental</span>
+    <a class="piazzi-yt" href="https://music.youtube.com/playlist?list=PLXyZd3QdGENs" target="_blank" rel="noopener">YouTube Music</a>
+    <span class="piazzi-text">Yamandu Costa &mdash; sele&ccedil;&atilde;o instrumental &middot; viol&atilde;o de 7 cordas</span>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-box">
+    Ol&aacute;! A nota deste Ponto de Partida &eacute; <strong>garantida pelo simples envio</strong> antes da sua
+    aula presencial, independentemente dos acertos. Na <strong>Parte I</strong>, diga como voc&ecirc; se sente
+    diante de cada assunto da aula (a justificativa &eacute; opcional). Na <strong>Parte II</strong>, responda
+    5 quest&otilde;es de m&uacute;ltipla escolha &mdash; ap&oacute;s o envio, a corre&ccedil;&atilde;o autom&aacute;tica
+    mostra o feedback de cada uma. Sem consulta &middot; Tentativa &uacute;nica.
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- STUDENT ID -->
+  <div class="id-form" id="idForm">
+    <label>
+      Nome
+      <input type="text" id="inputNome" placeholder="Nome completo" autocomplete="off">
+    </label>
+    <label>
+      Turma
+      <select id="inputTurma">
+        <option value="">Selecione</option>
+        <option value="FISI-MIN1-26">MIN1</option><option value="FISI-MIN2-26">MIN2</option><option value="FISI-MIN3-26">MIN3</option>
+      </select>
+    </label>
+    <label>
+      Data
+      <input type="date" id="inputData">
+    </label>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="questionsContainer"></div>
+
+  <!-- CONFIRMATION BOX -->
+  <div class="confirm-box" id="confirmBox">
+    <div class="confirm-icon">&#10003;</div>
+    <div class="confirm-title">Respostas enviadas</div>
+    <div class="confirm-text">Sua participa&ccedil;&atilde;o foi registrada &mdash; a nota &eacute; garantida pelo envio. Veja acima a corre&ccedil;&atilde;o autom&aacute;tica da Parte II: ela mostra o que voc&ecirc; j&aacute; sabe e o que merece aten&ccedil;&atilde;o na aula.</div>
+    <div class="confirm-score" id="confirmScore"></div>
+  </div>
+
+  <!-- ACTIONS -->
+  <!-- COLETA STATUS -->
+  <div class="coleta-status" id="coletaStatus" hidden>
+    <span id="coletaStatusMsg"></span>
+    <button class="btn coleta-retry" id="coletaRetry" hidden onclick="enviarColeta(true)">Tentar novamente</button>
+  </div>
+
+  <div class="actions" id="actionsBar">
+    <button class="btn btn-submit" id="btnSubmit" disabled onclick="submitPP()">Enviar Respostas</button>
+    <button class="btn btn-export" id="btnExport" onclick="exportJSON()">Exportar Comprovante (.json)</button>
+    <button class="btn btn-reset" id="btnReset" onclick="resetPP()">Recome&ccedil;ar</button>
+  </div>
+
+</div>
+
+<div class="encerramento">
+  <div class="fecho-frase">Terminamos por aqui, um abra&ccedil;o, e at&eacute; o pr&oacute;ximo encontro.</div>
+  <div class="fecho-acao">Continue a Pr&eacute;-Aula: leia o <strong>Texto Tem&aacute;tico (TT)</strong> e ou&ccedil;a o <strong>Resumo em &Aacute;udio (MD)</strong> da trilha.</div>
+  <div class="fecho-nidec"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>Trilhas de Aprendizagem em F&iacute;sica &eacute; uma metodologia que faz parte de um esfor&ccedil;o do NIDEC+CODAFIS em inovar no ensino de f&iacute;sica aplicada ao ensino t&eacute;cnico em Minera&ccedil;&atilde;o.</div>
+</div>
+
+<div class="footer-line">
+  IFMG &mdash; Campus Ouro Preto &middot; FC1 &middot; T11 &middot; J. Azevedo &amp; F. Beato &middot; 2026
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- COLETA LOGIN OVERLAY -->
+<div class="coleta-overlay" id="coletaOverlay" hidden>
+  <div class="coleta-card">
+    <div class="coleta-titulo">Identifica&ccedil;&atilde;o do Estudante</div>
+    <div class="coleta-passo" id="coletaPasso1">
+      <label class="coleta-label" for="coletaRA">Digite seu Registro Acad&ecirc;mico (RA) &mdash; 7 d&iacute;gitos</label>
+      <input type="text" id="coletaRA" inputmode="numeric" maxlength="7" placeholder="0000000" autocomplete="off">
+      <button class="btn coleta-btn" id="coletaBuscarBtn" onclick="coletaBuscarRA()">Verificar</button>
+      <div class="coleta-erro" id="coletaErro" hidden></div>
+    </div>
+    <div class="coleta-passo" id="coletaPasso2" hidden>
+      <div class="coleta-confirma" id="coletaConfirmaTexto"></div>
+      <div class="coleta-botoes">
+        <button class="btn coleta-btn" onclick="coletaConfirmar()">Sou eu</button>
+        <button class="btn coleta-btn-sec" onclick="coletaNegar()">N&atilde;o sou eu</button>
+      </div>
+    </div>
+    <div class="coleta-nota">Suas respostas ser&atilde;o registradas para acompanhamento pedag&oacute;gico. Nunca digite aqui a sua senha do SUAP &mdash; este sistema n&atilde;o pede senha.</div>
+  </div>
+</div>
+
+<script src="../../coleta-config.js"></script>
+
+<script>
+/* ---- QUESTION DATA ---- */
+var PARTES = [
+  { id:'P1', label:'Parte I', name:'Percepção Inicial — Autoavaliação', range:'A1–A5',
+    desc:'Sobre cada assunto que será apresentado na aula presencial, o que você pensa? Não há resposta certa — responda com sinceridade. A justificativa é opcional.' },
+  { id:'P2', label:'Parte II', name:'Conhecimento Prévio — Diagnóstico', range:'Q1–Q5',
+    desc:'5 questões de múltipla escolha com correção automática após o envio. Errar aqui não tira nota — mostra ao professor o que a turma já sabe.' }
+];
+
+var AUTO_OPCOES = [
+  {letra:'A', texto:'Domino o tema'},
+  {letra:'B', texto:'Acho que vai ser fácil'},
+  {letra:'C', texto:'Acho que vai ser difícil'}
+];
+
+var BANCO = [
+  {
+    id:'T11-PP-A1', num:'A1', parte:'P1', bloom:'L1', comp:'C1', pts:1,
+    tipo:'AUTO', topico:"Tópico 1",
+    enunciado:"<strong>Força é ação mútua</strong> — por que a mão exerce força na peteca e a peteca exerce força na mão, o que são agente e receptor, e como duas forças sobre a mesma reta se somam ou se subtraem (dois operários puxando uma vagoneta). O que você pensa sobre esse assunto?"
+  },
+  {
+    id:'T11-PP-A2', num:'A2', parte:'P1', bloom:'L1', comp:'C2', pts:1,
+    tipo:'AUTO', topico:"Tópico 2",
+    enunciado:"<strong>Peso e Empuxo</strong> — por que Lucas boia na represa, por que massa e Peso não são a mesma coisa (a balança da farmácia na Lua), e como a água da lagoa da cava alivia os cabos da caçamba. O que você pensa sobre esse assunto?"
+  },
+  {
+    id:'T11-PP-A3', num:'A3', parte:'P1', bloom:'L1', comp:'C3', pts:1,
+    tipo:'AUTO', topico:"Tópico 3",
+    enunciado:"<strong>Elástica e Tração</strong> — a borracha do estilingue que resiste mais quanto mais se estica, o cabo de aço do vagonete na Mina da Passagem, e por que Tração não é tensão. O que você pensa sobre esse assunto?"
+  },
+  {
+    id:'T11-PP-A4', num:'A4', parte:'P1', bloom:'L1', comp:'C4', pts:1,
+    tipo:'AUTO', topico:"Tópico 4",
+    enunciado:"<strong>Compressão: Normal e Atrito</strong> — por que o minério não escorrega na correia inclinada, por que Normal e Atrito são duas partes de uma força só, e até que ângulo a correia pode subir. O que você pensa sobre esse assunto?"
+  },
+  {
+    id:'T11-PP-A5', num:'A5', parte:'P1', bloom:'L1', comp:'C5', pts:1,
+    tipo:'AUTO', topico:"Tópico 5",
+    enunciado:"<strong>Aerodinâmica e as seis forças</strong> — por que a peteca cai de bico, o que são Sustentação e Arrasto, e como PETECA (as seis forças) e NASA (as quatro componentes) organizam tudo. O que você pensa sobre esse assunto?"
+  },
+  {
+    id:'T11-PP-Q1', num:'Q1', parte:'P2', bloom:'L1–L2', comp:'C1', pts:1,
+    tipo:'MC', funcao:"Terminologia", gabarito:'B',
+    enunciado:"Na Praça Tiradentes, Lucas golpeia a peteca com a palma da mão. Segundo a ideia de força da trilha, a descrição correta do golpe é:",
+    alternativas:[
+      {letra:'A', texto:"Só a mão exerce força: a peteca apenas recebe o golpe"},
+      {letra:'B', texto:"Mão e peteca trocam forças: a mão exerce força na peteca, e a peteca exerce força na mão"},
+      {letra:'C', texto:"A força é algo que a mão tem e passa para a peteca durante o golpe"},
+      {letra:'D', texto:"A peteca só exerce força na mão se ficar parada depois do golpe"}
+    ],
+    feedbacks:{
+      A:"Ideia comum e errada: a de que só quem \"faz\" exerce força. Toda força é uma ação mútua trocada entre dois corpos — Lucas sentiu o couro bater na palma, e isso já é a peteca exercendo força na mão.",
+      B:"É a definição central da trilha: toda força é uma ação mútua entre dois corpos. A mão é o agente em relação à peteca, e a peteca é o agente em relação à mão. Foi o que Lucas sentiu na palma.",
+      C:"Força não é algo que o corpo tem e passa adiante: é uma interação entre dois corpos, que existe enquanto eles interagem. Sem o outro corpo, não há força.",
+      D:"A peteca exerce força na mão durante todo o contato, esteja se movendo ou não. O estado de movimento depois do golpe não decide se a ação mútua existiu."
+    }
+  },
+  {
+    id:'T11-PP-Q2', num:'Q2', parte:'P2', bloom:'L2', comp:'C2', pts:1,
+    tipo:'MC', funcao:"Relação", gabarito:'D',
+    enunciado:"Lucas tem massa de 60 kg e, na Terra, o Peso dele é 588 N. Na Lua, o campo gravitacional vale cerca de 1,6 N/kg. Na Lua, a massa e o Peso de Lucas são, respectivamente:",
+    alternativas:[
+      {letra:'A', texto:"60 kg e 588 N: nada muda, porque Lucas é o mesmo"},
+      {letra:'B', texto:"10 kg e 96 N: a massa também diminui na Lua"},
+      {letra:'C', texto:"60 kg e 60 N: o Peso em newtons é igual à massa em quilogramas"},
+      {letra:'D', texto:"60 kg e 96 N: a massa é a mesma, e o Peso diminui"}
+    ],
+    feedbacks:{
+      A:"Trata massa e Peso como a mesma grandeza. A massa de Lucas não muda, mas o Peso é a força que o astro exerce sobre ele, e na Lua essa força é menor.",
+      B:"A massa é quantidade de matéria e não depende do lugar. Só o Peso muda com o campo gravitacional; a massa continua 60 kg.",
+      C:"Confunde kg com N. Na Terra, Lucas pesa 588 N (60 × 9,8), e só em linguagem comum se diz \"pesa sessenta quilos\". Peso é força, em newtons.",
+      D:"Massa é a mesma, 60 kg. O Peso é P = m·g = 60 × 1,6 = 96 N: Lucas é puxado com menos força. É por isso que a balança da farmácia, graduada para a Terra, \"mentiria\" na Lua."
+    }
+  },
+  {
+    id:'T11-PP-Q3', num:'Q3', parte:'P2', bloom:'L3', comp:'C3', pts:1,
+    tipo:'MC', funcao:"Transferência", gabarito:'A',
+    enunciado:"Um bloco de minério está parado numa correia transportadora que sobe inclinada. Desconsidere o ar. Quantas forças agem sobre o bloco, e quais são?",
+    alternativas:[
+      {letra:'A', texto:"Duas forças: o Peso (agente: Terra) e a Compressão da lona (agente: a lona), que tem como componentes a Normal e o Atrito"},
+      {letra:'B', texto:"Três forças: o Peso, a Normal e o Atrito"},
+      {letra:'C', texto:"Quatro forças: o Peso, a Normal, o Atrito e a Tração da correia"},
+      {letra:'D', texto:"Uma força só: o Peso, porque a correia apenas segura o bloco"}
+    ],
+    feedbacks:{
+      A:"Dois agentes, duas forças. A lona exerce uma força só, a Compressão, e a Normal e o Atrito são as duas partes (componentes) dela — como a sombra de uma vara no chão e na parede.",
+      B:"Conta as componentes como se fossem forças. Normal e Atrito são partes da Compressão: quem conta forças conta a Compressão uma vez só.",
+      C:"Além de contar as componentes como forças, inclui uma Tração que não existe: a Tração é a força de um fio ou cabo esticado, e aqui o bloco não está preso por fio nenhum.",
+      D:"A lona exerce força sobre o bloco: sem ela, o bloco cairia, atravessando a correia. Há dois agentes (a Terra e a lona), logo duas forças."
+    }
+  },
+  {
+    id:'T11-PP-Q4', num:'Q4', parte:'P2', bloom:'L3', comp:'C4', pts:1,
+    tipo:'MC', funcao:"Teoria × Prática", gabarito:'C',
+    enunciado:"Num relatório de inspeção, exigida pela NR-22, o técnico escreveu: \"tensão no cabo da caçamba: 4,9 kN\". Do ponto de vista da Física da trilha, o nome e a natureza dessa grandeza são:",
+    alternativas:[
+      {letra:'A', texto:"Tensão, uma força medida em newtons"},
+      {letra:'B', texto:"Tensão, força dividida pela área, medida em pascal"},
+      {letra:'C', texto:"Tração, uma força, medida em newtons (aqui, kN)"},
+      {letra:'D', texto:"Tensão elétrica, medida em volts"}
+    ],
+    feedbacks:{
+      A:"A palavra do dia a dia vem pronta, mas na Física \"tensão\" não é o nome da força de um cabo. Quem puxa pelo cabo é a Tração.",
+      B:"Esta é a tensão mecânica, de fato força por área, em pascal. Mas o valor dado, 4,9 kN, é de força, não de força por área: a grandeza do cabo ideal é a Tração.",
+      C:"O cabo exerce uma força: a Tração, em newtons. 4,9 kN são 4 900 N, o Peso de uma caçamba de 500 kg em repouso. Tração, tensão mecânica e tensão elétrica são três grandezas diferentes.",
+      D:"A tensão elétrica, em volts, é a do tio eletricista e nada tem a ver com o cabo de aço. A unidade kN já mostra que a grandeza é uma força."
+    }
+  },
+  {
+    id:'T11-PP-Q5', num:'Q5', parte:'P2', bloom:'L3', comp:'C5', pts:1,
+    tipo:'MC', funcao:"Formalização", gabarito:'B',
+    enunciado:"A figura mostra a caçamba de uma escavadeira, de massa 2,0 × 10³ kg, em repouso, presa por dois cabos verticais iguais, com 0,15 m³ do seu volume dentro da água da lagoa da cava (densidade da água 1,0 × 10³ kg/m³; g = 9,8 N/kg). A Tração em cada cabo vale, aproximadamente:<br><img class=\"q-fig\" alt=\"Caçamba em repouso na lagoa: Peso 19,6 kN para baixo, Empuxo 1,47 kN e duas Trações para cima\" src=\"data:image/png;base64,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\">",
+    alternativas:[
+      {letra:'A', texto:"9,8 kN"},
+      {letra:'B', texto:"9,1 kN"},
+      {letra:'C', texto:"18,1 kN"},
+      {letra:'D', texto:"21,1 kN"}
+    ],
+    feedbacks:{
+      A:"É a Tração fora da água, P/2 = 9,8 kN. Esquece que, dentro da água, o Empuxo de 1,47 kN ajuda a sustentar a caçamba, e os cabos seguram menos.",
+      B:"Resultante nula: 2T + F_emp = P. Com P = 19,6 kN e F_emp = 1 000 × 0,15 × 9,8 = 1,47 kN, 2T = 18,13 kN, logo T ≈ 9,1 kN em cada cabo. Você reencontra este cálculo no Problema 1 do Texto Temático.",
+      C:"18,1 kN é a Tração dos dois cabos juntos (P − F_emp). A pergunta é a Tração em cada cabo, e são dois cabos iguais: falta dividir por dois.",
+      D:"Somou o Empuxo ao Peso. O Empuxo aponta para cima, como os cabos, e ajuda a equilibrar o Peso; por isso ele entra subtraindo, não somando."
+    }
+  }
+];
+
+/* ---- STATE ---- */
+var PREFIX = 'ifmg_fc1_t11_pp_';
+
+/* ── CFG-OA v1 — Configuracao de Aplicacao (ver _skill_cowork/protocolo-cfg-oa-v1.md)
+   PP e de VERSAO UNICA: so `tentativas` se aplica (versao_precarga: n/a). ── */
+var OA_ID = { trilha: 'T11', oa: 'PP' };
+var OA_CFG = {
+  schema: 'ifmg-oa-cfg-v1',
+  versao_precarga: 'livre',  /* n/a no PP (sem versoes A/B/C) */
+  tentativas: 1              /* 1 = envio unico (padrao) | 2 = liberado pelo professor */
+};
+(function () {
+  try {
+    var cache = JSON.parse(localStorage.getItem(PREFIX + 'cfg'));
+    if (cache && cache.schema === OA_CFG.schema && cache.tentativas) {
+      OA_CFG.tentativas = parseInt(cache.tentativas, 10) || 1;
+    }
+  } catch (e) {}
+})();
+
+var tentativaAtual = 1;
+try { tentativaAtual = parseInt(localStorage.getItem(PREFIX + 'tentativa') || '1', 10) || 1; } catch (e) {}
+function oaTentativaAtual() { return tentativaAtual; }
+
+var respostas = {};
+var justifs = {};
+var submitted = false;
+var saveTimer = null;
+var bannerModo = null;      /* null | 'pre-envio' | 'segunda' */
+
+/* ---- INIT ---- */
+document.addEventListener('DOMContentLoaded', function() {
+  buildProgressBar();
+  buildQuestions();
+  setDefaultDate();
+  checkLocalStorage();
+  setupDebouncedSave();
+});
+
+/* ---- DEFAULT DATE ---- */
+function setDefaultDate() {
+  var d = new Date();
+  var iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  document.getElementById('inputData').value = iso;
+}
+
+/* ---- PROGRESS BAR ---- */
+function buildProgressBar() {
+  var bar = document.getElementById('progressBar');
+  for (var i = 0; i < 10; i++) {
+    var seg = document.createElement('div');
+    seg.className = 'progress-seg';
+    seg.id = 'prog-' + i;
+    bar.appendChild(seg);
+  }
+}
+
+function updateProgress() {
+  BANCO.forEach(function(q, i) {
+    var seg = document.getElementById('prog-' + i);
+    seg.className = 'progress-seg';
+    if (submitted) {
+      if (respostas[q.id]) seg.classList.add('done');
+    } else if (respostas[q.id]) {
+      seg.classList.add('resp');
+    }
+  });
+}
+
+/* ---- BUILD QUESTIONS ---- */
+function buildQuestions() {
+  var container = document.getElementById('questionsContainer');
+  var currentParte = '';
+
+  BANCO.forEach(function(q, idx) {
+    // Parte separator
+    if (q.parte !== currentParte) {
+      currentParte = q.parte;
+      var parteData = PARTES.filter(function(p){ return p.id === currentParte; })[0];
+      if (parteData) {
+        var sep = document.createElement('div');
+        sep.className = 'phase-sep';
+        sep.innerHTML = '<span class="phase-label">' + parteData.label + '</span>' +
+          '<span class="phase-name">' + parteData.name + '</span>' +
+          '<span class="phase-range">' + parteData.range + '</span>';
+        container.appendChild(sep);
+        var desc = document.createElement('div');
+        desc.className = 'phase-desc';
+        desc.textContent = parteData.desc;
+        container.appendChild(desc);
+      }
+    }
+
+    var card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card-' + q.id;
+
+    var tagsHTML = '';
+    if (q.tipo === 'AUTO') {
+      tagsHTML = '<span class="tag tag-bloom">' + q.topico + '</span>' +
+        '<span class="tag tag-tipo">Autoavaliação</span>' +
+        '<span class="tag tag-pts">' + q.pts + ' pt pelo envio</span>';
+    } else {
+      tagsHTML = '<span class="tag tag-bloom">Bloom ' + q.bloom + '</span>' +
+        '<span class="tag tag-tipo">' + q.funcao + '</span>' +
+        '<span class="tag tag-pts">' + q.pts + ' pt</span>';
+    }
+
+    var headerHTML = '<div class="q-header">' +
+      '<div class="q-num">' + q.num + '</div>' +
+      '<div class="q-tags">' + tagsHTML + '</div>' +
+    '</div>';
+
+    var textHTML = '<div class="q-text">' + q.enunciado + '</div>';
+
+    var inputHTML = '';
+
+    if (q.tipo === 'AUTO') {
+      inputHTML = '<div class="alt-list" id="alts-' + q.id + '">';
+      AUTO_OPCOES.forEach(function(a) {
+        inputHTML += '<button class="alt-btn" data-qid="' + q.id + '" data-letra="' + a.letra + '" onclick="selectAlt(\'' + q.id + '\',\'' + a.letra + '\')">' +
+          '<span class="alt-letra">' + a.letra + '.</span>' +
+          '<span>' + a.texto + '</span>' +
+        '</button>';
+      });
+      inputHTML += '</div>';
+      inputHTML += '<div class="q-textarea-wrap">' +
+        '<span class="just-label">Justificativa (opcional) — por que você pensa isso?</span>' +
+        '<textarea class="q-textarea" id="ta-' + q.id + '" data-qid="' + q.id + '" placeholder="Escreva aqui, se quiser..." oninput="onJustInput(this)"></textarea>' +
+        '<span class="char-counter" id="cc-' + q.id + '">0 caracteres</span>' +
+      '</div>';
+    } else if (q.tipo === 'MC') {
+      inputHTML = '<div class="alt-list" id="alts-' + q.id + '">';
+      q.alternativas.forEach(function(a) {
+        inputHTML += '<button class="alt-btn" data-qid="' + q.id + '" data-letra="' + a.letra + '" onclick="selectAlt(\'' + q.id + '\',\'' + a.letra + '\')">' +
+          '<span class="alt-letra">' + a.letra + '.</span>' +
+          '<span>' + a.texto + '</span>' +
+        '</button>';
+      });
+      inputHTML += '</div>';
+      inputHTML += '<div class="fb-box" id="fb-' + q.id + '"></div>';
+    }
+
+    card.innerHTML = headerHTML + textHTML + inputHTML;
+    container.appendChild(card);
+  });
+}
+
+/* ---- JUSTIFICATIVA INPUT HANDLER (opcional — nao trava envio) ---- */
+function onJustInput(el) {
+  var qid = el.dataset.qid;
+  var val = el.value.trim();
+  if (val.length > 0) {
+    justifs[qid] = val;
+  } else {
+    delete justifs[qid];
+  }
+  var cc = document.getElementById('cc-' + qid);
+  if (cc) cc.textContent = el.value.length + ' caracteres';
+  debouncedSave();
+}
+
+/* ---- SELECT ALTERNATIVE (MC / AUTO) ---- */
+function selectAlt(qid, letra) {
+  if (submitted) return;
+  respostas[qid] = letra;
+  var btns = document.querySelectorAll('[data-qid="' + qid + '"].alt-btn');
+  btns.forEach(function(b) {
+    b.classList.toggle('selected', b.dataset.letra === letra);
+  });
+  updateProgress();
+  checkSubmitReady();
+  debouncedSave();
+}
+
+/* ---- SCORE (Parte II — correcao automatica) ---- */
+function computeScore() {
+  return BANCO.filter(function(q) {
+    return q.tipo === 'MC' && respostas[q.id] === q.gabarito;
+  }).length;
+}
+
+function rotuloAuto(letra) {
+  var o = AUTO_OPCOES.filter(function(a) { return a.letra === letra; })[0];
+  return o ? o.texto : null;
+}
+
+/* ---- SUBMIT CHECK ---- */
+function checkSubmitReady() {
+  var nome = document.getElementById('inputNome').value.trim();
+  var turma = document.getElementById('inputTurma').value;
+  var allAnswered = BANCO.every(function(q) { return !!respostas[q.id]; });
+  document.getElementById('btnSubmit').disabled = !(nome && turma && allAnswered);
+}
+
+/* ---- CORRECTION DISPLAY (pos-envio) ---- */
+function mostrarCorrecao() {
+  BANCO.forEach(function(q) {
+    if (q.tipo !== 'MC') return;
+    var marcada = respostas[q.id];
+    var acertou = marcada === q.gabarito;
+    var btns = document.querySelectorAll('[data-qid="' + q.id + '"].alt-btn');
+    btns.forEach(function(b) {
+      if (b.dataset.letra === q.gabarito) b.classList.add('correta');
+      else if (b.dataset.letra === marcada) b.classList.add('errada');
+    });
+    var fb = document.getElementById('fb-' + q.id);
+    if (fb) {
+      var titulo = acertou ? '&#10003; Voc&ecirc; acertou' : '&#10007; Voc&ecirc; marcou ' + marcada + ' &mdash; a correta &eacute; ' + q.gabarito;
+      var texto = acertou ? q.feedbacks[q.gabarito]
+        : q.feedbacks[marcada] + ' <br><em>Correta (' + q.gabarito + '):</em> ' + q.feedbacks[q.gabarito];
+      fb.className = 'fb-box show ' + (acertou ? 'ok' : 'err');
+      fb.innerHTML = '<div class="fb-titulo">' + titulo + '</div>' + texto;
+    }
+  });
+  var score = computeScore();
+  document.getElementById('confirmScore').innerHTML =
+    'Diagn&oacute;stico (Parte II): ' + score + ' de 5 &mdash; ' +
+    (score >= 4 ? 'excelente ponto de partida!' : score >= 2 ? 'bom come&ccedil;o &mdash; a aula vai completar o resto.' : 'sem problema: &eacute; exatamente para isso que serve a aula.');
+}
+
+/* ---- EXPORT JSON: visivel apenas como plano B ----
+   Com o coletor ativo (site), o envio a planilha e automatico — o botao fica
+   oculto para o estudante e so aparece se o envio falhar. Sem coletor
+   (arquivo aberto offline / uso do professor), aparece apos o envio. */
+function atualizarExportVisivel() {
+  var btn = document.getElementById('btnExport');
+  if (!btn || !submitted) return;
+  var temColeta = (typeof COLETA_URL !== 'undefined') && COLETA_URL;
+  var st = document.getElementById('coletaStatus');
+  var falhou = st && st.classList.contains('falha');
+  if (!temColeta || falhou) btn.classList.add('show');
+  else btn.classList.remove('show');
+}
+
+/* ---- SUBMIT ---- */
+function submitPP() {
+  if (submitted) return;
+  submitted = true;
+  esconderBanner();
+
+  // Lock inputs
+  document.getElementById('inputNome').disabled = true;
+  document.getElementById('inputTurma').disabled = true;
+  document.getElementById('inputData').disabled = true;
+
+  // Lock all textareas
+  var tas = document.querySelectorAll('.q-textarea');
+  tas.forEach(function(ta) { ta.disabled = true; });
+
+  // Lock all alt buttons
+  var altBtns = document.querySelectorAll('.alt-btn');
+  altBtns.forEach(function(b) { b.classList.add('locked'); });
+
+  // Correcao automatica da Parte II
+  mostrarCorrecao();
+
+  // Show confirmation — logo abaixo do status de coleta ("Respostas registradas"),
+  // imediatamente antes da barra de acoes
+  var confirmBox = document.getElementById('confirmBox');
+  var actionsBar = document.getElementById('actionsBar');
+  actionsBar.parentNode.insertBefore(confirmBox, actionsBar);
+  confirmBox.classList.add('show');
+
+  // Update progress
+  updateProgress();
+
+  // Update buttons — CFG-OA: apos o envio nao ha Recomecar/Descartar
+  document.getElementById('btnSubmit').style.display = 'none';
+  document.getElementById('btnReset').style.display = 'none';
+  atualizarExportVisivel();
+  var st = document.getElementById('coletaStatus');
+  if (st && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(atualizarExportVisivel).observe(st, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  // Save state
+  saveToLocalStorage();
+  avaliarSegundaTentativa();
+
+  toast('success', 'Respostas enviadas com sucesso!');
+  enviarColeta();
+}
+
+/* ---- EXPORT JSON ---- */
+function montarPacote() {
+  var now = new Date();
+  var score = computeScore();
+  return {
+    schema: 'ifmg-fc1-ponto-de-partida-v2',
+    trilha: 'T11',
+    tipo: 'PP',
+    versao: 'v4',
+    tentativa: tentativaAtual,
+    timestamp: now.toISOString(),
+    estudante: {
+      nome: document.getElementById('inputNome').value.trim(),
+      turma: document.getElementById('inputTurma').value,
+      data: document.getElementById('inputData').value || null
+    },
+    questoes: BANCO.map(function(q) {
+      var item = {
+        id: q.id,
+        num: q.num,
+        parte: q.parte === 'P1' ? 'I' : 'II',
+        funcao: q.funcao || 'Autoavaliação',
+        bloom: q.bloom,
+        comp: q.comp,
+        tipo: q.tipo,
+        pts: q.pts,
+        resposta: respostas[q.id] || null
+      };
+      if (q.tipo === 'AUTO') {
+        item.rotulo = rotuloAuto(respostas[q.id]);
+        item.justificativa = justifs[q.id] || null;
+        item.pts_max = q.pts;
+        item.pts_obtidos = respostas[q.id] ? q.pts : 0;
+      } else {
+        item.gabarito = q.gabarito;
+        item.acertou = respostas[q.id] ? (respostas[q.id] === q.gabarito) : null;
+      }
+      return item;
+    }),
+    score_diagnostico: score,
+    total_mc: 5,
+    total_respondidas: BANCO.filter(function(q) { return !!respostas[q.id]; }).length,
+    total_questoes: 10
+  };
+}
+
+function exportJSON() {
+  var now = new Date();
+  var ts = now.toISOString().replace(/[:.]/g, '-');
+  var data = montarPacote();
+
+  var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'T11-PP-' + (data.estudante.turma || 'SEM') + '-' + data.estudante.nome.replace(/\s+/g, '_').substring(0,30) + '-' + ts + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('success', 'Comprovante exportado com sucesso');
+}
+
+/* ---- RESET ---- */
+function resetPP() {
+  if (submitted) return; /* CFG-OA: apos o envio nao e possivel recomecar */
+  if (!confirm('Recomeçar apaga as respostas deste aparelho e só é possível ANTES do envio. Após enviar, não será possível descartar nem restaurar. Continuar?')) return;
+  clearLocalStorage();
+  location.reload();
+}
+
+/* ---- LOCAL STORAGE ---- */
+function saveToLocalStorage() {
+  try {
+    var state = {
+      nome: document.getElementById('inputNome').value,
+      turma: document.getElementById('inputTurma').value,
+      data: document.getElementById('inputData').value,
+      respostas: respostas,
+      justifs: justifs,
+      submitted: submitted,
+      savedAt: new Date().toISOString()
+    };
+    localStorage.setItem(PREFIX + 'state', JSON.stringify(state));
+  } catch(e) { /* quota exceeded or private mode */ }
+}
+
+function clearLocalStorage() {
+  localStorage.removeItem(PREFIX + 'state');
+}
+
+/* ============================================================
+   CFG-OA v1 — ESTADO SALVO, TENTATIVAS, RESTAURAR/DESCARTAR
+   (Protocolo: _skill_cowork/protocolo-cfg-oa-v1.md)
+   ============================================================ */
+function aplicarEstado(state) {
+  document.getElementById('inputNome').value = state.nome || '';
+  document.getElementById('inputTurma').value = state.turma || '';
+  document.getElementById('inputData').value = state.data || '';
+  respostas = state.respostas || {};
+  justifs = state.justifs || {};
+
+  // Restore justificativas (textareas)
+  BANCO.forEach(function(q) {
+    if (q.tipo === 'AUTO' && justifs[q.id]) {
+      var ta = document.getElementById('ta-' + q.id);
+      if (ta) {
+        ta.value = justifs[q.id];
+        var cc = document.getElementById('cc-' + q.id);
+        if (cc) cc.textContent = ta.value.length + ' caracteres';
+      }
+    }
+  });
+
+  // Restore selections (MC + AUTO)
+  Object.keys(respostas).forEach(function(qid) {
+    var q = BANCO.filter(function(b){ return b.id === qid; })[0];
+    if (!q) return;
+    var btns = document.querySelectorAll('[data-qid="' + qid + '"].alt-btn');
+    btns.forEach(function(b) { b.classList.toggle('selected', b.dataset.letra === respostas[qid]); });
+  });
+
+  if (state.submitted) {
+    submitPP();
+  } else {
+    updateProgress();
+    checkSubmitReady();
+  }
+}
+
+function checkLocalStorage() {
+  try {
+    var raw = localStorage.getItem(PREFIX + 'state');
+    if (!raw) return;
+    var state = JSON.parse(raw);
+    if (state.submitted) {
+      /* Envio ja realizado: restaura a visao enviada; avaliarSegundaTentativa
+         decide se o banner com Restaurar aparece (so com 2 envios) */
+      aplicarEstado(state);
+    } else {
+      /* Progresso NAO enviado: pre-carga automatica, sem pergunta */
+      aplicarEstado(state);
+      mostrarBanner('pre-envio');
+      toast('info', 'Respostas em andamento recuperadas');
+    }
+  } catch(e) {}
+}
+
+function mostrarBanner(modo) {
+  bannerModo = modo;
+  var msg = document.getElementById('restoreMsg');
+  var btnR = document.getElementById('btnRestaurar');
+  if (modo === 'pre-envio') {
+    msg.innerHTML = 'Suas respostas em andamento foram recuperadas automaticamente. ' +
+      '<strong>Descartar</strong> apaga as respostas deste aparelho e só é possível ' +
+      '<strong>antes do envio</strong> — após enviar, não será possível descartar nem restaurar.';
+    btnR.style.display = 'none';
+  } else if (modo === 'segunda') {
+    msg.innerHTML = 'Tentativa 1 de ' + OA_CFG.tentativas + ' enviada. O professor liberou uma ' +
+      '<strong>2ª tentativa</strong>: <strong>Restaurar</strong> reaproveita as respostas ' +
+      'anteriores para você revisar; <strong>Descartar</strong> recomeça em branco. ' +
+      'Após o envio da 2ª tentativa, não será possível restaurar.';
+    btnR.style.display = '';
+  }
+  document.getElementById('restoreBanner').classList.add('show');
+}
+
+function esconderBanner() {
+  bannerModo = null;
+  document.getElementById('restoreBanner').classList.remove('show');
+}
+
+/* Restaurar: SO existe no fluxo de 2 tentativas (regra do autor, 2026-07-29) */
+function restoreData() {
+  if (bannerModo === 'segunda') iniciarSegundaTentativa(true);
+}
+
+function discardData() {
+  if (bannerModo === 'segunda') {
+    if (!confirm('Iniciar a 2ª tentativa em branco? As respostas da 1ª tentativa serão apagadas deste aparelho.')) return;
+    iniciarSegundaTentativa(false);
+    return;
+  }
+  if (!confirm('Descartar apaga as respostas deste aparelho e só é possível ANTES do envio. Após enviar, não será possível descartar nem restaurar. Continuar?')) return;
+  clearLocalStorage();
+  location.reload();
+}
+
+function iniciarSegundaTentativa(comRespostas) {
+  try {
+    var state = JSON.parse(localStorage.getItem(PREFIX + 'state')) || {};
+    state.submitted = false;
+    if (!comRespostas) { state.respostas = {}; state.justifs = {}; }
+    localStorage.setItem(PREFIX + 'state', JSON.stringify(state));
+    localStorage.setItem(PREFIX + 'tentativa', '2');
+  } catch(e) {}
+  location.reload();
+}
+
+/* Banner de 2.a tentativa: aparece apenas se o professor configurou 2 envios */
+function avaliarSegundaTentativa() {
+  if (!submitted) return;
+  if (OA_CFG.tentativas >= 2 && tentativaAtual < OA_CFG.tentativas) {
+    mostrarBanner('segunda');
+  } else if (bannerModo === 'segunda') {
+    esconderBanner();
+  }
+}
+
+/* Override remoto da Equipe de Professores (chamado pelo coletor injetado) */
+function aplicarConfigOA(cfg) {
+  if (!cfg) return;
+  if (cfg.tentativas) OA_CFG.tentativas = parseInt(cfg.tentativas, 10) || OA_CFG.tentativas;
+  try { localStorage.setItem(PREFIX + 'cfg', JSON.stringify(OA_CFG)); } catch(e) {}
+  avaliarSegundaTentativa();
+}
+
+/* ---- DEBOUNCED SAVE ---- */
+function setupDebouncedSave() {
+  ['inputNome', 'inputTurma', 'inputData'].forEach(function(id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', function() {
+      checkSubmitReady();
+      debouncedSave();
+    });
+    el.addEventListener('change', function() {
+      checkSubmitReady();
+      debouncedSave();
+    });
+  });
+}
+
+function debouncedSave() {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(function() { saveToLocalStorage(); }, 1500);
+}
+
+/* ---- TOAST ---- */
+function toast(type, msg) {
+  var container = document.getElementById('toastContainer');
+  var el = document.createElement('div');
+  el.className = 'toast toast-' + type;
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 3000);
+}
+
+/* ============================================================
+   COLETA — LOGIN POR RA + ENVIO AO ENDPOINT (injetado)
+   Arquivo fonte: T11-PP-v4-estudante.html
+   Sem COLETA_URL no coleta-config.js, o OA funciona 100%% offline.
+   ============================================================ */
+var COLETA_URL = (typeof window !== 'undefined' && window.COLETA && window.COLETA.url) || '';
+var ARQUIVO_FONTE = 'T11-PP-v4-estudante.html';
+var ALUNO_KEY = PREFIX + 'aluno';
+var aluno = null;
+var alunoPendente = null;
+var coletaEnviando = false;
+
+/* CFG-OA v1: comprovante por tentativa (t1 = chave legada; t2 = sufixo _t2).
+   OAs legados sem oaTentativaAtual() continuam na chave unica. */
+function comprovanteKey_() {
+  var t = (typeof oaTentativaAtual === 'function') ? oaTentativaAtual() : 1;
+  return PREFIX + 'comprovante' + (t > 1 ? '_t' + t : '');
+}
+
+/* CFG-OA v1: override remoto da Equipe de Professores (aba `config` da planilha).
+   So roda em OAs que expoem OA_ID + aplicarConfigOA; falha de rede e ignorada. */
+function buscarConfigOA() {
+  if (!COLETA_URL || typeof OA_ID === 'undefined' || typeof aplicarConfigOA !== 'function') return;
+  fetch(COLETA_URL + '?cfg=1&trilha=' + encodeURIComponent(OA_ID.trilha) + '&oa=' + encodeURIComponent(OA_ID.oa))
+    .then(function (r) { return r.json(); })
+    .then(function (res) { if (res && res.ok && res.cfg) aplicarConfigOA(res.cfg); })
+    .catch(function () {});
+}
+
+function initColeta() {
+  if (!COLETA_URL) return;
+  buscarConfigOA();
+  try { aluno = JSON.parse(localStorage.getItem(ALUNO_KEY)); } catch (e) { aluno = null; }
+  if (aluno && aluno.ra) { aplicarAluno(); restaurarComprovante(); return; }
+  document.getElementById('coletaOverlay').hidden = false;
+  setTimeout(function () { document.getElementById('coletaRA').focus(); }, 50);
+}
+document.addEventListener('DOMContentLoaded', initColeta);
+
+function coletaMostrarErro(msg) {
+  var el = document.getElementById('coletaErro');
+  el.textContent = msg;
+  el.hidden = false;
+}
+
+function coletaBuscarRA() {
+  var raw = document.getElementById('coletaRA').value.trim();
+  var ra = raw.replace(/\D/g, '').replace(/^/, '0000000').slice(-7);
+  if (raw.length === 0 || raw.replace(/\D/g, '').length < 5) { coletaMostrarErro('Digite os 7 digitos do seu RA.'); return; }
+  var btn = document.getElementById('coletaBuscarBtn');
+  btn.disabled = true; btn.textContent = 'Verificando...';
+  document.getElementById('coletaErro').hidden = true;
+
+  fetch(COLETA_URL + '?ra=' + encodeURIComponent(ra))
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res.ok) { coletaMostrarErro(res.erro || 'RA n\u00e3o encontrado. Confira os d\u00edgitos ou fale com o professor.'); return; }
+      alunoPendente = { ra: ra, nome: res.nome, turma: res.turma };
+      document.getElementById('coletaConfirmaTexto').innerHTML =
+        'Voc\u00ea \u00e9 <strong>' + res.nome + '</strong> \u2014 turma <strong>' + res.turma + '</strong>?';
+      document.getElementById('coletaPasso1').hidden = true;
+      document.getElementById('coletaPasso2').hidden = false;
+    })
+    .catch(function () { coletaMostrarErro('Falha de conex\u00e3o. Verifique sua internet e tente de novo.'); })
+    .finally(function () { btn.disabled = false; btn.textContent = 'Verificar'; });
+}
+
+function coletaConfirmar() {
+  aluno = alunoPendente;
+  alunoPendente = null;
+  try { localStorage.setItem(ALUNO_KEY, JSON.stringify(aluno)); } catch (e) {}
+  document.getElementById('coletaOverlay').hidden = true;
+  aplicarAluno();
+}
+
+function coletaNegar() {
+  alunoPendente = null;
+  document.getElementById('coletaRA').value = '';
+  document.getElementById('coletaPasso2').hidden = true;
+  document.getElementById('coletaPasso1').hidden = false;
+  setTimeout(function () { document.getElementById('coletaRA').focus(); }, 50);
+}
+
+function aplicarAluno() {
+  var n = document.getElementById('inputNome');
+  if (n) { n.value = aluno.nome; n.disabled = true; }
+  var t = document.getElementById('inputTurma');
+  if (t) {
+    var tem = false;
+    for (var i = 0; i < t.options.length; i++) if (t.options[i].value === aluno.turma) tem = true;
+    if (!tem) { var o = document.createElement('option'); o.value = aluno.turma; o.textContent = aluno.turma; t.appendChild(o); }
+    t.value = aluno.turma; t.disabled = true;
+  }
+  var d = document.getElementById('inputData');
+  if (d && !d.value) d.value = new Date().toISOString().slice(0, 10);
+  [n, t].forEach(function (el) {
+    if (!el) return;
+    try { el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); } catch (e) {}
+  });
+  /* CFG-OA v1: pre-carga da versao A/B/C apos identificar o RA */
+  if (typeof aplicarPrecargaOA === 'function') { try { aplicarPrecargaOA(aluno); } catch (e) {} }
+  verificarEnvioServidor();
+}
+
+/* JA ENVIADO PELO SERVIDOR (briefing PRE-site-oa-ja-enviado-pelo-servidor-fc1-2026-10-28).
+   O estado "enviado" do OA mora no navegador; em outro aparelho, outro navegador ou
+   depois de limpar os dados, o OA parecia pendente. Apos o login, pergunta ao coletor
+   (?entregas=1&ra=) se este OA ja foi enviado. So o aviso: as respostas nao voltam.
+   Sem rede, coletor fora do ar ou RA da equipe: o OA fica como era. */
+var ENVIO_SRV_KEY = PREFIX + 'enviado_srv';
+function envioServidorVale_() {
+  if (typeof OA_ID === 'undefined' || !OA_ID || !OA_ID.trilha) return false;
+  var n = parseInt(String(OA_ID.trilha).replace(/\D/g, ''), 10);
+  return n >= 7;
+}
+function fmtPontos_(x) {
+  return String(Math.round(Number(x) * 10) / 10).replace('.', ',');
+}
+function avisoEnvioServidor_(e, segunda) {
+  var txt = (segunda ? '1ª tentativa enviada em ' : '✓ Esta atividade já foi enviada em ') + e.quando +
+    (e.total ? ' · ' + fmtPontos_(e.pontos) + ' / ' + fmtPontos_(e.total) + ' pontos' : '') +
+    (segunda ? '. Esta é a 2ª tentativa.'
+             : '. Ela já está registrada e conta na sua nota: não é preciso enviar de novo. Você pode rever as questões para estudar.');
+  coletaStatusUI('ok', txt);
+  if (segunda) return;
+  var b = document.getElementById('btnSubmit');
+  if (b) { b.disabled = true; b.style.opacity = '0.45'; b.textContent = 'Já enviado'; }
+  if (aluno && aluno.ra) pendenciasTrilha_();
+}
+/* O QUE FALTA NA TRILHA (contestacao MIN2, 2026-11-23): o "Ja enviado" sozinho nao dizia
+   o que fazer. Mostra as 5 atividades do site da trilha (PP, TN, PR, TM, TC): feitas com ✓,
+   pendentes como botao para abrir. So nas trilhas que tem as 5 (T07-T10). */
+var OAS_TRILHA_ = ['PP', 'TN', 'PR', 'TM', 'TC'];
+var NOMES_OA_ = { PP: 'Ponto de Partida', TN: 'Testinho', PR: 'Provinha', TM: 'Tarefa Mínima', TC: 'Tarefa Complementar' };
+function pendenciasTrilha_() {
+  var n = parseInt(String(OA_ID.trilha).replace(/\D/g, ''), 10);
+  if (!(n >= 7 && n <= 10)) return;
+  fetch(COLETA_URL + '?entregas=1&ra=' + encodeURIComponent(aluno.ra))
+    .then(function (r) { return r.json(); })
+    .then(function (res) { if (res && res.ok && res.entregas) mostrarPendencias_(res.entregas); })
+    .catch(function () {});
+}
+function mostrarPendencias_(lista) {
+  var feitos = {};
+  for (var i = 0; i < lista.length; i++)
+    if (String(lista[i].trilha) === String(OA_ID.trilha)) feitos[String(lista[i].oa).toUpperCase()] = true;
+  var falta = OAS_TRILHA_.filter(function (o) { return !feitos[o]; });
+  var box = document.getElementById('coletaStatus');
+  var el = document.getElementById('coletaPend');
+  if (!el) { el = document.createElement('div'); el.id = 'coletaPend'; el.className = 'coleta-pend'; box.appendChild(el); }
+  var t = String(OA_ID.trilha);
+  var h = '<p>A nota da ' + t + ' no site vale até 3,0 pontos: são 5 atividades (PP, TN, PR, TM, TC) e cada uma vale até 0,6. Os pontos acima são só desta atividade.</p>' +
+    '<div class="coleta-pend-lista">';
+  OAS_TRILHA_.forEach(function (o) {
+    h += feitos[o] ? '<span title="' + NOMES_OA_[o] + ' enviada">✓ ' + o + '</span>'
+                   : '<a href="../' + o.toLowerCase() + '/" title="Abrir ' + NOMES_OA_[o] + '">' + o + ' →</a>';
+  });
+  h += '</div>';
+  h += falta.length
+    ? '<p><strong>Próximo passo:</strong> toque em ' + falta.join(', ') + ' para fazer o que ainda falta nesta trilha.</p>'
+    : '<p><strong>Trilha completa no site.</strong> Nada mais a enviar aqui.</p>';
+  el.innerHTML = h;
+}
+/* Bloqueia o envio repetido mesmo que o OA reabilite o botao por conta propria. */
+document.addEventListener('click', function (ev) {
+  var alvo = ev.target && ev.target.closest ? ev.target.closest('#btnSubmit') : null;
+  if (!alvo || !localStorage.getItem(ENVIO_SRV_KEY)) return;
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  if (typeof toast === 'function') { try { toast('info', 'Este objeto já foi enviado.'); } catch (x) {} }
+}, true);
+function verificarEnvioServidor() {
+  if (!COLETA_URL || !aluno || !aluno.ra || !envioServidorVale_()) return;
+  if (/^9000/.test(aluno.ra)) return;                        /* equipe testa sem bloqueio */
+  var salvo = null;
+  try { salvo = JSON.parse(localStorage.getItem(ENVIO_SRV_KEY)); } catch (x) {}
+  var tent = (typeof oaTentativaAtual === 'function') ? oaTentativaAtual() : 1;
+  if (salvo && tent < 2) { avisoEnvioServidor_(salvo, false); return; }
+  if (localStorage.getItem(comprovanteKey_())) return;      /* enviado neste aparelho */
+  if (typeof submitted !== 'undefined' && submitted) return;
+  var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+  var tmo = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+  fetch(COLETA_URL + '?entregas=1&ra=' + encodeURIComponent(aluno.ra), ctl ? { signal: ctl.signal } : {})
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res || !res.ok || !res.entregas) return;
+      var e = null;
+      for (var i = 0; i < res.entregas.length; i++) {
+        var x = res.entregas[i];
+        if (String(x.trilha) === String(OA_ID.trilha) && String(x.oa).toUpperCase() === String(OA_ID.oa).toUpperCase()) { e = x; break; }
+      }
+      if (!e) return;
+      var max = (typeof OA_CFG !== 'undefined' && OA_CFG && OA_CFG.tentativas) ? OA_CFG.tentativas : 1;
+      if (tent >= 2) { avisoEnvioServidor_(e, true); return; }
+      if (max >= 2) {                                          /* professor liberou 2 envios */
+        try { localStorage.setItem(PREFIX + 'tentativa', '2'); } catch (x) {}
+        location.reload();
+        return;
+      }
+      try { localStorage.setItem(ENVIO_SRV_KEY, JSON.stringify(e)); } catch (x) {}
+      avisoEnvioServidor_(e, false);
+    })
+    .catch(function () {})
+    .finally(function () { clearTimeout(tmo); });
+}
+
+function coletaStatusUI(estado, msg) {
+  var box = document.getElementById('coletaStatus');
+  box.hidden = false;
+  box.classList.remove('ok', 'falha');
+  if (estado) box.classList.add(estado);
+  document.getElementById('coletaStatusMsg').textContent = msg;
+  document.getElementById('coletaRetry').hidden = (estado !== 'falha');
+}
+
+function restaurarComprovante() {
+  if (!COLETA_URL) return;
+  var c = localStorage.getItem(comprovanteKey_());
+  if (c) coletaStatusUI('ok', '\u2713 Respostas registradas \u2014 comprovante ' + c);
+}
+
+function enviarColeta(isRetry) {
+  if (!COLETA_URL || coletaEnviando) return;
+  if (localStorage.getItem(comprovanteKey_())) { restaurarComprovante(); return; }
+  if (localStorage.getItem(ENVIO_SRV_KEY) && ((typeof oaTentativaAtual === 'function') ? oaTentativaAtual() : 1) < 2) { verificarEnvioServidor(); return; }
+  coletaEnviando = true;
+  coletaStatusUI(null, 'Enviando respostas ao professor...');
+
+  var payload = montarPacote();
+  payload.ra = aluno ? aluno.ra : null;
+  payload.turma_suap = aluno ? aluno.turma : null;
+  payload.tentativa = (typeof oaTentativaAtual === 'function') ? oaTentativaAtual() : 1;
+  if (!payload.arquivo) payload.arquivo = ARQUIVO_FONTE;
+  payload.questoes = (payload.questoes || []).map(function (q) {
+    var pmax = (q.pts_max != null) ? q.pts_max : q.pts;
+    var pobt = (q.pts_obtidos != null) ? q.pts_obtidos
+      : (q.pontos_obtidos != null) ? q.pontos_obtidos
+      : (q.acertou === true) ? pmax
+      : (q.acertou === false) ? 0 : null;
+    var novo = {};
+    for (var k in q) novo[k] = q[k];
+    novo.pts_max = pmax;
+    novo.pts_obtidos = pobt;
+    return novo;
+  });
+
+  fetch(COLETA_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res.ok) throw new Error(res.erro || 'rejeitado');
+      try { localStorage.setItem(comprovanteKey_(), res.comprovante); } catch (e) {}
+      coletaStatusUI('ok', '\u2713 Respostas registradas \u2014 comprovante ' + res.comprovante);
+    })
+    .catch(function () {
+      coletaStatusUI('falha', 'N\u00e3o foi poss\u00edvel enviar. Suas respostas est\u00e3o salvas neste aparelho \u2014 tente novamente ou use "Exportar JSON".');
+    })
+    .finally(function () { coletaEnviando = false; });
+}
+
+
+/* ============================================================
+   MODO CEGO DE VERSAO (anti-cola) — injetado pelo injetar_coletor.py
+   A versao A/B/C continua no payload (planilha); some apenas da tela
+   quando a pre-carga CFG-OA define o caderno do estudante.
+   ============================================================ */
+(function () {
+  function ocultarSeletorVersao() {
+    var sel = document.getElementById('versionSelector');
+    var lbl = document.getElementById('versionLabel');
+    if (sel) sel.style.display = 'none';
+    if (lbl) lbl.style.display = 'none';
+  }
+  function precargaDefiniu() {
+    return typeof precargaAtiva !== 'undefined' && precargaAtiva &&
+           typeof currentVersion !== 'undefined' && currentVersion;
+  }
+  if (typeof toast === 'function') {
+    var _toastOrig = toast;
+    toast = function (tipo, msg) {
+      if (typeof msg === 'string') {
+        msg = msg
+          .replace(/Vers[a\u00e3]o\s+[ABC]\s+carregada automaticamente para voc[e\u00ea]/i,
+                   'Seu caderno foi carregado automaticamente')
+          .replace(/\s*[\u2014-]\s*Vers[a\u00e3]o\s+[ABC]\b/gi, '')
+          .replace(/Vers[a\u00e3]o\s+[ABC]\b/gi, 'seu caderno');
+      }
+      _toastOrig(tipo, msg);
+    };
+  }
+  if (typeof travarSeletorVersao === 'function') {
+    var _travarOrig = travarSeletorVersao;
+    travarSeletorVersao = function () {
+      _travarOrig();
+      if (precargaDefiniu()) ocultarSeletorVersao();
+    };
+    if (precargaDefiniu()) ocultarSeletorVersao();
+  }
+})();
+
+</script>
+<!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
+<style>
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle:hover { color: #C8A84B; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel.open { transform: translateX(0); }
+.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
+.aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
+/* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
+.musica-toggle { top: 128px !important; }
+.ineditismo-toggle { top: 210px !important; }
+.toc-toggle { top: 330px !important; }
+.creditos-toggle { top: 418px !important; }
+.figuras-toggle, .figuras-sidebar { display: none !important; }
+/* Celular: a aba fica sobre o conteudo, porque em tela estreita o texto ocupa
+   a largura toda e o trilho e `position: fixed` na borda esquerda. Abrir uma
+   faixa no body empurra TUDO para a direita — vale para a aba Site e para o
+   trilho do TT (Musica/Ineditismo/Sumario/Creditos), todos em left: 0.
+   Com `box-sizing: border-box` (padrao nos OAs) nao cria rolagem lateral. */
+@media (max-width: 600px) {
+  body { padding-left: 30px; }
+  .aba-site-toggle { font-size: .6rem; padding: 6px 6px; }
+  .aba-site-painel { width: 86vw; }
+}
+@media print { .aba-site-toggle, .aba-site-painel { display: none !important; } }
+</style>
+<button class="aba-site-toggle" id="abaSiteToggle">Site</button>
+<aside class="aba-site-painel" id="abaSitePainel">
+  <h3>Site</h3>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/#t11">Ver todos os OAs da trilha</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/">Início do site</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fe1-oa/">Disciplina irmã: FE1 — Física Experimental 1</a>
+</aside>
+<script>
+(function () {
+  var t = document.getElementById('abaSiteToggle');
+  var p = document.getElementById('abaSitePainel');
+  var outras = '.metodo-sidebar,.musica-sidebar,.ineditismo-sidebar,.toc-sidebar,.projeto-sidebar,.creditos-sidebar,.figuras-sidebar';
+  t.addEventListener('click', function () {
+    p.classList.toggle('open');
+    document.querySelectorAll(outras).forEach(function (s) { s.classList.remove('open'); });
+  });
+  document.addEventListener('click', function (e) {
+    if (!p.contains(e.target) && e.target !== t) { p.classList.remove('open'); }
+  });
+})();
+</script>
+<!-- CONTADOR:INICIO -->
+<script src="../../contador-config.js"></script>
+<script src="../../acessos.js"></script>
+<!-- CONTADOR:FIM -->
+</body>
+</html>
