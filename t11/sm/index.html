@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T11 · Principais Forças da Mecânica Clássica — Estudante</title>
+<style>
+
+:root {
+  --azul: oklch(0.65 0.22 45);
+  --azul-claro: oklch(0.72 0.19 45);
+  --azul-bg: oklch(0.28 0.05 45);
+  --ouro: oklch(0.85 0.18 95);
+  --ouro-claro: oklch(0.25 0.04 95);
+  --verde: oklch(0.7 0.15 150);
+  --verde-claro: oklch(0.25 0.04 150);
+  --erro: oklch(0.6 0.22 25);
+  --erro-claro: oklch(0.22 0.05 25);
+  --cinza: oklch(0.55 0.02 260);
+  --cinza-claro: oklch(0.18 0.02 260);
+  --cinza-borda: oklch(0.38 0.02 260);
+  --texto: oklch(0.93 0 0);
+  --branco: oklch(0.93 0 0);
+  --superficie: oklch(0.24 0.02 260);
+  --input-bg: oklch(0.2 0.02 260);
+  --hover-bg: oklch(0.22 0.02 260);
+  --r: 0px;
+  --r-sm: 0px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
+  --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: oklch(0.10 0.02 260);
+  color: var(--texto);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 24px 16px 80px; }
+
+/* HEADER */
+.header { background: oklch(0.14 0.02 260); border-top: 3px solid var(--ouro); padding: 14px 20px; margin-bottom: 20px; }
+.header-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.header h1 { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; }
+.header h1 .trilha-code { color: var(--azul); }
+.badge {
+  display: inline-block;
+  background: var(--azul); color: var(--branco);
+  padding: 4px 12px; border-radius: var(--r-sm);
+  font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.header-sub { max-width: 960px; margin: 4px auto 0; font-size: 0.88rem; color: var(--cinza); }
+
+/* PIAZZI BAR */
+.piazzi-bar { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; background:oklch(0.14 0.02 260); border:1px solid var(--cinza-borda); padding:10px 16px; margin-bottom:16px; font-size:.78rem; }
+.piazzi-bar .piazzi-ref { color:var(--cinza); }
+.piazzi-bar .piazzi-tag { display:inline-block; border:1px solid var(--ouro); color:var(--ouro); padding:2px 10px; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.piazzi-bar .piazzi-text { color:var(--texto); font-style:italic; font-size:.74rem; }
+.piazzi-bar .piazzi-yt { display:inline-flex; align-items:center; gap:5px; background:var(--erro); color:var(--branco); padding:4px 12px; font-size:.72rem; font-weight:700; text-decoration:none; cursor:pointer; }
+.piazzi-bar .piazzi-yt::before { content:'\25B6'; font-size:.6rem; }
+
+/* APRESENTACAO */
+.intro-box { display:flex; gap:16px; align-items:flex-start; background:var(--superficie); border:1px solid var(--cinza-borda); border-left:3px solid var(--ouro); padding:16px 18px; margin-bottom:24px; }
+.intro-vagoneta { flex-shrink:0; width:52px; height:52px; }
+.intro-texto { font-size:.9rem; line-height:1.65; }
+.intro-texto strong { color: var(--ouro); }
+
+
+/* SIMULACOES (SM-v4 da FC1) */
+.sim { background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: 3px solid var(--azul); padding: 16px 18px 18px; margin: 0 0 28px; }
+.sim-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.sim-n { font-family: var(--mono); font-size: .74rem; font-weight: 700; letter-spacing: .1em; color: var(--azul-claro); border: 1px solid var(--azul); padding: 1px 8px; }
+.sim-head h2 { font-size: 1.12rem; font-weight: 800; }
+.sim .exp { font-size: .88rem; color: var(--texto); margin-bottom: 10px; }
+.modos { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.modo { font-family: var(--font); font-size: .82rem; padding: 6px 14px; background: transparent; color: var(--cinza); border: 1px solid var(--cinza-borda); cursor: pointer; }
+.modo.ativo { color: var(--texto); border-color: var(--ouro); background: var(--ouro-claro); }
+.prev { background: var(--input-bg); border: 1px dashed var(--ouro); padding: 12px 14px; margin-bottom: 12px; }
+.prev-q { font-size: .9rem; font-weight: 700; margin-bottom: 8px; }
+.prev-q span { font-family: var(--mono); color: var(--ouro); font-weight: 700; margin-right: 6px; }
+.opcoes { display: flex; flex-direction: column; gap: 6px; }
+.opcao { text-align: left; font-family: var(--font); font-size: .86rem; color: var(--texto); background: var(--superficie); border: 1px solid var(--cinza-borda); padding: 8px 12px; cursor: pointer; }
+.opcao:hover { border-color: var(--azul); }
+.opcao.escolhida { border-color: var(--ouro); background: var(--ouro-claro); }
+.opcao.certa { border-color: var(--verde); background: var(--verde-claro); }
+.opcao.errada { border-color: var(--erro); background: var(--erro-claro); }
+.opcao:disabled { cursor: default; }
+.prev-msg { font-size: .82rem; color: var(--cinza); margin-top: 8px; }
+.prev-msg.ok { color: var(--verde); } .prev-msg.nao { color: var(--erro); }
+.prev-explica { font-size: .86rem; margin-top: 6px; line-height: 1.6; display: none; }
+.prev-explica.visivel { display: block; }
+.btn-conferir { margin-top: 10px; font-family: var(--mono); font-size: .78rem; font-weight: 700; padding: 8px 16px; border: none; background: var(--ouro); color: oklch(0.10 0.02 260); cursor: pointer; }
+.btn-conferir:disabled { opacity: .35; cursor: default; }
+.controles { border: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 18px; margin-bottom: 10px; transition: opacity .2s; }
+.controles:disabled { opacity: .35; }
+.controle label { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: .8rem; color: var(--cinza); margin-bottom: 2px; }
+.controle label b { color: var(--texto); font-weight: 700; }
+.controle input[type=range] { width: 100%; accent-color: oklch(0.72 0.19 45); }
+.escolhas { display: flex; gap: 6px; flex-wrap: wrap; }
+.escolha { font-family: var(--font); font-size: .78rem; padding: 5px 10px; background: transparent; color: var(--cinza); border: 1px solid var(--cinza-borda); cursor: pointer; }
+.escolha.ativo { color: var(--texto); border-color: var(--azul); background: var(--azul-bg); }
+.trava { font-size: .78rem; color: var(--ouro); margin: -4px 0 8px; }
+.palco { width: 100%; height: auto; display: block; background: oklch(0.13 0.02 260); border: 1px solid var(--cinza-borda); max-height: 62vh; }
+.palco .rot { font-family: var(--mono); font-size: 17px; font-weight: 700; }
+.palco .txt { font-family: var(--font); font-size: 15px; fill: oklch(0.75 0.02 260); }
+.legenda { font-size: .76rem; color: var(--cinza); margin: 6px 0 10px; }
+.leitura { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.lei { border: 1px solid var(--cinza-borda); border-left: 3px solid oklch(0.6 0.05 240); background: var(--input-bg); padding: 6px 10px; }
+.lei span { display: block; font-size: .72rem; color: var(--cinza); }
+.lei b { font-family: var(--mono); font-size: .98rem; }
+.lei.alvo { border-left-color: var(--ouro); } .lei.alvo b { color: var(--ouro); }
+.estado { font-size: .9rem; font-weight: 700; padding: 6px 10px; margin-bottom: 10px; border: 1px solid var(--cinza-borda); }
+.estado.ok { color: var(--verde); border-color: var(--verde); background: var(--verde-claro); }
+.estado.nao { color: var(--erro); border-color: var(--erro); background: var(--erro-claro); }
+.btn-caso { font-family: var(--mono); font-size: .76rem; padding: 7px 14px; background: transparent; color: var(--azul-claro); border: 1px solid var(--azul); cursor: pointer; margin-bottom: 12px; }
+.guia { border-top: 1px solid var(--cinza-borda); padding-top: 10px; }
+.guia b { font-family: var(--mono); font-size: .78rem; color: var(--ouro); letter-spacing: .08em; }
+.guia ol { margin: 6px 0 0 20px; font-size: .86rem; line-height: 1.6; }
+.fa-ref { font-size: .82rem; color: var(--cinza); margin-top: 10px; }
+.fa-ref strong { color: var(--texto); }
+.mais { background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: 3px solid var(--verde); padding: 14px 18px; margin: 8px 0 0; font-size: .86rem; line-height: 1.6; }
+.mais h3 { font-size: .95rem; margin-bottom: 6px; }
+.mais a { color: var(--azul-claro); }
+.mais ul { margin: 6px 0 0 20px; }
+@media (min-width: 1100px) { html { font-size: 18px; } }
+@media (max-width: 560px) { .sim { padding: 12px 12px 14px; } .intro-box { flex-direction: column; } }
+.encerramento { border-top: 2px solid var(--ouro); margin-top: 48px; padding-top: 20px; text-align: center; }
+.fecho-frase { font-family: var(--serif); font-size: .88rem; }
+.fecho-acao { color: var(--ouro); font-size: .82rem; text-transform: uppercase; font-weight: 700; margin-top: 8px; }
+.fecho-nidec { color: var(--cinza); font-size: .82rem; margin-top: 14px; line-height: 1.55; }
+.footer-line { text-align: center; font-size: .85rem; color: var(--cinza); padding: 16px 12px; line-height: 1.5; }
+.fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
+.fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+</style>
+<!-- TOPO-FC1-CABECA:INICIO -->
+<script data-fc1-tema="fixo">(function () {
+  var h = document.documentElement, t, l;
+  try { t = localStorage.getItem('fc1-tema'); l = localStorage.getItem('fc1-letra'); } catch (e) { /* sem localStorage */ }
+  if (t !== 'claro' && t !== 'escuro') { t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro'; }
+  h.setAttribute('data-tema', t);
+  if (l === 'g' || l === 'gg') { h.setAttribute('data-letra', l); }
+  var vistas = [], regras = [], el = document.createElement('style'), meta = document.querySelector('meta[name="theme-color"]');
+  var metaEsc = meta ? meta.getAttribute('content') : '';
+  el.id = 'fc1Claro'; el.setAttribute('data-fc1-tema', 'fixo');
+  function hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, d = mx - mn, H = 0, S = 0;
+    if (d) { S = d / (1 - Math.abs(2 * L - 1)); H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) { H += 360; } }
+    return [H, S, L];
+  }
+  function rgb(H, S, L) {
+    var c = (1 - Math.abs(2 * L - 1)) * S, x = c * (1 - Math.abs((H / 60) % 2 - 1)), m = L - c / 2, p;
+    p = H < 60 ? [c, x, 0] : H < 120 ? [x, c, 0] : H < 180 ? [0, c, x] : H < 240 ? [0, x, c] : H < 300 ? [x, 0, c] : [c, 0, x];
+    return [Math.round((p[0] + m) * 255), Math.round((p[1] + m) * 255), Math.round((p[2] + m) * 255)];
+  }
+  function lum(c) {
+    var v = c.map(function (k) { k /= 255; return k <= 0.03928 ? k / 12.92 : Math.pow((k + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function saida(c, a) { return a < 1 ? 'rgba(' + c.join(', ') + ', ' + a + ')' : 'rgb(' + c.join(', ') + ')'; }
+  function oklch(L, C, H) {
+    var A = C * Math.cos(H * Math.PI / 180), B = C * Math.sin(H * Math.PI / 180);
+    var l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3),
+        s = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3);
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+            -0.0041960863 * l - 0.7034186147 * m + 1.7076127010 * s].map(function (k) {
+      k = k <= 0.0031308 ? 12.92 * k : 1.055 * Math.pow(k, 1 / 2.4) - 0.055; return Math.round(Math.min(1, Math.max(0, k)) * 255); });
+  }
+  /* texto e borda precisam de 4,5:1 sobre o cinza-claro dos paineis (luminancia ~0,75), e entao tambem sobre o branco */
+  function escurecer(x, n, alvo) { var L = x[2], b = alvo || 0.70; while (L > 0.03 && (b / (lum(n) + 0.05)) < 4.6) { L -= 0.02; n = rgb(x[0], x[1], L); } return n; }
+  /* fundo: neutro escuro vira claro; cor de marca fica. Texto e borda: neutro inverte (e escurece se ficou
+     cinza-medio); cor de marca escurece. manter=true: texto sobre fundo de cor (botao) fica como esta. */
+  /* fundo: true = fundo; 'var' = variavel CSS (o uso e desconhecido: neutro so inverte, marca escura vira clara) */
+  function cor(c, a, fundo, manter) {
+    var x = hsl(c[0], c[1], c[2]), neutro = (Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2])) < 40;
+    if (neutro) {
+      if (manter) { return null; }
+      var y = [x[0], x[1], 1 - x[2]], n = rgb(y[0], y[1], y[2]);
+      return saida(fundo || a < 0.5 ? n : escurecer(y, n), a);
+    }
+    if (fundo === 'var' && x[2] < 0.22) { return saida(rgb(x[0], x[1], 1 - x[2]), a); }
+    if (fundo === true) { return x[2] < 0.22 ? saida(rgb(x[0], x[1], 1 - x[2]), a) : null; }
+    if (a < 0.5) { return null; }
+    var e = escurecer(x, c);
+    return e === c ? null : saida(e, a);
+  }
+  var NOMES = { white: [255, 255, 255], black: [0, 0, 0] };
+  function ler1(m, hx, nome) {
+    var c, a = 1, p;
+    if (hx) {
+      if (hx.length === 3 || hx.length === 4) { hx = hx.replace(/./g, '$&$&'); }
+      c = [0, 2, 4].map(function (i) { return parseInt(hx.substr(i, 2), 16); });
+      if (hx.length === 8) { a = parseInt(hx.substr(6, 2), 16) / 255; }
+      return [c, a];
+    }
+    if (nome) { return [NOMES[nome.toLowerCase()], 1]; }
+    p = m.replace(/^[a-z]+\(|\)$/gi, '').split(/[\s,\/]+/).filter(Boolean).map(function (k) { return /%$/.test(k) ? parseFloat(k) / 100 : parseFloat(k); });
+    if (p.length < 3 || p.slice(0, 3).some(isNaN)) { return null; }
+    if (/^oklch/i.test(m)) { c = oklch(p[0], p[1], p[2]); } else { c = p.slice(0, 3).map(Math.round); }
+    if (p.length > 3) { a = p[3]; }
+    return [c, a];
+  }
+  var COR = /#([0-9a-f]{3,8})\b|(?:rgba?|oklch)\([^)]*\)|\b(white|black)\b/gi;
+  function trocar(v, fundo, manter) {
+    return v.replace(COR, function (m, hx, nome) {
+      var x = ler1(m, hx, nome);
+      return (x && cor(x[0], x[1], fundo, manter)) || m;
+    });
+  }
+  function um(v) {     /* a primeira cor de um valor, como [rgb, alfa] */
+    var m = (v || '').match(COR); if (!m) { return null; }
+    var t = m[0]; return ler1(t, t.charAt(0) === '#' ? t.slice(1) : '', /^(white|black)$/i.test(t) ? t : '');
+  }
+  var VARS = {};       /* valor ORIGINAL (tema escuro) das variaveis da raiz, lido antes da folha clara valer */
+  function original(nome) {
+    if (!(nome in VARS)) { VARS[nome] = getComputedStyle(h).getPropertyValue(nome).trim(); }
+    return VARS[nome];
+  }
+  function deCor(v) {   /* o fundo da regra e uma cor de marca opaca (botao verde, etiqueta azul)? */
+    var k = /var\(\s*(--[\w-]+)/.exec(v || '');
+    if (k) { v = original(k[1]); }
+    var x = um(v);
+    return !!x && x[1] >= 0.5 && (Math.max.apply(null, x[0]) - Math.min.apply(null, x[0])) >= 40;
+  }
+  var PROP = /color$|^background|^border-(top|right|bottom|left)-color$|^outline-color$|^fill$|^stroke$|^--/;
+  function regra(r, sai) {
+    if (r.cssRules && r.type !== 1) {
+      var dentro = []; ler(r.cssRules, dentro);
+      if (dentro.length && r.media) { sai.push('@media ' + r.media.mediaText + ' {\n' + dentro.join('\n') + '\n}'); }
+      else if (dentro.length && r.conditionText) { sai.push('@supports ' + r.conditionText + ' {\n' + dentro.join('\n') + '\n}'); }
+      return;
+    }
+    if (r.type !== 1 || /\bimg\b/i.test(r.selectorText)) { return; }
+    /* com var() no atalho `background`, o longhand vem vazio: ler o atalho tambem */
+    var s = r.style, comCor = deCor(s.getPropertyValue('background-color') || s.getPropertyValue('background')), out = [];
+    for (var i = 0; i < s.length; i++) {
+      var n = s[i];
+      if (n === 'box-shadow') {   /* sombra preta forte faz faixa escura no fundo claro: suaviza */
+        var sv = s.getPropertyValue(n), sw = sv.replace(/rgba\(\s*0,\s*0,\s*0,\s*([\d.]+)\s*\)/g, function (m, a) { return 'rgba(0, 0, 0, ' + Math.min(+a, 0.16) + ')'; });
+        if (sw !== sv) { out.push('box-shadow: ' + sw); }
+        continue;
+      }
+      if (!PROP.test(n)) { continue; }
+      var v = s.getPropertyValue(n), f = /^background/.test(n) ? true : /^--/.test(n) ? 'var' : false;
+      var w = trocar(v, f, n === 'color' && comCor);
+      if (n === 'background-color' && comCor) {   /* botao de cor com letra branca: escurece o fundo ate ler bem */
+        var cl = um(s.getPropertyValue('color')), bx = um(v);
+        if (cl && bx && lum(cl[0]) > 0.8) { var hb = hsl(bx[0][0], bx[0][1], bx[0][2]); w = saida(escurecer(hb, bx[0], 1.05), bx[1]); }
+      }
+      if (w !== v) { out.push(n + ': ' + w + (s.getPropertyPriority(n) ? ' !important' : '')); }
+    }
+    if (comCor) {   /* botao de cor com letra escura e fundo por variavel: o fundo fica com a cor original */
+      var bv = s.getPropertyValue('background-color') || s.getPropertyValue('background'), kv = /var\(\s*(--[\w-]+)/.exec(bv),
+          lc = um(s.getPropertyValue('color'));
+      if (kv && lc && lum(lc[0]) < 0.2) { out.push('background-color: ' + original(kv[1])); }
+    }
+    if (out.length) { sai.push(r.selectorText + ' { ' + out.join('; ') + ' }'); }
+  }
+  function ler(lista, sai) { for (var i = 0; i < lista.length; i++) { regra(lista[i], sai); } }
+  function varrer() {
+    var fs = document.styleSheets;
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i], dono = f.ownerNode;
+      if (vistas.indexOf(f) >= 0 || (dono && dono.getAttribute && dono.getAttribute('data-fc1-tema'))) { continue; }
+      vistas.push(f);
+      try { ler(f.cssRules, regras); } catch (e) { /* folha de outra origem */ }
+    }
+    el.textContent = regras.join('\n');
+    [].forEach.call(document.querySelectorAll('[style]'), function (n) {
+      if (n.hasAttribute('data-fc1-esc')) { return; }
+      var v = n.getAttribute('style'), w = v.replace(/(^|;)\s*((?:background|color|border)[a-z-]*)\s*:([^;]*)/gi, function (m, a, p, val) {
+        return a + p + ':' + trocar(val, /^background/i.test(p), false); });
+      if (w !== v) { n.setAttribute('data-fc1-esc', v); n.setAttribute('data-fc1-cla', w); }
+    });
+    aplicar();
+  }
+  function aplicar() {
+    var claro = h.getAttribute('data-tema') === 'claro';
+    el.media = claro ? 'all' : 'not all';
+    if (meta) { meta.setAttribute('content', claro ? '#ffffff' : metaEsc); }
+    [].forEach.call(document.querySelectorAll('[data-fc1-esc]'), function (n) {
+      n.setAttribute('style', n.getAttribute(claro ? 'data-fc1-cla' : 'data-fc1-esc')); });
+  }
+  window.fc1Tema = function (novo) {
+    h.setAttribute('data-tema', novo);
+    try { localStorage.setItem('fc1-tema', novo); } catch (e) { /* sem localStorage */ }
+    aplicar();
+  };
+  document.head.appendChild(el);
+  varrer();
+  document.addEventListener('DOMContentLoaded', function () { varrer(); document.body.appendChild(el); });
+})();</script>
+<!-- TOPO-FC1-CABECA:FIM -->
+<!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
+@media screen {
+:root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
+/* tema claro: o cinza de apoio das paginas fixas (#A69C82 invertido) fica em 3,8:1 no fundo claro */
+html[data-tema="claro"]:root { --texto-dim: #5E5644; --cinza: oklch(0.45 0.02 260); }
+/* cinza de apoio dos OAs (oklch .55) fica em 3,4:1 no fundo escuro. So onde a cabeca do tema
+   marcou data-tema: TT e AP tem tema proprio e ficam como estao. A folha leva data-fc1-tema="fixo"
+   para o motor do tema claro nao inverter estes valores. */
+html[data-tema="escuro"]:root { --cinza: oklch(0.72 0.02 260); }
+body, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *)) { font-family: var(--fc1-sans) !important; }
+body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::before, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::after { font-family: var(--fc1-sans) !important; }
+body :is(code, pre, kbd, samp, input[type="number"], .fc1-num, .badge, .selo, .contador, .contador *, #seloAcessos, .q-num, .figura-num, .fc1-acessos-num) { font-family: var(--fc1-mono) !important; }
+/* cartao de QR (_qr/) com largura fixa de 344 px passava 4 px da tela de 375 px */
+@media (max-width: 400px) { body .qr { max-width: 100%; box-sizing: border-box; } }
+
+body :is(p, li, dd, blockquote):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary)) {
+  font-size: 1.0625rem; line-height: 1.6; }
+body p:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { max-width: 72ch; }
+body .fc1-corrido { font-size: 1.0625rem !important; line-height: 1.6 !important; }
+body :is(h1, h2, h3):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { letter-spacing: normal; line-height: 1.25; }
+body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { font-weight: 700; }
+}
+</style><script>
+(function () {
+  var RE = /^[\s(±+\-−–]*\d[\d\s.,]*(\s*[±]\s*[\d.,]+)?\s*[)]?\s*([a-zA-Zµμ°%²³·\/]{1,8}\)?)?\s*$/;
+  var NAO = 'header, footer, nav, aside, figcaption, small, svg, table, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="legenda"], [class*="card"], [class*="header"], [class*="piazzi"], [class*="selo"], .badge, button, label, summary';
+  function marcar() {
+    var cs = document.querySelectorAll('td, th'), i, e, n, t;
+    for (i = 0; i < cs.length; i++) {
+      t = cs[i].textContent;
+      if (t && t.length < 40 && RE.test(t)) cs[i].classList.add('fc1-num');
+    }
+    if (!true) return;
+    var raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var todos = document.body.querySelectorAll('div, span, p, li, dd, blockquote');
+    for (i = 0; i < todos.length; i++) {
+      e = todos[i];
+      if (e.closest(NAO)) continue;
+      t = 0;
+      for (n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.textContent.trim().length;
+      if (t < 60) continue;
+      if (parseFloat(getComputedStyle(e).fontSize) / raiz < 1.06) e.classList.add('fc1-corrido');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcar);
+  else marcar();
+})();
+</script><!-- VISUAL:FIM -->
+</head>
+<body data-pagina="t11:sm">
+
+<header class="header">
+  <div class="header-inner">
+    <h1><span class="trilha-code">T11</span> &middot; Principais Forças da Mecânica Clássica</h1>
+    <span class="badge">Simula&ccedil;&atilde;o (SM)</span>
+  </div>
+  <div class="header-sub">Aula · passo 8 · 4 simulações · preveja, mexa e confira · 15 min · sem nota</div>
+</header>
+
+<div class="container">
+
+  <div class="piazzi-bar">
+    <span class="piazzi-ref">Pierluigi Piazzi recomenda em <em>Aprendendo Intelig&ecirc;ncia</em>:</span>
+    <span class="piazzi-tag">Ler</span>
+    <span class="piazzi-tag">Escrever</span>
+    <span class="piazzi-tag">Medir</span>
+    <span class="piazzi-text">ouvindo m&uacute;sica instrumental</span>
+    <a class="piazzi-yt" href="https://music.youtube.com/playlist?list=PLXyZd3QdGENs" target="_blank" rel="noopener">YouTube Music</a>
+    <span class="piazzi-text">Yamandu Costa &mdash; sele&ccedil;&atilde;o instrumental &middot; viol&atilde;o de 7 cordas</span>
+  </div>
+
+  <div class="intro-box">
+    <svg class="intro-vagoneta" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--ouro)">
+      <path d="M10 26 L54 26 L48 44 L16 44 Z"/>
+      <circle cx="22" cy="52" r="5"/><circle cx="42" cy="52" r="5"/>
+      <path d="M16 26 L20 16 M32 26 L32 14 M48 26 L44 16"/>
+    </svg>
+    <div class="intro-texto">
+      Antes de mexer, <strong>preveja</strong>. Cada simulação abre com uma pergunta: marque o que você acha que vai
+      acontecer, e só então os controles se soltam. Depois mexa, observe as setas e toque em <strong>Conferir</strong>.
+      São as cenas do Texto Temático: a <strong>caçamba</strong> na lagoa da cava, <strong>Lucas</strong> boiando na
+      represa, o <strong>vagonete</strong> da Mina da Passagem, o minério na <strong>correia</strong> da usina e a
+      <strong>peteca</strong> no ar de Ouro Preto. Seta cheia é <strong>força</strong>; seta tracejada é
+      <strong>componente</strong>, que não se conta como força. Nada é enviado: sem nota, refaça à vontade.
+    </div>
+  </div>
+
+  <div id="sims"></div>
+
+  <div class="mais">
+    <h3>Quer explorar mais?</h3>
+    Duas simulações do PhET (Universidade do Colorado), em português, para a Pós-Aula:
+    <ul>
+      <li><a href="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_all.html?locale=pt_BR" target="_blank" rel="noopener">Forças e Movimento: Noções Básicas</a> &mdash; na aba Atrito, empurre a caixa e veja o Atrito crescer até o limite.</li>
+      <li><a href="https://phet.colorado.edu/sims/html/buoyancy-basics/latest/buoyancy-basics_all.html?locale=pt_BR" target="_blank" rel="noopener">Flutuabilidade: Básico</a> &mdash; troque o material do bloco e compare Peso e Empuxo.</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="encerramento">
+  <div class="fecho-frase">Terminamos por aqui, um abra&ccedil;o, e at&eacute; o pr&oacute;ximo encontro.</div>
+  <div class="fecho-acao">Pr&oacute;ximo passo da Aula: a <strong>Folha de Atividades (FA)</strong>, em dupla, pelos 5 Passos.</div>
+  <div class="fecho-nidec"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>Trilhas de Aprendizagem em F&iacute;sica &eacute; uma metodologia que faz parte de um esfor&ccedil;o do NIDEC+CODAFIS em inovar no ensino de f&iacute;sica aplicada ao ensino t&eacute;cnico em Minera&ccedil;&atilde;o.</div>
+</div>
+
+<div class="footer-line">
+  IFMG &mdash; Campus Ouro Preto &middot; FC1 &middot; T11 &middot; J. Azevedo &amp; F. Beato &middot; 2026
+</div>
+
+<script>
+(function () {
+'use strict';
+var g = 9.8;
+var COR = {
+  P: 'oklch(0.85 0.18 95)',   // Peso
+  E: 'oklch(0.74 0.14 230)',  // Empuxo
+  T: 'oklch(0.72 0.19 45)',   // Tracao
+  El: 'oklch(0.75 0.17 330)', // Elastica
+  C: 'oklch(0.72 0.16 150)',  // Compressao, Normal, Atrito
+  A: 'oklch(0.82 0.06 260)',  // Aerodinamica, Sustentacao, Arrasto
+  linha: 'oklch(0.55 0.02 260)', agua: 'oklch(0.45 0.09 230)', corpo: 'oklch(0.42 0.03 260)'
+};
+
+function fmt(x, d) {
+  // milhar com espaco fino (grafia do SI, como no Texto Tematico: 19 600 N)
+  return x.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/\./g, ' ');
+}
+// seno e cosseno com 3 casas, como o enunciado dos Problemas (cos 20° = 0,940): os numeros batem com o TT
+function cos3(d) { return Math.round(Math.cos(rad(d)) * 1000) / 1000; }
+function sen3(d) { return Math.round(Math.sin(rad(d)) * 1000) / 1000; }
+function fN(x) { // newtons com separador de milhar ou decimais conforme a ordem de grandeza
+  var a = Math.abs(x);
+  if (a >= 100) return fmt(Math.round(x), 0) + ' N';
+  if (a >= 10) return fmt(x, 1) + ' N';
+  if (a >= 1) return fmt(x, 2) + ' N';
+  return fmt(x, 3) + ' N';
+}
+function rad(d) { return d * Math.PI / 180; }
+function comUn(x, d, un) { return fmt(x, d) + (un === '°' ? '' : ' ') + un; }  // 25° sem espaco; 800 kg com espaco
+
+// seta: origem (x, y), deslocamento (dx, dy); tracejada = componente
+function seta(x, y, dx, dy, cor, trac, rot, lado) {
+  var L = Math.hypot(dx, dy);
+  if (L < 4) return '';
+  var ux = dx / L, uy = dy / L, h = Math.min(13, L * 0.45);
+  var bx = x + dx - ux * h, by = y + dy - uy * h, px = -uy, py = ux;
+  var s = '<line x1="' + x + '" y1="' + y + '" x2="' + bx + '" y2="' + by + '" style="stroke:' + cor +
+          ';stroke-width:4' + (trac ? ';stroke-dasharray:8 6' : '') + '"/>' +
+          '<polygon points="' + (x + dx) + ',' + (y + dy) + ' ' + (bx + px * h * .55) + ',' + (by + py * h * .55) +
+          ' ' + (bx - px * h * .55) + ',' + (by - py * h * .55) + '" style="fill:' + cor + '"/>';
+  if (rot) {
+    var k = lado || 0;
+    var lx = x + dx + ux * 16 + px * 22 * k, ly = y + dy + uy * 16 + py * 22 * k;
+    s += '<text x="' + lx + '" y="' + ly + '" class="rot" style="fill:' + cor +
+         '" text-anchor="middle" dominant-baseline="middle">' + rot + '</text>';
+  }
+  return s;
+}
+function txt(x, y, t, anc) {
+  return '<text x="' + x + '" y="' + y + '" class="txt" text-anchor="' + (anc || 'start') + '">' + t + '</text>';
+}
+function mola(x1, y1, x2, y2, voltas) { // zigue-zague entre dois pontos
+  var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, px = -uy, py = ux;
+  var pts = [x1 + ',' + y1], n = voltas * 2;
+  for (var i = 1; i < n; i++) {
+    var t = i / n, a = (i % 2 ? 9 : -9);
+    pts.push((x1 + dx * t + px * a) + ',' + (y1 + dy * t + py * a));
+  }
+  pts.push(x2 + ',' + y2);
+  return '<polyline points="' + pts.join(' ') + '" style="fill:none;stroke:' + COR.El + ';stroke-width:3"/>';
+}
+
+// ---------------------------------------------------------------- as 4 simulacoes
+var SIMS = [
+{
+  id: 's1', n: 'SIM 1', titulo: 'Peso e Empuxo',
+  exp: 'A Terra puxa para baixo (Peso, P = m·g); a água empurra para cima (Empuxo, igual ao peso da água deslocada: ' +
+       'E = ρ·V<sub>sub</sub>·g). Veja como o Empuxo divide o trabalho com os cabos da caçamba e por que Lucas boia ' +
+       '— ou afunda devagar.',
+  modos: [
+  {
+    id: 'cacamba', nome: 'Caçamba na lagoa da cava (Problema 1)',
+    pred: { q: 'Se a caçamba afundar mais na lagoa (mais volume dentro da água), a Tração em cada cabo…',
+            op: ['aumenta', 'diminui', 'não muda'], certa: 1,
+            ex: 'Mais volume dentro da água desloca mais água: o Empuxo cresce e ajuda os cabos. Com 0,15 m³ submersos, ' +
+                'cada cabo faz cerca de 9,1 kN; fora da água, 9,8 kN. Por isso o cabo se dimensiona para a caçamba ' +
+                'fora da água.' },
+    ctl: [ { id: 'V', rot: 'volume dentro da água', min: 0, max: 0.25, passo: 0.01, val: 0.15, un: 'm³', d: 2 } ],
+    calc: function (v) {
+      var m = 2000, P = m * g, E = 1000 * v.V * g, T = (P - E) / 2, s = 120 / P;
+      var prof = v.V / 0.25 * 105, base = 215 + prof, topo = base - 110, x0 = 215, w = 170, cx = x0 + w / 2;
+      var svg = '<rect x="0" y="215" width="600" height="165" style="fill:' + COR.agua + ';opacity:.45"/>' +
+        txt(14, 238, 'lagoa da cava') +
+        '<line x1="' + (x0 - 20) + '" y1="24" x2="' + (x0 + w + 20) + '" y2="24" style="stroke:' + COR.linha + ';stroke-width:6"/>' +
+        txt(x0 + w + 28, 30, 'lança') +
+        '<line x1="' + (x0 + 12) + '" y1="24" x2="' + (x0 + 12) + '" y2="' + topo + '" style="stroke:' + COR.linha + ';stroke-width:3"/>' +
+        '<line x1="' + (x0 + w - 12) + '" y1="24" x2="' + (x0 + w - 12) + '" y2="' + topo + '" style="stroke:' + COR.linha + ';stroke-width:3"/>' +
+        '<path d="M' + x0 + ' ' + topo + ' L' + (x0 + w) + ' ' + topo + ' L' + (x0 + w - 18) + ' ' + base + ' L' + (x0 + 18) + ' ' + base +
+        ' Z" style="fill:' + COR.corpo + ';stroke:' + COR.linha + ';stroke-width:2"/>' +
+        seta(cx, topo + 55, 0, P * s, COR.P, false, 'P', 1) +
+        seta(x0 + 12, topo, 0, -T * s, COR.T, false, 'T₁', -1) +
+        seta(x0 + w - 12, topo, 0, -T * s, COR.T, false, 'T₂', 1) +
+        seta(cx + 45, base, 0, -E * s, COR.E, false, E > 50 ? 'E' : '', 1);
+      return {
+        svg: svg,
+        lei: [['Peso (Terra)', fN(P)], ['Empuxo (água)', fN(E)], ['Tração em cada cabo', fN(T), 1],
+              ['cada cabo, fora da água', fN(P / 2)]],
+        estado: ['ok', 'Parada: T₁ + T₂ + E = P · a resultante é nula']
+      };
+    }
+  },
+  {
+    id: 'lucas', nome: 'Lucas na represa (Problema 4)',
+    pred: { q: 'Lucas solta o ar dos pulmões, e a densidade média do corpo passa de 970 para 1 030 kg/m³. O que acontece?',
+            op: ['continua boiando, só um pouco mais fundo', 'afunda devagar: mesmo todo submerso, o Empuxo fica menor que o Peso',
+                 'afunda rápido: o Empuxo desaparece'], certa: 1,
+            ex: 'O volume do corpo diminui e a massa não: a densidade passa da água (1 000 kg/m³). Todo submerso, o Empuxo ' +
+                '(cerca de 571 N) não alcança o Peso (588 N): sobra uma resultante pequena, para baixo, e Lucas afunda ' +
+                'devagar. O Empuxo não some; só fica menor que o Peso.' },
+    ctl: [ { id: 'rho', rot: 'densidade média do corpo', min: 900, max: 1100, passo: 5, val: 970, un: 'kg/m³', d: 0 } ],
+    calc: function (v) {
+      var m = 60, P = m * g, Vc = m / v.rho, s = 115 / P, boia = v.rho <= 1000;
+      var E = boia ? P : 1000 * Vc * g, frac = boia ? v.rho / 1000 : 1, cy = boia ? 170 - 26 + 52 * frac : 268;
+      var svg = '<rect x="0" y="170" width="600" height="210" style="fill:' + COR.agua + ';opacity:.45"/>' +
+        txt(14, 192, 'represa') +
+        '<ellipse cx="300" cy="' + cy + '" rx="135" ry="26" style="fill:' + COR.corpo + ';stroke:' + COR.linha + ';stroke-width:2"/>' +
+        '<circle cx="452" cy="' + (cy - 4) + '" r="19" style="fill:' + COR.corpo + ';stroke:' + COR.linha + ';stroke-width:2"/>' +
+        seta(265, cy, 0, P * s, COR.P, false, 'P', -1) +
+        seta(335, cy, 0, -E * s, COR.E, false, 'E', 1) +
+        (boia ? '' : seta(545, 220, 0, (P - E) * s * 4, COR.linha, false, '', 0) + txt(545, 208, 'resultante (×4)', 'end'));
+      return {
+        svg: svg,
+        lei: [['Peso (Terra)', fN(P)], ['Empuxo (água)', fN(E), 1], ['volume do corpo', fmt(Vc * 1000, 1) + ' L'],
+              boia ? ['fora da água', fmt((1 - frac) * 100, 0) + ' %'] : ['resultante, para baixo', fN(P - E)]],
+        estado: boia ? ['ok', 'Boia parado: Empuxo = Peso · a resultante é nula']
+                     : ['nao', 'Afunda devagar: todo submerso, o Empuxo ainda é menor que o Peso']
+      };
+    }
+  }],
+  guia: { cacamba: ['Leve o volume a zero: que forças sobram na caçamba? Quanto vale cada Tração?',
+                    'Com que volume dentro da água cada cabo faz exatamente 9 000 N?',
+                    'O Peso mudou em algum momento? Por quê?'],
+          lucas: ['Com 970 kg/m³, que fração do corpo fica fora da água? Compare com o Problema 4 (cerca de 3 %).',
+                  'Em que densidade o corpo fica todo submerso, sem afundar?',
+                  'Na água do mar, mais densa, Lucas boiaria mais alto ou mais baixo? Por quê?'] },
+  fa: { cacamba: 'Situação 2 (a caçamba suspensa por cabos)', lucas: 'Situação 3 (Lucas boiando na piscina)' }
+},
+{
+  id: 's2', n: 'SIM 2', titulo: 'Elástica e Tração',
+  exp: 'Na Mina da Passagem, em Mariana, o vagonete desce a galeria inclinada preso ao cabo de aço do guincho. O cabo ' +
+       'puxa o vagonete (Tração, ao longo do cabo); uma mola no engate do guincho estica conforme essa Tração ' +
+       '(Elástica, F = k·x). Despreze o atrito, como no Problema 5.',
+  modos: [
+  {
+    id: 'vagonete', nome: 'Vagonete na galeria (Problema 5)',
+    pred: { q: 'Se a galeria ficar mais inclinada, até virar um poço vertical, a Tração no cabo…',
+            op: ['aumenta, até igualar o Peso', 'diminui', 'não muda: o cabo sempre segura o Peso inteiro'], certa: 0,
+            ex: 'T = P·sen θ. A 25°, o cabo faz 3,3 kN, menos da metade do Peso, porque a Compressão dos trilhos ' +
+                'segura o resto. No poço vertical (90°), o cabo segura o Peso inteiro, 7,8 kN: por isso os poços ' +
+                'exigem cabos mais robustos. A mola estica na mesma proporção da Tração: x = T/k.' },
+    ctl: [ { id: 'm', rot: 'massa do vagonete carregado', min: 200, max: 1200, passo: 50, val: 800, un: 'kg', d: 0 },
+           { id: 'th', rot: 'ângulo da galeria', min: 0, max: 90, passo: 1, val: 25, un: '°', d: 0 } ],
+    calc: function (v) {
+      var P = v.m * g, c = cos3(v.th), sn = sen3(v.th), T = P * sn, N = P * c, k = 1.0e5, x = T / k;
+      var s = 95 / 7840, ux = c, uy = -sn, nx = -sn, ny = -c;
+      var L = Math.min(480, 300 / Math.max(sn, 0.001)), bx = 70, by = 345;
+      var d = 0.30 * L, vx = bx + ux * d + nx * 22, vy = by + uy * d + ny * 22;
+      var fim = { x: bx + ux * L, y: by + uy * L };
+      var engx = vx + ux * 34, engy = vy + uy * 34, sl = 40 + x * 700;
+      var m1x = fim.x - ux * 30 + nx * 22 - ux * sl, m1y = fim.y - uy * 30 + ny * 22 - uy * sl;
+      var gx = fim.x - ux * 30 + nx * 22, gy = fim.y - uy * 30 + ny * 22;
+      var svg = '<line x1="' + bx + '" y1="' + by + '" x2="' + fim.x + '" y2="' + fim.y + '" style="stroke:' + COR.linha + ';stroke-width:6"/>' +
+        '<g transform="translate(' + vx + ',' + vy + ') rotate(' + (-v.th) + ')">' +
+        '<rect x="-34" y="-20" width="68" height="34" style="fill:' + COR.corpo + ';stroke:' + COR.linha + ';stroke-width:2"/>' +
+        '<circle cx="-20" cy="18" r="7" style="fill:' + COR.linha + '"/><circle cx="20" cy="18" r="7" style="fill:' + COR.linha + '"/></g>' +
+        '<line x1="' + engx + '" y1="' + engy + '" x2="' + m1x + '" y2="' + m1y + '" style="stroke:' + COR.linha + ';stroke-width:2.5"/>' +
+        mola(m1x, m1y, gx, gy, 6) +
+        '<circle cx="' + gx + '" cy="' + gy + '" r="12" style="fill:none;stroke:' + COR.linha + ';stroke-width:3"/>' +
+        txt(gx + 16, gy - 14, 'guincho') +
+        seta(vx, vy, 0, P * s, COR.P, false, 'P', 1) +
+        seta(vx, vy, ux * T * s, uy * T * s, COR.T, false, T * s > 12 ? 'T' : '', -1) +
+        seta(vx, vy, nx * N * s, ny * N * s, COR.C, false, N * s > 12 ? 'C = N' : '', 1) +
+        txt(14, 26, 'galeria a ' + fmt(v.th, 0) + '°');
+      return {
+        svg: svg,
+        lei: [['Peso (Terra)', fN(P)], ['Tração do cabo', fN(T), 1], ['Compressão dos trilhos (só Normal)', fN(N)],
+              ['mola do engate: estica', fmt(x * 100, 2) + ' cm']],
+        estado: ['ok', 'Parado ou com velocidade constante: Tração + Compressão equilibram o Peso · Elástica da mola = Tração (k = 1,0 × 10⁵ N/m)']
+      };
+    }
+  }],
+  guia: { vagonete: ['Deite a galeria (0°). Quanto vale a Tração? Quem segura o vagonete agora?',
+                     'Dobre a massa mantendo 25°. O que acontece com a deformação da mola? Que lei, de 1678, explica isso?',
+                     'Em que ângulo a Tração vale metade do Peso?'] },
+  fa: { vagonete: 'Situação 8 (o vagonete da Mina da Passagem) e Situação 5 (o estilingue esticado: Elástica e Tração)' }
+},
+{
+  id: 's3', n: 'SIM 3', titulo: 'Compressão: Normal e Atrito',
+  exp: 'A lona da correia exerce uma força só sobre o bloco de minério, a Compressão, com duas componentes: a Normal, ' +
+       'perpendicular à lona, e o Atrito, ao longo dela. O Atrito cresce para segurar o bloco só até um limite: ' +
+       'F<sub>at</sub> ≤ μ<sub>e</sub>·N. Mude o ângulo, a massa e o estado da lona.',
+  modos: [
+  {
+    id: 'correia', nome: 'Bloco na correia da usina (Problema 2)',
+    pred: { q: 'Dobrando a massa do bloco (de 50 kg para 100 kg), o maior ângulo em que ele ainda fica parado…',
+            op: ['aumenta: mais peso, mais atrito', 'diminui: mais peso, mais tendência a escorregar',
+                 'não muda: o Atrito necessário e o limite crescem juntos'], certa: 2,
+            ex: 'O Atrito necessário (P·sen θ) e o limite (μe·P·cos θ) são proporcionais ao Peso: dobram juntos. O ângulo-' +
+                'limite depende só do par de materiais: tg θ = μe. Lona seca (0,60): cerca de 31°, para qualquer massa. ' +
+                'Com lama, o limite despenca.' },
+    ctl: [ { id: 'm', rot: 'massa do bloco', min: 10, max: 100, passo: 5, val: 50, un: 'kg', d: 0 },
+           { id: 'th', rot: 'ângulo da correia', min: 0, max: 45, passo: 1, val: 20, un: '°', d: 0 },
+           { id: 'mu', rot: 'estado da lona (μe)', escolhas: [[0.60, 'seca · 0,60'], [0.40, 'molhada · 0,40'],
+             [0.25, 'minério com lama · 0,25']], val: 0.60 } ],
+    calc: function (v) {
+      // limite = μe·N com N ja arredondado, como no TT (0,60 × 461 = 277 N)
+      var P = v.m * g, c = cos3(v.th), sn = sen3(v.th), N = P * c, nec = P * sn, lim = v.mu * Math.round(N);
+      var ok = nec <= lim + 1e-9, Fat = ok ? nec : lim, C = Math.hypot(N, Fat), thl = Math.atan(v.mu) * 180 / Math.PI;
+      var s = 100 / 490, ux = c, uy = -sn, nx = -sn, ny = -c, bx = 60, by = 340, L = 470;
+      var d = 0.5 * L, cx = bx + ux * d + nx * 24, cy = by + uy * d + ny * 24;
+      var Cx = nx * N + ux * Fat, Cy = ny * N + uy * Fat;
+      var svg = '<line x1="' + bx + '" y1="' + by + '" x2="' + (bx + ux * L) + '" y2="' + (by + uy * L) + '" style="stroke:' + COR.linha + ';stroke-width:8"/>' +
+        '<g transform="translate(' + cx + ',' + cy + ') rotate(' + (-v.th) + ')">' +
+        '<rect x="-26" y="-24" width="52" height="48" style="fill:' + COR.corpo + ';stroke:' + (ok ? COR.linha : COR.T) + ';stroke-width:2"/></g>' +
+        seta(cx, cy, 0, P * s, COR.P, false, 'P', 1) +
+        seta(cx, cy, Cx * s, Cy * s, COR.C, false, 'C', -1) +
+        seta(cx, cy, nx * N * s, ny * N * s, COR.C, true, 'N', 1) +
+        seta(cx, cy, ux * Fat * s, uy * Fat * s, COR.C, true, Fat * s > 14 ? 'Fat' : '', -1) +
+        (ok ? '' : seta(cx - nx * 70, cy - ny * 70, -ux * 70, -uy * 70, oklchErro(), false, '', 0) +
+                   '<text x="' + (cx - nx * 100) + '" y="' + (cy - ny * 100) + '" class="rot" style="fill:' + oklchErro() +
+                   '" text-anchor="middle">escorrega</text>') +
+        txt(14, 26, 'correia a ' + fmt(v.th, 0) + '° · μe = ' + fmt(v.mu, 2));
+      return {
+        svg: svg,
+        lei: [['Peso (Terra)', fN(P)], ['Normal (componente)', fN(N)], ['Atrito necessário', fN(nec), 1],
+              ['limite do Atrito (μe·N)', fN(lim), 1], ['Compressão da lona', fN(C)],
+              ['ângulo-limite (tg θ = μe)', fmt(thl, 0) + '°']],
+        estado: ok ? ['ok', 'Não escorrega: usa ' + fmt(lim > 0 ? nec / lim * 100 : 0, 0) + ' % do Atrito disponível']
+                   : ['nao', 'Escorrega: o Atrito necessário passa do limite · o minério rola sobre quem trabalha embaixo']
+      };
+    }
+  }],
+  guia: { correia: ['Com lona seca, suba o ângulo devagar: em que ângulo o bloco começa a escorregar?',
+                    'Lona molhada a 20°: o bloco ainda fica parado? Que parte do Atrito disponível ele usa?',
+                    'Por que a correia da usina não opera perto de 31°, mesmo com a lona seca?'] },
+  fa: { correia: 'Situação 4 (minério na correia), Situação 6 (o caminhão na rampa da cava) e Situação 7 (o carro freando na ladeira)' }
+},
+{
+  id: 's4', n: 'SIM 4', titulo: 'Aerodinâmica: Sustentação e Arrasto',
+  exp: 'O ar exerce uma força só sobre quem o atravessa, a Aerodinâmica, com duas componentes: o Arrasto, contra a ' +
+       'velocidade em relação ao ar, e a Sustentação, perpendicular a ela. O Arrasto cresce com o quadrado da ' +
+       'velocidade: Ar = ½·C<sub>A</sub>·ρ·A·v².',
+  modos: [
+  {
+    id: 'peteca', nome: 'Peteca caindo de bico (Problema 3)',
+    pred: { q: 'A peteca passa a cair duas vezes mais rápido (de 5 m/s para 10 m/s). O Arrasto…',
+            op: ['dobra', 'quadruplica', 'não muda'], certa: 1,
+            ex: 'A velocidade entra ao quadrado: a 5 m/s, 0,055 N; a 10 m/s, 0,22 N. Quando o Arrasto chega ao Peso ' +
+                '(cerca de 13 m/s no ar de Ouro Preto), a resultante se anula e a peteca para de ganhar velocidade.' },
+    ctl: [ { id: 'v', rot: 'velocidade da peteca', min: 0, max: 15, passo: 0.5, val: 5, un: 'm/s', d: 1 },
+           { id: 'rho', rot: 'ar', escolhas: [[1.1, 'Ouro Preto, 1 100 m · 1,1 kg/m³'], [1.2, 'nível do mar · 1,2 kg/m³']], val: 1.1 } ],
+    calc: function (v) {
+      var P = 0.040 * g, K = 0.5 * 0.8 * v.rho * 0.0050, Ar = K * v.v * v.v, R = P - Ar, vt = Math.sqrt(P / K), s = 110 / P;
+      var cx = 300, by = 215;
+      var pen = '';
+      [-34, -17, 0, 17, 34].forEach(function (dx) {
+        pen += '<line x1="' + cx + '" y1="' + (by - 10) + '" x2="' + (cx + dx) + '" y2="' + (by - 82) + '" style="stroke:oklch(0.9 0.02 90);stroke-width:5;stroke-linecap:round"/>';
+      });
+      var svg = pen + '<circle cx="' + cx + '" cy="' + by + '" r="13" style="fill:oklch(0.62 0.12 45)"/>' +
+        seta(cx, by + 14, 0, P * s, COR.P, false, 'P', 1) +
+        // Aerodinamica aplicada nas penas, acima delas; o Arrasto (tracejado) ao lado, mesmo tamanho (S = 0)
+        seta(cx - 14, by - 92, 0, -Ar * s, COR.A, false, Ar * s > 8 ? 'Faer' : '', -1) +
+        seta(cx + 14, by - 92, 0, -Ar * s, COR.A, true, Ar * s > 8 ? 'Ar' : '', 1) +
+        seta(110, 120, 0, 60, COR.linha, false, '', 0) + txt(90, 112, 'v', 'middle') +
+        (Math.abs(R) * s > 6 ? seta(470, 150, 0, R * s, COR.linha, false, '', 0) + txt(470, 138, 'resultante', 'middle') : txt(470, 150, 'resultante nula', 'middle'));
+      return {
+        svg: svg,
+        lei: [['Peso (Terra)', fN(P)], ['Arrasto (componente)', fN(Ar), 1], ['Sustentação', '≈ 0 N (cai de bico)'],
+              ['resultante', fN(Math.abs(R)) + (R > 0.0005 ? ', para baixo' : R < -0.0005 ? ', para cima' : '')],
+              ['Arrasto = Peso em', fmt(vt, 1) + ' m/s']],
+        estado: R > 0.0005 ? ['ok', 'Duas forças, dois agentes: a Terra e o ar · a peteca ainda ganha velocidade']
+              : ['ok', 'Arrasto ≥ Peso: a peteca deixa de ganhar velocidade']
+      };
+    }
+  },
+  {
+    id: 'pipa', nome: 'Pipa no vento',
+    pred: { q: 'O vento exerce na pipa Sustentação de 3,0 N e Arrasto de 4,0 N. A força Aerodinâmica vale…',
+            op: ['7,0 N: a soma das duas', '5,0 N: as componentes são perpendiculares', '1,0 N: a diferença'], certa: 1,
+            ex: 'Sustentação e Arrasto são componentes perpendiculares de uma força só: F² = S² + Ar² = 9,0 + 16, ' +
+                'logo F = 5,0 N. Somar 3 + 4 seria contar duas forças onde existe uma.' },
+    ctl: [ { id: 'S', rot: 'Sustentação', min: 0, max: 6, passo: 0.5, val: 3, un: 'N', d: 1 },
+           { id: 'Ar', rot: 'Arrasto', min: 0, max: 6, passo: 0.5, val: 4, un: 'N', d: 1 } ],
+    calc: function (v) {
+      var F = Math.hypot(v.S, v.Ar), s = 28, cx = 250, cy = 200;
+      var ang = F > 0 ? Math.atan2(v.S, v.Ar) * 180 / Math.PI : 0;
+      var svg = '<polygon points="' + cx + ',' + (cy - 46) + ' ' + (cx + 30) + ',' + cy + ' ' + cx + ',' + (cy + 56) + ' ' + (cx - 30) + ',' + cy +
+        '" style="fill:oklch(0.55 0.15 25);stroke:' + COR.linha + ';stroke-width:2"/>' +
+        '<line x1="' + cx + '" y1="' + (cy + 56) + '" x2="70" y2="370" style="stroke:' + COR.linha + ';stroke-width:1.5"/>' +
+        txt(78, 352, 'linha (fora desta conta)') +
+        [70, 130, 190].map(function (y) { return seta(20, y + 40, 60, 0, COR.linha, false, '', 0); }).join('') +
+        txt(20, 52, 'vento →') +
+        seta(cx, cy, v.Ar * s, 0, COR.A, true, v.Ar > .4 ? 'Ar' : '', 1) +
+        seta(cx, cy, 0, -v.S * s, COR.A, true, v.S > .4 ? 'S' : '', -1) +
+        seta(cx, cy, v.Ar * s, -v.S * s, COR.A, false, F > .4 ? 'Faer' : '', -1);
+      return {
+        svg: svg,
+        lei: [['Sustentação (componente)', fN(v.S)], ['Arrasto (componente)', fN(v.Ar)],
+              ['força Aerodinâmica', fN(F), 1], ['ângulo com a horizontal', fmt(ang, 0) + '°']],
+        estado: ['ok', 'Uma força só, a Aerodinâmica: F² = S² + Ar²']
+      };
+    }
+  }],
+  guia: { peteca: ['A que velocidade o Arrasto iguala o Peso? O que acontece com a resultante nesse instante?',
+                   'Troque o ar de Ouro Preto pelo do nível do mar: o Arrasto aumenta ou diminui? Por quê?',
+                   'Quantas forças agem na peteca em queda? O Arrasto é uma delas?'],
+          pipa: ['Zere a Sustentação: para onde aponta a força Aerodinâmica?',
+                 'Que par de Sustentação e Arrasto dá os mesmos 5,0 N, mas mais perto da vertical?',
+                 'Por que Sustentação e Arrasto não entram na contagem das seis forças PETECA?'] },
+  fa: { peteca: 'Situação 1 (a peteca em voo)', pipa: 'Situação 7 (o carro freando na ladeira: Sustentação e Arrasto)' }
+}];
+
+function oklchErro() { return 'oklch(0.65 0.22 25)'; }
+
+// ---------------------------------------------------------------- motor
+var estado = {};   // estado[sim][modo] = { esc: indice ou null, conf: bool, v: {...} }
+
+function padrao(modo) {
+  var v = {};
+  modo.ctl.forEach(function (c) { v[c.id] = c.val; });
+  return v;
+}
+
+function montar(sim) {
+  var el = document.createElement('section');
+  el.className = 'sim';
+  el.id = sim.id;
+  el.innerHTML = '<div class="sim-head"><span class="sim-n">' + sim.n + '</span><h2>' + sim.titulo + '</h2></div>' +
+    '<p class="exp">' + sim.exp + '</p>' +
+    (sim.modos.length > 1 ? '<div class="modos">' + sim.modos.map(function (m, i) {
+      return '<button type="button" class="modo' + (i ? '' : ' ativo') + '" data-modo="' + m.id + '">' + m.nome + '</button>';
+    }).join('') + '</div>' : '') +
+    '<div class="prev"></div><p class="trava"></p>' +
+    '<fieldset class="controles"></fieldset>' +
+    '<svg class="palco" viewBox="0 0 600 380" role="img"></svg>' +
+    '<p class="legenda">Seta cheia = força (cada uma com agente) · seta tracejada = componente (não se conta como força) · ' +
+    'comprimentos na escala de cada cena.</p>' +
+    '<div class="estado"></div><div class="leitura"></div>' +
+    '<button type="button" class="btn-caso">Voltar ao caso do Texto Temático</button>' +
+    '<div class="guia"><b>EXPLORE</b><ol></ol></div><p class="fa-ref"></p>';
+  document.getElementById('sims').appendChild(el);
+  sim.modoAtual = sim.modos[0].id;
+  estado[sim.id] = {};
+  sim.modos.forEach(function (m) { estado[sim.id][m.id] = { esc: null, conf: false, v: padrao(m) }; });
+  el.querySelectorAll('.modo').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sim.modoAtual = b.dataset.modo;
+      el.querySelectorAll('.modo').forEach(function (x) { x.classList.toggle('ativo', x === b); });
+      pintarModo(sim);
+    });
+  });
+  el.querySelector('.btn-caso').addEventListener('click', function () {
+    var m = modoDe(sim);
+    estado[sim.id][m.id].v = padrao(m);
+    pintarControles(sim);
+    desenhar(sim);
+  });
+  pintarModo(sim);
+}
+
+function modoDe(sim) {
+  return sim.modos.filter(function (m) { return m.id === sim.modoAtual; })[0];
+}
+
+function pintarModo(sim) {
+  pintarPrevisao(sim);
+  pintarControles(sim);
+  desenhar(sim);
+  var el = document.getElementById(sim.id), m = modoDe(sim);
+  el.querySelector('.guia ol').innerHTML = sim.guia[m.id].map(function (q) { return '<li>' + q + '</li>'; }).join('');
+  el.querySelector('.fa-ref').innerHTML = 'Na Folha de Atividades: <strong>' + sim.fa[m.id] + '</strong>.';
+}
+
+function pintarPrevisao(sim) {
+  var el = document.getElementById(sim.id), m = modoDe(sim), st = estado[sim.id][m.id], p = m.pred;
+  var box = el.querySelector('.prev');
+  box.innerHTML = '<div class="prev-q"><span>PREVEJA</span>' + p.q + '</div><div class="opcoes">' +
+    p.op.map(function (o, i) {
+      var cl = 'opcao';
+      if (st.conf) cl += (i === p.certa ? ' certa' : (i === st.esc ? ' errada' : ''));
+      else if (i === st.esc) cl += ' escolhida';
+      return '<button type="button" class="' + cl + '" data-i="' + i + '"' + (st.conf ? ' disabled' : '') + '>' +
+             String.fromCharCode(65 + i) + ') ' + o + '</button>';
+    }).join('') + '</div>' +
+    '<button type="button" class="btn-conferir"' + (st.esc === null || st.conf ? ' disabled' : '') + '>Conferir minha previsão</button>' +
+    '<div class="prev-msg"></div><div class="prev-explica' + (st.conf ? ' visivel' : '') + '">' + p.ex + '</div>';
+  var msg = box.querySelector('.prev-msg');
+  if (st.conf) {
+    var bateu = st.esc === p.certa;
+    msg.className = 'prev-msg ' + (bateu ? 'ok' : 'nao');
+    msg.textContent = bateu ? 'Sua previsão bateu.' : 'Sua previsão não bateu: compare com o que a simulação mostrou.';
+  } else if (st.esc !== null) {
+    msg.textContent = 'Previsão marcada. Agora mexa nos controles, observe as setas e toque em Conferir.';
+  }
+  box.querySelectorAll('.opcao').forEach(function (b) {
+    b.addEventListener('click', function () {
+      st.esc = +b.dataset.i;
+      pintarPrevisao(sim);
+      pintarControles(sim);
+    });
+  });
+  box.querySelector('.btn-conferir').addEventListener('click', function () {
+    st.conf = true;
+    pintarPrevisao(sim);
+  });
+}
+
+function pintarControles(sim) {
+  var el = document.getElementById(sim.id), m = modoDe(sim), st = estado[sim.id][m.id];
+  var fs = el.querySelector('.controles');
+  var livre = st.esc !== null;
+  fs.disabled = !livre;
+  el.querySelector('.trava').textContent = livre ? '' : 'Os controles se soltam depois que você marca a previsão.';
+  fs.innerHTML = m.ctl.map(function (c) {
+    if (c.escolhas) {
+      return '<div class="controle"><label>' + c.rot + '</label><div class="escolhas">' + c.escolhas.map(function (e) {
+        return '<button type="button" class="escolha' + (st.v[c.id] === e[0] ? ' ativo' : '') + '" data-c="' + c.id +
+               '" data-v="' + e[0] + '">' + e[1] + '</button>';
+      }).join('') + '</div></div>';
+    }
+    return '<div class="controle"><label for="' + sim.id + c.id + '">' + c.rot + ' <b id="' + sim.id + c.id + 'o">' +
+           comUn(st.v[c.id], c.d, c.un) + '</b></label><input type="range" id="' + sim.id + c.id + '" data-c="' + c.id +
+           '" min="' + c.min + '" max="' + c.max + '" step="' + c.passo + '" value="' + st.v[c.id] + '"></div>';
+  }).join('');
+  fs.querySelectorAll('input[type=range]').forEach(function (r) {
+    r.addEventListener('input', function () {
+      var c = m.ctl.filter(function (x) { return x.id === r.dataset.c; })[0];
+      st.v[c.id] = parseFloat(r.value);
+      document.getElementById(sim.id + c.id + 'o').textContent = comUn(st.v[c.id], c.d, c.un);
+      desenhar(sim);
+    });
+  });
+  fs.querySelectorAll('.escolha').forEach(function (b) {
+    b.addEventListener('click', function () {
+      st.v[b.dataset.c] = parseFloat(b.dataset.v);
+      pintarControles(sim);
+      desenhar(sim);
+    });
+  });
+}
+
+function desenhar(sim) {
+  var el = document.getElementById(sim.id), m = modoDe(sim), r = m.calc(estado[sim.id][m.id].v);
+  el.querySelector('.palco').innerHTML = r.svg;
+  el.querySelector('.leitura').innerHTML = r.lei.map(function (l) {
+    return '<div class="lei' + (l[2] ? ' alvo' : '') + '"><span>' + l[0] + '</span><b>' + l[1] + '</b></div>';
+  }).join('');
+  var e = el.querySelector('.estado');
+  e.className = 'estado ' + r.estado[0];
+  e.textContent = r.estado[1];
+}
+
+SIMS.forEach(montar);
+})();
+</script>
+<!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
+<style>
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle:hover { color: #C8A84B; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel.open { transform: translateX(0); }
+.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
+/* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
+.musica-toggle { top: 128px !important; }
+.ineditismo-toggle { top: 210px !important; }
+.toc-toggle { top: 330px !important; }
+.creditos-toggle { top: 418px !important; }
+.figuras-toggle, .figuras-sidebar { display: none !important; }
+/* Celular: a aba fica sobre o conteudo, porque em tela estreita o texto ocupa
+   a largura toda e o trilho e `position: fixed` na borda esquerda. Abrir uma
+   faixa no body empurra TUDO para a direita — vale para a aba Site e para o
+   trilho do TT (Musica/Ineditismo/Sumario/Creditos), todos em left: 0.
+   Com `box-sizing: border-box` (padrao nos OAs) nao cria rolagem lateral. */
+@media (max-width: 600px) {
+  body { padding-left: 30px; }
+  .aba-site-toggle { font-size: .6rem; padding: 6px 6px; }
+  .aba-site-painel { width: 86vw; }
+}
+@media print { .aba-site-toggle, .aba-site-painel { display: none !important; } }
+</style>
+<button class="aba-site-toggle" id="abaSiteToggle">Site</button>
+<aside class="aba-site-painel" id="abaSitePainel">
+  <h3>Site</h3>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/#t11">Ver todos os OAs da trilha</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/">Início do site</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fe1-oa/">Disciplina irmã: FE1 — Física Experimental 1</a>
+</aside>
+<script>
+(function () {
+  var t = document.getElementById('abaSiteToggle');
+  var p = document.getElementById('abaSitePainel');
+  var outras = '.metodo-sidebar,.musica-sidebar,.ineditismo-sidebar,.toc-sidebar,.projeto-sidebar,.creditos-sidebar,.figuras-sidebar';
+  t.addEventListener('click', function () {
+    p.classList.toggle('open');
+    document.querySelectorAll(outras).forEach(function (s) { s.classList.remove('open'); });
+  });
+  document.addEventListener('click', function (e) {
+    if (!p.contains(e.target) && e.target !== t) { p.classList.remove('open'); }
+  });
+})();
+</script>
+<!-- CONTADOR:INICIO -->
+<script src="../../contador-config.js"></script>
+<script src="../../acessos.js"></script>
+<!-- CONTADOR:FIM -->
+</body>
+</html>
