@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T11 · Principais Forças da Mecânica Clássica — Estudante</title>
+<style>
+:root {
+  --azul: oklch(0.65 0.22 45);
+  --azul-claro: oklch(0.72 0.19 45);
+  --azul-bg: oklch(0.28 0.05 45);
+  --ouro: oklch(0.85 0.18 95);
+  --ouro-claro: oklch(0.25 0.04 95);
+  --verde: oklch(0.7 0.15 150);
+  --verde-claro: oklch(0.25 0.04 150);
+  --erro: oklch(0.6 0.22 25);
+  --erro-claro: oklch(0.22 0.05 25);
+  --cinza: oklch(0.55 0.02 260);
+  --cinza-claro: oklch(0.18 0.02 260);
+  --cinza-borda: oklch(0.38 0.02 260);
+  --texto: oklch(0.93 0 0);
+  --branco: oklch(0.93 0 0);
+  --superficie: oklch(0.24 0.02 260);
+  --input-bg: oklch(0.2 0.02 260);
+  --hover-bg: oklch(0.22 0.02 260);
+  --r: 0px;
+  --r-sm: 0px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
+  --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: oklch(0.10 0.02 260);
+  color: var(--texto);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 24px 16px 80px; }
+
+/* HEADER */
+.header { background: oklch(0.14 0.02 260); border-top: 3px solid var(--ouro); padding: 14px 20px; margin-bottom: 20px; }
+.header-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.header h1 { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; }
+.header h1 .trilha-code { color: var(--azul); }
+.badge {
+  display: inline-block;
+  background: var(--azul); color: var(--branco);
+  padding: 4px 12px; border-radius: var(--r-sm);
+  font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.header-sub { max-width: 960px; margin: 4px auto 0; font-size: 0.88rem; color: var(--cinza); }
+
+/* PIAZZI BAR */
+.piazzi-bar { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; background:oklch(0.14 0.02 260); border:1px solid var(--cinza-borda); padding:10px 16px; margin-bottom:16px; font-size:.78rem; }
+.piazzi-bar .piazzi-ref { color:var(--cinza); }
+.piazzi-bar .piazzi-tag { display:inline-block; border:1px solid var(--ouro); color:var(--ouro); padding:2px 10px; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.piazzi-bar .piazzi-text { color:var(--texto); font-style:italic; font-size:.74rem; }
+.piazzi-bar .piazzi-yt { display:inline-flex; align-items:center; gap:5px; background:var(--erro); color:var(--branco); padding:4px 12px; font-size:.72rem; font-weight:700; text-decoration:none; cursor:pointer; }
+.piazzi-bar .piazzi-yt::before { content:'\25B6'; font-size:.6rem; }
+
+/* APRESENTACAO */
+.intro-box { display:flex; gap:16px; align-items:flex-start; background:var(--superficie); border:1px solid var(--cinza-borda); border-left:3px solid var(--ouro); padding:16px 18px; margin-bottom:24px; }
+.intro-vagoneta { flex-shrink:0; width:52px; height:52px; }
+.intro-texto { font-size:.9rem; line-height:1.65; }
+.intro-texto strong { color: var(--ouro); }
+
+/* SECOES */
+.secao-titulo { font-family: var(--mono); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--azul-claro); border-bottom: 1px solid var(--cinza-borda); padding-bottom: 6px; margin: 32px 0 6px; }
+.secao-instrucao { font-size: .84rem; color: var(--cinza); margin-bottom: 14px; }
+.secao-instrucao strong { color: var(--ouro); }
+
+/* PAINEL 5 TOPICOS */
+.painel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+@media (max-width: 900px) { .painel { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .painel { grid-template-columns: 1fr; } }
+.tp-card { background: var(--superficie); border: 1px solid var(--cinza-borda); display: flex; flex-direction: column; transition: border-color .15s, outline .15s; }
+.tp-card.alvo { cursor: pointer; }
+.tp-card.alvo:hover { border-color: var(--azul); }
+.tp-card.alvo-ativo { outline: 2px dashed var(--ouro); outline-offset: 2px; }
+.tp-head { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-bottom: 1px solid var(--cinza-borda); }
+.tp-head svg { flex-shrink: 0; }
+.tp-num { font-family: var(--mono); font-size: .66rem; color: var(--cinza); letter-spacing: .08em; }
+.tp-titulo { font-size: .78rem; font-weight: 700; line-height: 1.3; padding: 8px 10px 0; min-height: 3.2em; }
+.tp-conceito { font-size: .76rem; color: var(--cinza); line-height: 1.5; padding: 6px 10px 10px; flex: 1; }
+.tp-eq-slot { margin: 0 10px 8px; border: 1px dashed var(--cinza-borda); min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 6px 8px; font-family: var(--mono); font-size: .74rem; text-align: center; color: var(--cinza); transition: all .15s; }
+.tp-eq-slot.preenchido { border-style: solid; color: var(--texto); background: var(--input-bg); }
+.tp-eq-slot.certo { border-color: var(--verde); color: var(--verde); background: var(--verde-claro); }
+.tp-eq-slot.errado { border-color: var(--erro); color: var(--erro); background: var(--erro-claro); }
+.tp-palavra { margin: 0 10px 12px; }
+.tp-palavra span { display: inline-block; font-family: var(--mono); font-size: .64rem; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--ouro); color: var(--ouro); padding: 2px 8px; }
+.tp-c1 .tp-head { background: var(--azul-bg); } .tp-c1 .tp-head svg { stroke: var(--azul-claro); }
+.tp-c2 .tp-head { background: var(--azul-bg); } .tp-c2 .tp-head svg { stroke: var(--azul-claro); }
+.tp-c3 .tp-head { background: var(--ouro-claro); } .tp-c3 .tp-head svg { stroke: var(--ouro); }
+.tp-c4 .tp-head { background: var(--verde-claro); } .tp-c4 .tp-head svg { stroke: var(--verde); }
+.tp-c5 .tp-head { background: var(--erro-claro); } .tp-c5 .tp-head svg { stroke: var(--erro); }
+
+/* FICHAS DE EQUACAO */
+.fichas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; min-height: 44px; }
+.ficha { font-family: var(--mono); font-size: .78rem; background: var(--input-bg); border: 1px solid var(--ouro); color: var(--ouro); padding: 9px 13px; cursor: pointer; transition: all .15s; user-select: none; }
+.ficha:hover { background: var(--ouro-claro); }
+.ficha.ativa { background: var(--ouro); color: oklch(0.10 0.02 260); }
+.ficha.usada { display: none; }
+.fichas-vazio { font-size: .78rem; color: var(--cinza); font-style: italic; align-self: center; }
+
+/* GRAFICO VIVO */
+.vivo-box { background: var(--superficie); border: 1px solid var(--cinza-borda); padding: 16px; }
+.vivo-svg-wrap { overflow-x: auto; }
+.vivo-svg-wrap svg { width: 100%; height: auto; display: block; }
+.vivo-controles { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+.vivo-controles label { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--cinza); }
+.vivo-controles input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--azul); }
+.vivo-leitura { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+@media (max-width: 560px) { .vivo-leitura { grid-template-columns: 1fr; } }
+.vivo-val { background: var(--input-bg); border: 1px solid var(--cinza-borda); padding: 10px 12px; }
+.vivo-val .rotulo { font-family: var(--mono); font-size: .64rem; text-transform: uppercase; letter-spacing: .06em; color: var(--cinza); display: block; }
+.vivo-val .numero { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: var(--azul-claro); }
+.vivo-val.destaque .numero { color: var(--ouro); }
+.vivo-msg { margin-top: 10px; font-size: .82rem; padding: 10px 12px; border-left: 3px solid var(--cinza-borda); color: var(--cinza); transition: all .2s; }
+.vivo-msg.tangente { border-color: var(--verde); background: var(--verde-claro); color: var(--verde); }
+
+/* VF */
+.vf-list { display: flex; flex-direction: column; gap: 10px; }
+.vf-item { display: flex; gap: 12px; align-items: flex-start; background: var(--input-bg); border: 1px solid var(--cinza-borda); padding: 12px 14px; transition: border-color .2s; }
+.vf-item.correct { border-color: var(--verde); background: var(--verde-claro); }
+.vf-item.incorrect { border-color: var(--erro); background: var(--erro-claro); }
+.vf-toggles { display: flex; gap: 4px; flex-shrink: 0; }
+.vf-btn { width: 36px; height: 36px; border: 2px solid var(--cinza-borda); background: transparent; color: var(--cinza); font-family: var(--mono); font-weight: 700; font-size: .8rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; }
+.vf-btn:hover { border-color: var(--azul); color: var(--azul); }
+.vf-btn.selected { background: var(--azul-bg); border-color: var(--azul); color: var(--azul-claro); }
+.vf-btn.correct { background: var(--verde-claro); border-color: var(--verde); color: var(--verde); }
+.vf-btn.incorrect { background: var(--erro-claro); border-color: var(--erro); color: var(--erro); }
+.vf-texto { font-size: .88rem; line-height: 1.5; flex: 1; }
+.vf-just { display: none; font-size: .78rem; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--cinza-borda); color: var(--cinza); }
+.vf-item.correct .vf-just, .vf-item.incorrect .vf-just { display: block; }
+
+/* ACOES + PLACAR */
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+.btn { font-family: var(--mono); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 11px 20px; cursor: pointer; border: none; transition: opacity .2s; }
+.btn:hover { opacity: .85; }
+.btn-conferir { background: var(--ouro); color: oklch(0.10 0.02 260); }
+.btn-limpar { background: transparent; border: 1px solid var(--cinza-borda); color: var(--cinza); }
+.btn-print { background: transparent; border: 1px solid var(--cinza-borda); color: var(--cinza); }
+.placar { font-family: var(--mono); font-size: .85rem; font-weight: 700; color: var(--ouro); margin-left: auto; }
+.placar-nota { font-size: .72rem; color: var(--cinza); font-weight: 400; display: block; }
+
+/* ENCERRAMENTO / FOOTER */
+.encerramento { border-top: 2px solid var(--ouro); margin-top: 48px; padding-top: 20px; text-align: center; }
+.fecho-frase { font-family: var(--serif); font-size: .88rem; }
+.fecho-acao { color: var(--ouro); font-size: .82rem; text-transform: uppercase; font-weight: 700; margin-top: 8px; }
+.fecho-nidec { color: var(--cinza); font-size: .82rem; margin-top: 14px; line-height: 1.55; }
+.footer-line { text-align: center; font-size: .85rem; color: var(--cinza); padding: 16px 12px; line-height: 1.5; }
+
+/* PRINT */
+@media print {
+  body { background: #fff; color: #111; }
+  .piazzi-bar, .acoes, .vivo-controles, .btn, .fichas, .secao-instrucao { display: none !important; }
+  .header, .intro-box, .tp-card, .vivo-box, .vf-item { background: #fff; border-color: #999; color: #111; }
+  .tp-conceito, .vf-texto, .intro-texto { color: #222; }
+  .tp-eq-slot { color: #111; border-color: #666; }
+}
+.fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
+.fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
+</style>
+<!-- TOPO-FC1-CABECA:INICIO -->
+<script data-fc1-tema="fixo">(function () {
+  var h = document.documentElement, t, l;
+  try { t = localStorage.getItem('fc1-tema'); l = localStorage.getItem('fc1-letra'); } catch (e) { /* sem localStorage */ }
+  if (t !== 'claro' && t !== 'escuro') { t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro'; }
+  h.setAttribute('data-tema', t);
+  if (l === 'g' || l === 'gg') { h.setAttribute('data-letra', l); }
+  var vistas = [], regras = [], el = document.createElement('style'), meta = document.querySelector('meta[name="theme-color"]');
+  var metaEsc = meta ? meta.getAttribute('content') : '';
+  el.id = 'fc1Claro'; el.setAttribute('data-fc1-tema', 'fixo');
+  function hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, d = mx - mn, H = 0, S = 0;
+    if (d) { S = d / (1 - Math.abs(2 * L - 1)); H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) { H += 360; } }
+    return [H, S, L];
+  }
+  function rgb(H, S, L) {
+    var c = (1 - Math.abs(2 * L - 1)) * S, x = c * (1 - Math.abs((H / 60) % 2 - 1)), m = L - c / 2, p;
+    p = H < 60 ? [c, x, 0] : H < 120 ? [x, c, 0] : H < 180 ? [0, c, x] : H < 240 ? [0, x, c] : H < 300 ? [x, 0, c] : [c, 0, x];
+    return [Math.round((p[0] + m) * 255), Math.round((p[1] + m) * 255), Math.round((p[2] + m) * 255)];
+  }
+  function lum(c) {
+    var v = c.map(function (k) { k /= 255; return k <= 0.03928 ? k / 12.92 : Math.pow((k + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function saida(c, a) { return a < 1 ? 'rgba(' + c.join(', ') + ', ' + a + ')' : 'rgb(' + c.join(', ') + ')'; }
+  function oklch(L, C, H) {
+    var A = C * Math.cos(H * Math.PI / 180), B = C * Math.sin(H * Math.PI / 180);
+    var l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3),
+        s = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3);
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+            -0.0041960863 * l - 0.7034186147 * m + 1.7076127010 * s].map(function (k) {
+      k = k <= 0.0031308 ? 12.92 * k : 1.055 * Math.pow(k, 1 / 2.4) - 0.055; return Math.round(Math.min(1, Math.max(0, k)) * 255); });
+  }
+  /* texto e borda precisam de 4,5:1 sobre o cinza-claro dos paineis (luminancia ~0,75), e entao tambem sobre o branco */
+  function escurecer(x, n, alvo) { var L = x[2], b = alvo || 0.70; while (L > 0.03 && (b / (lum(n) + 0.05)) < 4.6) { L -= 0.02; n = rgb(x[0], x[1], L); } return n; }
+  /* fundo: neutro escuro vira claro; cor de marca fica. Texto e borda: neutro inverte (e escurece se ficou
+     cinza-medio); cor de marca escurece. manter=true: texto sobre fundo de cor (botao) fica como esta. */
+  /* fundo: true = fundo; 'var' = variavel CSS (o uso e desconhecido: neutro so inverte, marca escura vira clara) */
+  function cor(c, a, fundo, manter) {
+    var x = hsl(c[0], c[1], c[2]), neutro = (Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2])) < 40;
+    if (neutro) {
+      if (manter) { return null; }
+      var y = [x[0], x[1], 1 - x[2]], n = rgb(y[0], y[1], y[2]);
+      return saida(fundo || a < 0.5 ? n : escurecer(y, n), a);
+    }
+    if (fundo === 'var' && x[2] < 0.22) { return saida(rgb(x[0], x[1], 1 - x[2]), a); }
+    if (fundo === true) { return x[2] < 0.22 ? saida(rgb(x[0], x[1], 1 - x[2]), a) : null; }
+    if (a < 0.5) { return null; }
+    var e = escurecer(x, c);
+    return e === c ? null : saida(e, a);
+  }
+  var NOMES = { white: [255, 255, 255], black: [0, 0, 0] };
+  function ler1(m, hx, nome) {
+    var c, a = 1, p;
+    if (hx) {
+      if (hx.length === 3 || hx.length === 4) { hx = hx.replace(/./g, '$&$&'); }
+      c = [0, 2, 4].map(function (i) { return parseInt(hx.substr(i, 2), 16); });
+      if (hx.length === 8) { a = parseInt(hx.substr(6, 2), 16) / 255; }
+      return [c, a];
+    }
+    if (nome) { return [NOMES[nome.toLowerCase()], 1]; }
+    p = m.replace(/^[a-z]+\(|\)$/gi, '').split(/[\s,\/]+/).filter(Boolean).map(function (k) { return /%$/.test(k) ? parseFloat(k) / 100 : parseFloat(k); });
+    if (p.length < 3 || p.slice(0, 3).some(isNaN)) { return null; }
+    if (/^oklch/i.test(m)) { c = oklch(p[0], p[1], p[2]); } else { c = p.slice(0, 3).map(Math.round); }
+    if (p.length > 3) { a = p[3]; }
+    return [c, a];
+  }
+  var COR = /#([0-9a-f]{3,8})\b|(?:rgba?|oklch)\([^)]*\)|\b(white|black)\b/gi;
+  function trocar(v, fundo, manter) {
+    return v.replace(COR, function (m, hx, nome) {
+      var x = ler1(m, hx, nome);
+      return (x && cor(x[0], x[1], fundo, manter)) || m;
+    });
+  }
+  function um(v) {     /* a primeira cor de um valor, como [rgb, alfa] */
+    var m = (v || '').match(COR); if (!m) { return null; }
+    var t = m[0]; return ler1(t, t.charAt(0) === '#' ? t.slice(1) : '', /^(white|black)$/i.test(t) ? t : '');
+  }
+  var VARS = {};       /* valor ORIGINAL (tema escuro) das variaveis da raiz, lido antes da folha clara valer */
+  function original(nome) {
+    if (!(nome in VARS)) { VARS[nome] = getComputedStyle(h).getPropertyValue(nome).trim(); }
+    return VARS[nome];
+  }
+  function deCor(v) {   /* o fundo da regra e uma cor de marca opaca (botao verde, etiqueta azul)? */
+    var k = /var\(\s*(--[\w-]+)/.exec(v || '');
+    if (k) { v = original(k[1]); }
+    var x = um(v);
+    return !!x && x[1] >= 0.5 && (Math.max.apply(null, x[0]) - Math.min.apply(null, x[0])) >= 40;
+  }
+  var PROP = /color$|^background|^border-(top|right|bottom|left)-color$|^outline-color$|^fill$|^stroke$|^--/;
+  function regra(r, sai) {
+    if (r.cssRules && r.type !== 1) {
+      var dentro = []; ler(r.cssRules, dentro);
+      if (dentro.length && r.media) { sai.push('@media ' + r.media.mediaText + ' {\n' + dentro.join('\n') + '\n}'); }
+      else if (dentro.length && r.conditionText) { sai.push('@supports ' + r.conditionText + ' {\n' + dentro.join('\n') + '\n}'); }
+      return;
+    }
+    if (r.type !== 1 || /\bimg\b/i.test(r.selectorText)) { return; }
+    /* com var() no atalho `background`, o longhand vem vazio: ler o atalho tambem */
+    var s = r.style, comCor = deCor(s.getPropertyValue('background-color') || s.getPropertyValue('background')), out = [];
+    for (var i = 0; i < s.length; i++) {
+      var n = s[i];
+      if (n === 'box-shadow') {   /* sombra preta forte faz faixa escura no fundo claro: suaviza */
+        var sv = s.getPropertyValue(n), sw = sv.replace(/rgba\(\s*0,\s*0,\s*0,\s*([\d.]+)\s*\)/g, function (m, a) { return 'rgba(0, 0, 0, ' + Math.min(+a, 0.16) + ')'; });
+        if (sw !== sv) { out.push('box-shadow: ' + sw); }
+        continue;
+      }
+      if (!PROP.test(n)) { continue; }
+      var v = s.getPropertyValue(n), f = /^background/.test(n) ? true : /^--/.test(n) ? 'var' : false;
+      var w = trocar(v, f, n === 'color' && comCor);
+      if (n === 'background-color' && comCor) {   /* botao de cor com letra branca: escurece o fundo ate ler bem */
+        var cl = um(s.getPropertyValue('color')), bx = um(v);
+        if (cl && bx && lum(cl[0]) > 0.8) { var hb = hsl(bx[0][0], bx[0][1], bx[0][2]); w = saida(escurecer(hb, bx[0], 1.05), bx[1]); }
+      }
+      if (w !== v) { out.push(n + ': ' + w + (s.getPropertyPriority(n) ? ' !important' : '')); }
+    }
+    if (comCor) {   /* botao de cor com letra escura e fundo por variavel: o fundo fica com a cor original */
+      var bv = s.getPropertyValue('background-color') || s.getPropertyValue('background'), kv = /var\(\s*(--[\w-]+)/.exec(bv),
+          lc = um(s.getPropertyValue('color'));
+      if (kv && lc && lum(lc[0]) < 0.2) { out.push('background-color: ' + original(kv[1])); }
+    }
+    if (out.length) { sai.push(r.selectorText + ' { ' + out.join('; ') + ' }'); }
+  }
+  function ler(lista, sai) { for (var i = 0; i < lista.length; i++) { regra(lista[i], sai); } }
+  function varrer() {
+    var fs = document.styleSheets;
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i], dono = f.ownerNode;
+      if (vistas.indexOf(f) >= 0 || (dono && dono.getAttribute && dono.getAttribute('data-fc1-tema'))) { continue; }
+      vistas.push(f);
+      try { ler(f.cssRules, regras); } catch (e) { /* folha de outra origem */ }
+    }
+    el.textContent = regras.join('\n');
+    [].forEach.call(document.querySelectorAll('[style]'), function (n) {
+      if (n.hasAttribute('data-fc1-esc')) { return; }
+      var v = n.getAttribute('style'), w = v.replace(/(^|;)\s*((?:background|color|border)[a-z-]*)\s*:([^;]*)/gi, function (m, a, p, val) {
+        return a + p + ':' + trocar(val, /^background/i.test(p), false); });
+      if (w !== v) { n.setAttribute('data-fc1-esc', v); n.setAttribute('data-fc1-cla', w); }
+    });
+    aplicar();
+  }
+  function aplicar() {
+    var claro = h.getAttribute('data-tema') === 'claro';
+    el.media = claro ? 'all' : 'not all';
+    if (meta) { meta.setAttribute('content', claro ? '#ffffff' : metaEsc); }
+    [].forEach.call(document.querySelectorAll('[data-fc1-esc]'), function (n) {
+      n.setAttribute('style', n.getAttribute(claro ? 'data-fc1-cla' : 'data-fc1-esc')); });
+  }
+  window.fc1Tema = function (novo) {
+    h.setAttribute('data-tema', novo);
+    try { localStorage.setItem('fc1-tema', novo); } catch (e) { /* sem localStorage */ }
+    aplicar();
+  };
+  document.head.appendChild(el);
+  varrer();
+  document.addEventListener('DOMContentLoaded', function () { varrer(); document.body.appendChild(el); });
+})();</script>
+<!-- TOPO-FC1-CABECA:FIM -->
+<!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
+@media screen {
+:root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
+/* tema claro: o cinza de apoio das paginas fixas (#A69C82 invertido) fica em 3,8:1 no fundo claro */
+html[data-tema="claro"]:root { --texto-dim: #5E5644; --cinza: oklch(0.45 0.02 260); }
+/* cinza de apoio dos OAs (oklch .55) fica em 3,4:1 no fundo escuro. So onde a cabeca do tema
+   marcou data-tema: TT e AP tem tema proprio e ficam como estao. A folha leva data-fc1-tema="fixo"
+   para o motor do tema claro nao inverter estes valores. */
+html[data-tema="escuro"]:root { --cinza: oklch(0.72 0.02 260); }
+body, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *)) { font-family: var(--fc1-sans) !important; }
+body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::before, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::after { font-family: var(--fc1-sans) !important; }
+body :is(code, pre, kbd, samp, input[type="number"], .fc1-num, .badge, .selo, .contador, .contador *, #seloAcessos, .q-num, .figura-num, .fc1-acessos-num) { font-family: var(--fc1-mono) !important; }
+/* cartao de QR (_qr/) com largura fixa de 344 px passava 4 px da tela de 375 px */
+@media (max-width: 400px) { body .qr { max-width: 100%; box-sizing: border-box; } }
+
+body :is(p, li, dd, blockquote):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary)) {
+  font-size: 1.0625rem; line-height: 1.6; }
+body p:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { max-width: 72ch; }
+body .fc1-corrido { font-size: 1.0625rem !important; line-height: 1.6 !important; }
+body :is(h1, h2, h3):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { letter-spacing: normal; line-height: 1.25; }
+body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { font-weight: 700; }
+}
+</style><script>
+(function () {
+  var RE = /^[\s(±+\-−–]*\d[\d\s.,]*(\s*[±]\s*[\d.,]+)?\s*[)]?\s*([a-zA-Zµμ°%²³·\/]{1,8}\)?)?\s*$/;
+  var NAO = 'header, footer, nav, aside, figcaption, small, svg, table, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="legenda"], [class*="card"], [class*="header"], [class*="piazzi"], [class*="selo"], .badge, button, label, summary';
+  function marcar() {
+    var cs = document.querySelectorAll('td, th'), i, e, n, t;
+    for (i = 0; i < cs.length; i++) {
+      t = cs[i].textContent;
+      if (t && t.length < 40 && RE.test(t)) cs[i].classList.add('fc1-num');
+    }
+    if (!true) return;
+    var raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var todos = document.body.querySelectorAll('div, span, p, li, dd, blockquote');
+    for (i = 0; i < todos.length; i++) {
+      e = todos[i];
+      if (e.closest(NAO)) continue;
+      t = 0;
+      for (n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.textContent.trim().length;
+      if (t < 60) continue;
+      if (parseFloat(getComputedStyle(e).fontSize) / raiz < 1.06) e.classList.add('fc1-corrido');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcar);
+  else marcar();
+})();
+</script><!-- VISUAL:FIM -->
+</head>
+<body data-pagina="t11:ig">
+
+<header class="header">
+  <div class="header-inner">
+    <h1><span class="trilha-code">T11</span> &middot; Principais Forças da Mecânica Clássica</h1>
+    <span class="badge">Infogr&aacute;fico (IG)</span>
+  </div>
+  <div class="header-sub">Painel visual · 5 tópicos · 5 fichas + 5 verdadeiro-ou-falso + correia ao vivo · sem nota</div>
+</header>
+
+<div class="container">
+
+  <div class="piazzi-bar">
+    <span class="piazzi-ref">Pierluigi Piazzi recomenda em <em>Aprendendo Intelig&ecirc;ncia</em>:</span>
+    <span class="piazzi-tag">Ler</span>
+    <span class="piazzi-tag">Escrever</span>
+    <span class="piazzi-tag">Medir</span>
+    <span class="piazzi-text">ouvindo m&uacute;sica instrumental</span>
+    <a class="piazzi-yt" href="https://music.youtube.com/playlist?list=PLXyZd3QdGENs" target="_blank" rel="noopener">YouTube Music</a>
+    <span class="piazzi-text">Yamandu Costa &mdash; sele&ccedil;&atilde;o instrumental &middot; viol&atilde;o de 7 cordas</span>
+  </div>
+
+  <div class="intro-box">
+    <svg class="intro-vagoneta" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--ouro)">
+      <path d="M10 26 L54 26 L48 44 L16 44 Z"/>
+      <circle cx="22" cy="52" r="5"/><circle cx="42" cy="52" r="5"/>
+      <path d="M16 26 L20 16 M32 26 L32 14 M48 26 L44 16"/>
+    </svg>
+    <div class="intro-texto">
+      Este &eacute; o <strong>mapa visual da aula</strong>: os cinco t&oacute;picos da trilha num painel s&oacute;.
+      Ele n&atilde;o vale nota &mdash; use quantas vezes quiser. Complete o painel associando cada
+      <strong>for&ccedil;a</strong> ao seu t&oacute;pico, mexa na <strong>correia ao vivo</strong> para ver o Atrito
+      chegar ao limite e feche com o <strong>verdadeiro ou falso</strong>.
+    </div>
+  </div>
+
+  <!-- ============ PAINEL ============ -->
+  <div class="secao-titulo">O painel da trilha</div>
+  <div class="secao-instrucao">Toque numa <strong>ficha de for&ccedil;a</strong> abaixo (ela diz quem exerce, o <strong>agente</strong>, e quem recebe, o <strong>receptor</strong>) e depois no t&oacute;pico onde essa for&ccedil;a mora. O painel se completa com voc&ecirc;.</div>
+
+  <div class="fichas" id="fichas"></div>
+
+  <div class="painel" id="painel">
+    <div class="tp-card tp-c1" data-topico="1">
+      <div class="tp-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h14M13 4l4 4-4 4"/><path d="M21 16H7M11 12l-4 4 4 4"/></svg>
+        <span class="tp-num">T&Oacute;PICO 1</span>
+      </div>
+      <div class="tp-titulo">Força é interação entre dois corpos</div>
+      <div class="tp-conceito">Toda força tem um <strong>agente</strong>, que a exerce, e um <strong>receptor</strong>, que a recebe. A mão empurra a peteca e, ao mesmo tempo, a peteca empurra a mão: duas forças, em corpos diferentes.</div>
+      <div class="tp-eq-slot" data-slot="1">toque para colocar a ficha</div>
+      <div class="tp-palavra"><span>agente → receptor</span></div>
+    </div>
+
+    <div class="tp-card tp-c2" data-topico="2">
+      <div class="tp-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14M7 12l5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span class="tp-num">T&Oacute;PICO 2</span>
+      </div>
+      <div class="tp-titulo">Peso e Empuxo</div>
+      <div class="tp-conceito">O <strong>Peso</strong> é a força que a Terra exerce no corpo (P = m&middot;g, com g = 9,8 N/kg). O <strong>Empuxo</strong> é a força que o fluido exerce no corpo mergulhado nele, para cima.</div>
+      <div class="tp-eq-slot" data-slot="2">toque para colocar a ficha</div>
+      <div class="tp-palavra"><span>P e E</span></div>
+    </div>
+
+    <div class="tp-card tp-c3" data-topico="3">
+      <div class="tp-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 3 10 3-10 2 5h5"/></svg>
+        <span class="tp-num">T&Oacute;PICO 3</span>
+      </div>
+      <div class="tp-titulo">Elástica e Tração</div>
+      <div class="tp-conceito">A <strong>Elástica</strong> nasce da deformação (F = k&middot;x). A <strong>Tração</strong> é a força que o fio ou cabo exerce no corpo preso a ele. Tração &ne; tensão: tensão é N/m&sup2;.</div>
+      <div class="tp-eq-slot" data-slot="3">toque para colocar a ficha</div>
+      <div class="tp-palavra"><span>Tração ≠ tensão</span></div>
+    </div>
+
+    <div class="tp-card tp-c4" data-topico="4">
+      <div class="tp-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M12 4v12M8 8l4-4 4 4"/><path d="M4 20l16-6" stroke-dasharray="3 3"/></svg>
+        <span class="tp-num">T&Oacute;PICO 4</span>
+      </div>
+      <div class="tp-titulo">Compressão: Normal e Atrito</div>
+      <div class="tp-conceito">A superfície exerce uma só força, a <strong>Compressão</strong>. Suas componentes são a <strong>Normal</strong> (perpendicular) e o <strong>Atrito</strong> (paralelo, contra o deslizamento).</div>
+      <div class="tp-eq-slot" data-slot="4">toque para colocar a ficha</div>
+      <div class="tp-palavra"><span>N e Fat</span></div>
+    </div>
+
+    <div class="tp-card tp-c5" data-topico="5">
+      <div class="tp-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a3 3 0 10-3-3"/><path d="M3 15h15a3 3 0 11-3 3"/><path d="M3 12h7"/></svg>
+        <span class="tp-num">T&Oacute;PICO 5</span>
+      </div>
+      <div class="tp-titulo">Aerodinâmica: Sustentação e Arrasto</div>
+      <div class="tp-conceito">O ar exerce uma só força em quem o atravessa, a <strong>Aerodinâmica</strong>. Suas componentes: <strong>Arrasto</strong> (paralelo à velocidade, oposto) e <strong>Sustentação</strong> (perpendicular).</div>
+      <div class="tp-eq-slot" data-slot="5">toque para colocar a ficha</div>
+      <div class="tp-palavra"><span>Ar e S</span></div>
+    </div>
+  </div>
+
+  <!-- ============ GRAFICO VIVO ============ -->
+  <div class="secao-titulo">A correia ao vivo &mdash; arraste o &acirc;ngulo e veja o bloco escorregar</div>
+  <div class="secao-instrucao">Um bloco de minério de 50 kg (Peso = 490 N) est&aacute; na lona de uma correia. O coeficiente de atrito est&aacute;tico &eacute; &mu;<sub>e</sub> = 0,60. Arraste o <strong>&acirc;ngulo</strong> e compare o <strong>Atrito necess&aacute;rio</strong> (P&middot;sen &theta;) com o <strong>limite</strong> (&mu;<sub>e</sub>&middot;N). Ache o &acirc;ngulo em que o bloco come&ccedil;a a escorregar.</div>
+
+  <div class="vivo-box">
+    <div class="vivo-svg-wrap">
+      <svg id="vivoSvg" viewBox="0 0 640 340" role="img" aria-label="Bloco de minério numa correia inclinada e barras do Atrito necessário e do limite de Atrito">
+        <rect x="0" y="0" width="640" height="340" fill="oklch(0.14 0.02 260)"/>
+        <text x="60" y="14" font-family="monospace" font-size="11" fill="oklch(0.72 0.19 45)">Atrito necess&aacute;rio (P&middot;sen &theta;)</text>
+        <rect x="60" y="18" width="520" height="12" fill="oklch(0.22 0.02 260)"/>
+        <rect id="vivoBarNec" x="60" y="18" width="10" height="12" fill="oklch(0.72 0.19 45)"/>
+        <text x="60" y="46" font-family="monospace" font-size="11" fill="oklch(0.7 0.15 150)">Limite do Atrito (&mu;e&middot;N)</text>
+        <rect x="60" y="50" width="520" height="12" fill="oklch(0.22 0.02 260)"/>
+        <rect id="vivoBarLim" x="60" y="50" width="10" height="12" fill="oklch(0.7 0.15 150)"/>
+        <path id="vivoRampa" fill="oklch(0.28 0.03 260)" stroke="oklch(0.6 0.02 260)" stroke-width="2"/>
+        <path id="vivoAngulo" fill="none" stroke="oklch(0.85 0.18 95)" stroke-width="1.5"/>
+        <text id="vivoAnguloTxt" font-family="monospace" font-size="12" fill="oklch(0.85 0.18 95)">20&deg;</text>
+        <g id="vivoBloco"><rect x="-32" y="-34" width="64" height="34" fill="oklch(0.55 0.1 45)" stroke="oklch(0.85 0.05 45)" stroke-width="2"/><text x="0" y="-12" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">50 kg</text></g>
+      </svg>
+    </div>
+    <div class="vivo-controles">
+      <label for="vivoSlider">&Acirc;ngulo da correia</label>
+      <input type="range" id="vivoSlider" min="0" max="45" value="10" step="1" aria-label="Ângulo da correia em graus">
+      <span class="vivo-val" style="padding:6px 10px"><span class="rotulo">&theta;</span><span class="numero" id="vivoAng">10&deg;</span></span>
+    </div>
+    <div class="vivo-leitura">
+      <div class="vivo-val"><span class="rotulo">Normal (P&middot;cos &theta;)</span><span class="numero" id="vivoN">483 N</span></div>
+      <div class="vivo-val destaque"><span class="rotulo">Atrito necess&aacute;rio</span><span class="numero" id="vivoNec">85 N</span></div>
+      <div class="vivo-val"><span class="rotulo">Limite (0,60&middot;N)</span><span class="numero" id="vivoLim">290 N</span></div>
+    </div>
+    <div class="vivo-msg" id="vivoMsg">Mova o controle at&eacute; achar o &acirc;ngulo em que o Atrito necess&aacute;rio passa o limite.</div>
+  </div>
+
+  <!-- ============ VF ============ -->
+  <div class="secao-titulo">Verdadeiro ou falso &mdash; um por t&oacute;pico</div>
+  <div class="secao-instrucao">Marque <strong>V</strong> ou <strong>F</strong> e clique em Conferir. Errou? Leia a justificativa, toque de novo e refa&ccedil;a.</div>
+
+  <div class="vf-list" id="vfList"></div>
+
+  <div class="acoes">
+    <button class="btn btn-conferir" id="btnConferir">Conferir</button>
+    <button class="btn btn-limpar" id="btnLimpar">Recome&ccedil;ar</button>
+    <button class="btn btn-print" onclick="window.print()">Imprimir painel</button>
+    <div class="placar" id="placar">&mdash;<span class="placar-nota">sem nota &middot; refa&ccedil;a &agrave; vontade</span></div>
+  </div>
+
+</div>
+
+<div class="encerramento">
+  <div class="fecho-frase">Terminamos por aqui, um abra&ccedil;o, e at&eacute; o pr&oacute;ximo encontro.</div>
+  <div class="fecho-acao">Feche a P&oacute;s-Aula com a <strong>Tarefa Complementar (TC)</strong>, at&eacute; tr&ecirc;s dias depois da aula.</div>
+  <div class="fecho-nidec"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>Trilhas de Aprendizagem em F&iacute;sica &eacute; uma metodologia que faz parte de um esfor&ccedil;o do NIDEC+CODAFIS em inovar no ensino de f&iacute;sica aplicada ao ensino t&eacute;cnico em Minera&ccedil;&atilde;o.</div>
+</div>
+<div class="footer-line">
+  IFMG &mdash; Campus Ouro Preto &middot; FC1 &middot; T11 &middot; J. Azevedo &amp; F. Beato &middot; 2026
+</div>
+
+<script>
+'use strict';
+var STORAGE_KEY = 'ifmg_fc1_t11_ig_v4';
+
+/* ---------- dados ---------- */
+var EQUACOES = [
+  { id: 'e4', html: 'Atrito &mdash; agente: <strong>lona</strong> &middot; receptor: <strong>bloco</strong>', topico: 4 },
+  { id: 'e2', html: 'Empuxo &mdash; agente: <strong>&aacute;gua</strong> &middot; receptor: <strong>boia</strong>', topico: 2 },
+  { id: 'e5', html: 'Aerodin&acirc;mica &mdash; agente: <strong>ar</strong> &middot; receptor: <strong>pipa</strong>', topico: 5 },
+  { id: 'e1', html: 'Peteca na m&atilde;o &mdash; agente: <strong>peteca</strong> &middot; receptor: <strong>m&atilde;o</strong>', topico: 1 },
+  { id: 'e3', html: 'Tra&ccedil;&atilde;o &mdash; agente: <strong>cabo</strong> &middot; receptor: <strong>ca&ccedil;amba</strong>', topico: 3 },
+];
+var VF = [
+  { t: 1, texto: 'Quando a mão golpeia a peteca, a mão é agente de uma força na peteca e, ao mesmo tempo, receptora de uma força que a peteca exerce nela.', resp: true,
+    just: 'VERDADEIRA. A força é interação: são duas forças, uma em cada corpo, com agente e receptor trocados. Nunca se anulam, porque atuam em corpos diferentes (Tópico 1).' },
+  { t: 2, texto: 'O Empuxo que a água exerce na boia é a reação do Peso da boia.', resp: false,
+    just: 'FALSA. O agente do Empuxo é a água e o receptor é a boia. A reação do Peso da boia é a força que a boia exerce na Terra. Empuxo e Peso agem no mesmo corpo e são forças de agentes diferentes (Tópico 2).' },
+  { t: 3, texto: 'Uma caçamba parada, pendurada num cabo ideal, recebe do cabo uma Tração de mesmo valor que o seu Peso (T = P).', resp: true,
+    just: 'VERDADEIRA. Parada, a resultante é nula: a Tração, para cima, equilibra o Peso, para baixo. Tração é a força do cabo na caçamba, em newtons; tensão seria força por área (Tópico 3).' },
+  { t: 4, texto: 'Num bloco parado numa correia inclinada, o Atrito aponta para baixo da rampa, a favor do deslizamento.', resp: false,
+    just: 'FALSA. O Atrito é paralelo à superfície e se opõe à tendência de deslizar: aponta para cima da rampa, contra o escorregamento. Ele vale P·sen θ, que no bloco de 50 kg a 20° dá 168 N (Tópico 4).' },
+  { t: 5, texto: 'Numa pipa, contam-se três forças aerodinâmicas distintas: a Aerodinâmica, o Arrasto e a Sustentação.', resp: false,
+    just: 'FALSA. Arrasto e Sustentação são componentes da Aerodinâmica, não forças a mais. Contar as três é contar a mesma força duas vezes. Na pipa: Aerodinâmica de 5,0 N = Sustentação de 3,0 N + Arrasto de 4,0 N (Tópico 5).' },
+];
+
+/* ---------- estado ---------- */
+var estado = { slots: {}, vf: {} };
+try { var s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); if (s.slots) estado = s; } catch (e) {}
+function salvar() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch (e) {} }
+
+/* ---------- fichas de equacao ---------- */
+var fichaAtiva = null;
+function eqPorId(id) { for (var i = 0; i < EQUACOES.length; i++) if (EQUACOES[i].id === id) return EQUACOES[i]; return null; }
+
+function renderFichas() {
+  var box = document.getElementById('fichas');
+  box.innerHTML = '';
+  var restantes = 0;
+  EQUACOES.forEach(function (eq) {
+    var usada = false;
+    for (var k in estado.slots) if (estado.slots[k] === eq.id) usada = true;
+    if (usada) return;
+    restantes++;
+    var b = document.createElement('button');
+    b.className = 'ficha' + (fichaAtiva === eq.id ? ' ativa' : '');
+    b.innerHTML = eq.html;
+    b.onclick = function () {
+      fichaAtiva = (fichaAtiva === eq.id) ? null : eq.id;
+      renderFichas(); marcarAlvos();
+    };
+    box.appendChild(b);
+  });
+  if (!restantes) {
+    var fim = document.createElement('span');
+    fim.className = 'fichas-vazio';
+    fim.textContent = 'Todas as fichas estão no painel — clique em Conferir.';
+    box.appendChild(fim);
+  }
+}
+function marcarAlvos() {
+  document.querySelectorAll('.tp-card').forEach(function (c) {
+    c.classList.toggle('alvo', !!fichaAtiva);
+    c.classList.remove('alvo-ativo');
+  });
+}
+function renderSlots() {
+  document.querySelectorAll('.tp-eq-slot').forEach(function (slot) {
+    var n = slot.getAttribute('data-slot');
+    var eqId = estado.slots[n];
+    slot.classList.remove('preenchido', 'certo', 'errado');
+    if (eqId) {
+      slot.innerHTML = eqPorId(eqId).html;
+      slot.classList.add('preenchido');
+    } else {
+      slot.textContent = 'toque para colocar a ficha';
+    }
+  });
+}
+document.querySelectorAll('.tp-card').forEach(function (card) {
+  card.addEventListener('click', function () {
+    var n = card.getAttribute('data-topico');
+    if (fichaAtiva) {
+      estado.slots[n] = fichaAtiva;
+      fichaAtiva = null;
+      salvar(); renderFichas(); renderSlots(); marcarAlvos();
+    } else if (estado.slots[n]) {
+      delete estado.slots[n];           /* devolve a ficha */
+      salvar(); renderFichas(); renderSlots();
+    }
+  });
+});
+
+/* ---------- VF ---------- */
+function renderVF() {
+  var list = document.getElementById('vfList');
+  list.innerHTML = '';
+  VF.forEach(function (q, i) {
+    var item = document.createElement('div');
+    item.className = 'vf-item';
+    item.setAttribute('data-vf', i);
+    var sel = estado.vf[i];
+    item.innerHTML =
+      '<div class="vf-toggles">' +
+        '<button class="vf-btn' + (sel === true ? ' selected' : '') + '" data-val="V" aria-label="Verdadeiro">V</button>' +
+        '<button class="vf-btn' + (sel === false ? ' selected' : '') + '" data-val="F" aria-label="Falso">F</button>' +
+      '</div>' +
+      '<div class="vf-texto">' + q.texto + '<div class="vf-just">' + q.just + '</div></div>';
+    item.querySelectorAll('.vf-btn').forEach(function (b) {
+      b.onclick = function () {
+        estado.vf[i] = (b.getAttribute('data-val') === 'V');
+        item.classList.remove('correct', 'incorrect');
+        salvar(); renderVF();
+      };
+    });
+    list.appendChild(item);
+  });
+}
+
+/* ---------- conferir ---------- */
+document.getElementById('btnConferir').onclick = function () {
+  var acertos = 0, total = EQUACOES.length + VF.length;
+  document.querySelectorAll('.tp-eq-slot').forEach(function (slot) {
+    var n = parseInt(slot.getAttribute('data-slot'), 10);
+    var eqId = estado.slots[n];
+    slot.classList.remove('certo', 'errado');
+    if (!eqId) return;
+    var ok = eqPorId(eqId).topico === n;
+    slot.classList.add(ok ? 'certo' : 'errado');
+    if (ok) acertos++; else { delete estado.slots[n]; }   /* errada volta para as fichas */
+  });
+  document.querySelectorAll('.vf-item').forEach(function (item) {
+    var i = parseInt(item.getAttribute('data-vf'), 10);
+    item.classList.remove('correct', 'incorrect');
+    if (!(i in estado.vf)) return;
+    var ok = estado.vf[i] === VF[i].resp;
+    item.classList.add(ok ? 'correct' : 'incorrect');
+    item.querySelectorAll('.vf-btn').forEach(function (b) {
+      b.classList.remove('correct', 'incorrect');
+      if (b.classList.contains('selected')) b.classList.add(ok ? 'correct' : 'incorrect');
+    });
+    if (ok) acertos++;
+  });
+  salvar();
+  setTimeout(function () { renderFichas(); renderSlots(); reaplicarConferencia(); }, 600);
+  document.getElementById('placar').innerHTML =
+    acertos + ' de ' + total + '<span class="placar-nota">sem nota &middot; refa&ccedil;a &agrave; vontade</span>';
+};
+function reaplicarConferencia() {
+  document.querySelectorAll('.tp-eq-slot').forEach(function (slot) {
+    var n = parseInt(slot.getAttribute('data-slot'), 10);
+    if (estado.slots[n] && eqPorId(estado.slots[n]).topico === n) slot.classList.add('certo');
+  });
+}
+document.getElementById('btnLimpar').onclick = function () {
+  estado = { slots: {}, vf: {} };
+  fichaAtiva = null;
+  salvar(); renderFichas(); renderSlots(); renderVF(); marcarAlvos();
+  document.getElementById('placar').innerHTML = '&mdash;<span class="placar-nota">sem nota &middot; refa&ccedil;a &agrave; vontade</span>';
+};
+
+/* ---------- grafico vivo ---------- */
+var P = 490, MUE = 0.60, TH_LIM = Math.atan(MUE) * 180 / Math.PI;   /* 30,96 graus */
+var BASE_Y = 310, X0 = 40, L = 330, BAR_X = 60, BAR_W = 520, F_MAX = 500;
+function n0(x) { return Math.round(x).toString(); }
+
+function atualizarVivo() {
+  var th = parseFloat(document.getElementById('vivoSlider').value);
+  var r = th * Math.PI / 180;
+  var N = P * Math.cos(r), nec = P * Math.sin(r), lim = MUE * N;
+  var x1 = X0 + L * Math.cos(r), y1 = BASE_Y - L * Math.sin(r);
+  document.getElementById('vivoRampa').setAttribute('d',
+    'M' + X0 + ',' + BASE_Y + ' L' + x1 + ',' + y1 + ' L' + x1 + ',' + BASE_Y + ' Z');
+  /* arco do angulo */
+  var ra = 54;
+  document.getElementById('vivoAngulo').setAttribute('d',
+    'M' + (X0 + ra) + ',' + BASE_Y + ' A' + ra + ',' + ra + ' 0 0 0 ' +
+    (X0 + ra * Math.cos(r)) + ',' + (BASE_Y - ra * Math.sin(r)));
+  var t = document.getElementById('vivoAnguloTxt');
+  t.setAttribute('x', X0 + ra + 8); t.setAttribute('y', BASE_Y - 8);
+  t.textContent = th + '\u00b0';
+  /* bloco sobre a lona, a 190 px do pe da rampa */
+  var d = 190, bx = X0 + d * Math.cos(r), by = BASE_Y - d * Math.sin(r);
+  document.getElementById('vivoBloco').setAttribute('transform',
+    'translate(' + bx + ',' + by + ') rotate(' + (-th) + ')');
+  document.getElementById('vivoBarNec').setAttribute('width', Math.max(2, nec / F_MAX * BAR_W));
+  document.getElementById('vivoBarLim').setAttribute('width', Math.max(2, lim / F_MAX * BAR_W));
+  document.getElementById('vivoAng').textContent = th + '\u00b0';
+  /* em 20 graus vale o arredondamento do TT (cos 20 = 0,940): 461 / 168 / 277 N */
+  var v20 = (th === 20);
+  document.getElementById('vivoN').textContent = (v20 ? 461 : n0(N)) + ' N';
+  document.getElementById('vivoNec').textContent = (v20 ? 168 : n0(nec)) + ' N';
+  document.getElementById('vivoLim').textContent = (v20 ? 277 : n0(lim)) + ' N';
+  var msg = document.getElementById('vivoMsg');
+  if (th === 20) {
+    msg.className = 'vivo-msg tangente';
+    msg.innerHTML = 'Em 20\u00b0 (o \u00e2ngulo do Problema 2): Atrito necess\u00e1rio 168 N < limite 277 N. O bloco n\u00e3o escorrega, e o Atrito usa s\u00f3 61% do dispon\u00edvel.';
+  } else if (Math.abs(th - TH_LIM) < 0.5) {
+    msg.className = 'vivo-msg tangente';
+    msg.innerHTML = 'No ângulo-limite (tg θ = 0,60, ou seja, ≈ 31°) o Atrito necessário e o limite quase se igualam. Acima disso o bloco escorrega, qualquer que seja a massa.';
+  } else if (nec > lim) {
+    msg.className = 'vivo-msg';
+    msg.innerHTML = 'O Atrito necess\u00e1rio (' + n0(nec) + ' N) passou o limite (' + n0(lim) + ' N): o bloco escorrega. O \u00e2ngulo-limite \u00e9 tg \u03b8 = 0,60, ou seja, \u2248 31\u00b0, para qualquer massa.';
+  } else {
+    msg.className = 'vivo-msg';
+    msg.innerHTML = 'O bloco est\u00e1 parado: Atrito necess\u00e1rio (' + n0(nec) + ' N) abaixo do limite (' + n0(lim) + ' N). Continue aumentando o \u00e2ngulo.';
+  }
+}
+document.getElementById('vivoSlider').addEventListener('input', atualizarVivo);
+document.getElementById('vivoSlider').addEventListener('change', atualizarVivo);
+
+/* ---------- boot ---------- */
+renderFichas(); renderSlots(); renderVF(); atualizarVivo();
+</script>
+<!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
+<style>
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle:hover { color: #C8A84B; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel.open { transform: translateX(0); }
+.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
+/* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
+.musica-toggle { top: 128px !important; }
+.ineditismo-toggle { top: 210px !important; }
+.toc-toggle { top: 330px !important; }
+.creditos-toggle { top: 418px !important; }
+.figuras-toggle, .figuras-sidebar { display: none !important; }
+/* Celular: a aba fica sobre o conteudo, porque em tela estreita o texto ocupa
+   a largura toda e o trilho e `position: fixed` na borda esquerda. Abrir uma
+   faixa no body empurra TUDO para a direita — vale para a aba Site e para o
+   trilho do TT (Musica/Ineditismo/Sumario/Creditos), todos em left: 0.
+   Com `box-sizing: border-box` (padrao nos OAs) nao cria rolagem lateral. */
+@media (max-width: 600px) {
+  body { padding-left: 30px; }
+  .aba-site-toggle { font-size: .6rem; padding: 6px 6px; }
+  .aba-site-painel { width: 86vw; }
+}
+@media print { .aba-site-toggle, .aba-site-painel { display: none !important; } }
+</style>
+<button class="aba-site-toggle" id="abaSiteToggle">Site</button>
+<aside class="aba-site-painel" id="abaSitePainel">
+  <h3>Site</h3>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/#t11">Ver todos os OAs da trilha</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/">Início do site</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fe1-oa/">Disciplina irmã: FE1 — Física Experimental 1</a>
+</aside>
+<script>
+(function () {
+  var t = document.getElementById('abaSiteToggle');
+  var p = document.getElementById('abaSitePainel');
+  var outras = '.metodo-sidebar,.musica-sidebar,.ineditismo-sidebar,.toc-sidebar,.projeto-sidebar,.creditos-sidebar,.figuras-sidebar';
+  t.addEventListener('click', function () {
+    p.classList.toggle('open');
+    document.querySelectorAll(outras).forEach(function (s) { s.classList.remove('open'); });
+  });
+  document.addEventListener('click', function (e) {
+    if (!p.contains(e.target) && e.target !== t) { p.classList.remove('open'); }
+  });
+})();
+</script>
+<!-- CONTADOR:INICIO -->
+<script src="../../contador-config.js"></script>
+<script src="../../acessos.js"></script>
+<!-- CONTADOR:FIM -->
+</body>
+</html>
