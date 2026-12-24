@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T12 · As 3 Leis do Movimento de Isaac Newton — Texto Temático v3</title>
+<style data-fc1-tema="fixo">
+/* ═══ DESIGN SYSTEM: BRUTALISMO CIENTIFICO ═══ */
+:root {
+  --azul: oklch(0.65 0.22 45);
+  --azul-claro: oklch(0.72 0.19 45);
+  --azul-bg: oklch(0.28 0.05 45);
+  --ouro: oklch(0.85 0.18 95);
+  --ouro-claro: oklch(0.25 0.04 95);
+  --verde: oklch(0.7 0.15 150);
+  --verde-claro: oklch(0.25 0.04 150);
+  --erro: oklch(0.6 0.22 25);
+  --cinza: oklch(0.55 0.02 260);
+  --cinza-claro: oklch(0.18 0.02 260);
+  --cinza-borda: oklch(0.38 0.02 260);
+  --texto: oklch(0.93 0 0);
+  --branco: oklch(0.93 0 0);
+  --superficie: oklch(0.24 0.02 260);
+  --fundo: oklch(0.12 0.02 260);
+  --input-bg: oklch(0.2 0.02 260);
+  --font: 'Courier New', Courier, monospace;
+  --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
+  --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
+  --fs-base: 1.15rem;
+}
+
+/* ═══ LIGHT THEME ═══ */
+[data-theme="light"] {
+  --azul: oklch(0.50 0.22 45);
+  --azul-claro: oklch(0.55 0.19 45);
+  --azul-bg: oklch(0.90 0.03 45);
+  --ouro: oklch(0.55 0.18 95);
+  --ouro-claro: oklch(0.90 0.04 95);
+  --verde: oklch(0.45 0.15 150);
+  --verde-claro: oklch(0.92 0.03 150);
+  --erro: oklch(0.50 0.22 25);
+  --cinza: oklch(0.50 0.02 260);
+  --cinza-claro: oklch(0.92 0.02 260);
+  --cinza-borda: oklch(0.75 0.02 260);
+  --texto: oklch(0.20 0 0);
+  --branco: oklch(0.20 0 0);
+  --superficie: oklch(0.95 0.01 260);
+  --fundo: oklch(0.98 0.005 260);
+  --input-bg: oklch(0.93 0.01 260);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.8;
+  min-height: 100vh;
+  padding-bottom: 40px;
+  border-radius: 0;
+}
+
+/* ═══ PROGRESS BAR ═══ */
+.progress-top { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 1000; background: oklch(0.2 0.02 260); }
+[data-theme="light"] .progress-top { background: oklch(0.88 0.02 260); }
+.progress-top .bar { height: 100%; background: var(--ouro); width: 0%; transition: width 0.1s; }
+
+/* ═══ TOOLBAR (font size + theme) ═══ */
+
+/* ═══ TOC SIDEBAR ═══ */
+
+
+/* ═══ HEADER ═══ */
+.header {
+  background: linear-gradient(180deg, oklch(0.14 0.03 45) 0%, var(--fundo) 100%);
+  padding: 48px 20px 24px; text-align: center;
+}
+[data-theme="light"] .header {
+  background: linear-gradient(180deg, oklch(0.95 0.02 45) 0%, var(--fundo) 100%);
+}
+.header-inner { max-width: 720px; margin: 0 auto; }
+.header h1 {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+  color: var(--branco); line-height: 1.3; margin-bottom: 10px;
+}
+.trilha-code {
+  font-family: var(--mono); font-weight: 700; font-size: 1.1rem;
+  color: var(--ouro); letter-spacing: 2px;
+}
+.badge {
+  display: inline-block; padding: 4px 14px; font-size: 0.75rem;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--ouro); border: 1px solid var(--ouro); margin-top: 4px;
+}
+.header-sub {
+  max-width: 720px; margin: 12px auto 0; font-size: 0.85rem;
+  color: var(--cinza); letter-spacing: 0.5px;
+}
+
+/* ═══ CONTENT ═══ */
+.conteudo { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+/* ═══ EPIGRAFE ═══ */
+.epigrafe {
+  padding: 40px 0; text-align: center;
+  border-bottom: 1px solid var(--cinza-borda); margin-bottom: 40px;
+}
+.epigrafe blockquote {
+  font-family: var(--serif); font-style: italic; font-size: 1.4rem;
+  line-height: 1.7; color: oklch(0.78 0 0); max-width: 520px; margin: 0 auto;
+}
+[data-theme="light"] .epigrafe blockquote { color: oklch(0.35 0 0); }
+.epigrafe .autor { font-size: 0.9rem; color: var(--verde); margin-top: 12px; font-style: normal; }
+.epigrafe .nota {
+  font-size: 0.8rem; color: var(--cinza); margin-top: 8px;
+  max-width: 480px; margin-left: auto; margin-right: auto;
+  font-style: normal;
+}
+
+/* ═══ ATO / TOPICO ═══ */
+.ato { margin-bottom: 48px; }
+.ato-titulo {
+  font-size: 1.2rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 3px; color: var(--ouro); padding: 16px 0;
+  border-top: 2px solid var(--ouro-claro); margin-bottom: 24px;
+}
+.ato-subtitulo {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+  font-style: italic; color: var(--branco); margin-bottom: 20px;
+}
+
+.topico { margin-bottom: 36px; }
+.topico-titulo {
+  font-size: 1.5rem; font-weight: 700; color: var(--verde);
+  margin-bottom: 16px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--verde-claro);
+}
+
+/* ═══ PARAGRAPHS ═══ */
+p {
+  font-family: var(--serif); font-size: var(--fs-base);
+  line-height: 1.85; margin-bottom: 16px; color: oklch(0.85 0 0);
+}
+[data-theme="light"] p { color: oklch(0.25 0 0); }
+p .termo { color: var(--ouro); font-weight: 600; }
+p .citacao { font-style: italic; color: var(--azul-claro); }
+p strong { color: var(--branco); }
+[data-theme="light"] p strong { color: oklch(0.15 0 0); }
+
+/* ═══ CONTEXT AXES (padrao FE-T04) ═══ */
+.eixo { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
+.eixo-label {
+  font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 4px; font-family: var(--font);
+}
+.eixo-tecnico .eixo-label { color: var(--ouro); }
+.eixo-historico .eixo-label { color: var(--verde); }
+.eixo-cotidiano .eixo-label { color: var(--azul); }
+.eixo p { font-size: 1.1rem; }
+
+/* ═══ EQUACAO ═══ */
+.equacao {
+  background: oklch(0.16 0.02 260); padding: 18px 22px; margin: 20px 0;
+  border: 1px solid var(--cinza-borda); text-align: center;
+}
+[data-theme="light"] .equacao {
+  background: oklch(0.96 0.01 260); border-color: oklch(0.80 0.02 260);
+}
+.equacao-label {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--ouro); margin-bottom: 10px;
+  text-align: left;
+}
+.equacao-formula {
+  font-family: var(--serif); font-size: 1.5rem; color: var(--branco);
+  margin-bottom: 12px; letter-spacing: 1px;
+}
+.equacao-tabela { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.equacao-tabela th {
+  padding: 6px 10px; text-align: left; font-size: 0.8rem;
+  font-weight: 600; color: var(--ouro); border-bottom: 1px solid var(--cinza-borda);
+  font-family: var(--font); text-transform: uppercase;
+}
+.equacao-tabela td {
+  padding: 6px 10px; font-size: 0.9rem; color: oklch(0.78 0 0);
+  border-bottom: 1px solid oklch(0.22 0.02 260); font-family: var(--font);
+}
+[data-theme="light"] .equacao-tabela td {
+  color: oklch(0.30 0 0); border-bottom-color: oklch(0.88 0.02 260);
+}
+.equacao-aplicacao {
+  background: oklch(0.14 0.02 260); padding: 12px 16px; margin-top: 12px;
+  text-align: left; font-size: 0.95rem; color: oklch(0.80 0 0);
+  border-left: 2px solid var(--ouro);
+}
+[data-theme="light"] .equacao-aplicacao {
+  background: oklch(0.94 0.01 260); color: oklch(0.25 0 0);
+}
+.equacao-aplicacao strong { color: var(--ouro); }
+
+/* ═══ QUADRO (TABLE) ═══ */
+.quadro { background: var(--superficie); padding: 14px 16px; margin: 20px 0; overflow-x: auto; }
+.quadro-titulo {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--ouro); margin-bottom: 10px;
+}
+.quadro table { width: 100%; border-collapse: collapse; font-size: 1.2rem; font-family: var(--font); }
+.quadro th {
+  padding: 8px 10px; text-align: left; font-weight: 600; color: var(--ouro);
+  border-bottom: 1px solid var(--cinza-borda); font-size: 0.85rem;
+}
+.quadro td {
+  padding: 8px 10px; border-bottom: 1px solid oklch(0.22 0.02 260);
+  color: oklch(0.82 0 0); vertical-align: top;
+}
+[data-theme="light"] .quadro td {
+  color: oklch(0.28 0 0); border-bottom-color: oklch(0.88 0.02 260);
+}
+
+/* ═══ FIGURES ═══ */
+.figura {
+  margin: 28px 0; text-align: center;
+}
+.figura-img {
+  width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto;
+  border: 1px solid var(--cinza-borda);
+}
+.figura-legenda {
+  font-family: var(--font); font-size: 1.0rem; color: var(--cinza);
+  margin-top: 8px; line-height: 1.5; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.figura-num {
+  font-weight: 700; color: var(--ouro); text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* ═══ COVER / CAPA (padrao FE-T04-TT-v5-digital) ═══ */
+.capa { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; background: linear-gradient(180deg, oklch(0.14 0.03 95) 0%, oklch(0.12 0.02 260) 100%); }
+[data-theme="light"] .capa { background: linear-gradient(180deg, oklch(0.93 0.03 95) 0%, var(--fundo) 100%); }
+.capa-disciplina { font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--ouro); margin-bottom: 6px; }
+.capa-curso { font-size: 1.8rem; letter-spacing: 1.5px; color: var(--cinza); margin-bottom: 24px; max-width: 680px; margin-left: auto; margin-right: auto; }
+.capa-img { max-width: 100%; margin: 0 auto 28px; border: 1px solid var(--cinza-borda); }
+.capa-img img { max-width: 100%; height: auto; display: block; }
+.capa-trilha { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--verde); margin-bottom: 8px; }
+.capa-titulo { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; font-style: italic; line-height: 1.25; color: var(--branco); margin-bottom: 28px; max-width: 540px; }
+.capa-autores { font-size: 1rem; color: var(--cinza); }
+.capa-autores strong { color: var(--texto); }
+.capa-inst { font-size: 1.0rem; color: var(--cinza); margin-top: 20px; letter-spacing: .5px; line-height: 1.5; max-width: 720px; margin-left: auto; margin-right: auto; }
+.capa-scroll { margin-top: 40px; font-size: .75rem; color: var(--cinza); animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.audio-hint { max-width: 720px; margin: -40px auto 40px; padding: 6px 0; text-align: center; font-size: .88rem; line-height: 1.5; color: var(--cinza); cursor: pointer; }
+.audio-hint strong { color: var(--ouro); }
+.audio-hint:hover { color: var(--texto); }
+[data-theme="light"] .audio-hint { background: oklch(0.94 0.03 95); color: oklch(0.30 0 0); }
+
+/* ═══ CREDITOS / CIP SIDEBAR ═══ */
+
+/* ═══ MUSICA TOGGLE + SIDEBAR ═══ */
+
+/* ═══ INEDITISMO TOGGLE + SIDEBAR ═══ */
+
+/* ═══ FIGURAS TOGGLE + SIDEBAR ═══ */
+
+.creditos-titulo, .cip-titulo {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
+  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
+}
+.creditos-instituicao {
+  font-weight: 700; font-size: 0.9rem; color: var(--branco);
+  margin-bottom: 12px;
+}
+.creditos-cargo {
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--cinza); margin-top: 10px; margin-bottom: 2px;
+}
+.creditos-nome { margin-bottom: 0; }
+.creditos-subtitulo {
+  font-weight: 700; font-size: 0.85rem; color: var(--ouro);
+  margin-top: 20px; margin-bottom: 8px;
+}
+.creditos-bio { margin-bottom: 8px; }
+.cip-section { margin-top: 24px; border-top: 1px solid var(--cinza-borda); padding-top: 16px; }
+.cip-bloco {
+  background: oklch(0.15 0.01 260); border: 1px solid var(--cinza-borda);
+  padding: 12px 14px; font-family: var(--mono); font-size: 0.7rem;
+  line-height: 1.5; white-space: pre-wrap; color: oklch(0.75 0 0);
+}
+[data-theme="light"] .cip-bloco {
+  background: oklch(0.94 0.01 260); color: oklch(0.30 0 0);
+}
+
+/* ═══ EXPLORE BOX ═══ */
+.explore {
+  background: oklch(0.16 0.03 150); padding: 20px 24px; margin: 24px 0;
+  border: 1px solid oklch(0.28 0.06 150);
+}
+[data-theme="light"] .explore {
+  background: oklch(0.95 0.03 150); border-color: oklch(0.75 0.06 150);
+}
+.explore-titulo {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--verde); margin-bottom: 10px;
+  font-family: var(--font);
+}
+.explore p { font-size: 1.05rem; }
+.explore a { color: var(--verde); }
+
+/* ═══ DESTAQUE ═══ */
+.destaque {
+  background: oklch(0.16 0.04 45); padding: 14px 20px; margin: 16px 0;
+  font-family: var(--serif); font-size: 1.2rem; font-style: italic;
+  color: var(--azul-claro); border-left: 3px solid var(--azul);
+}
+[data-theme="light"] .destaque {
+  background: oklch(0.95 0.03 45); color: oklch(0.40 0.15 45);
+}
+
+/* ═══ BLOCKQUOTE ═══ */
+blockquote {
+  font-family: var(--serif); font-style: italic; padding: 12px 20px;
+  margin: 16px 0; border-left: 3px solid var(--cinza-borda);
+  color: oklch(0.78 0 0);
+}
+[data-theme="light"] blockquote { color: oklch(0.35 0 0); }
+blockquote .bq-autor { font-size: 0.9rem; color: var(--ouro); font-style: normal; display: block; margin-top: 6px; }
+
+/* ═══ CIENCIA E ARTE ═══ */
+.ciencia-arte {
+  padding: 40px 0; border-top: 2px solid var(--ouro-claro); margin-top: 40px;
+}
+.ciencia-arte-titulo {
+  font-size: 1.5rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 3px; color: var(--ouro); margin-bottom: 24px;
+  text-align: center;
+}
+.ciencia-arte-obra {
+  font-size: 1.5rem; font-weight: 600; color: var(--branco);
+  text-align: center; margin-bottom: 20px;
+}
+.ciencia-arte blockquote {
+  font-family: var(--serif); font-style: italic; font-size: 1.5rem;
+  color: oklch(0.78 0 0); max-width: 500px; margin: 0 auto 12px;
+  text-align: center; border-left: none; padding: 0;
+}
+.ciencia-arte .ca-autor { font-size: 0.9rem; color: var(--ouro); text-align: center; }
+
+/* ═══ C5 PROTOCOL ═══ */
+.c5-box { background: var(--superficie); padding: 18px 22px; margin: 20px 0; }
+.c5-titulo {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--azul); margin-bottom: 12px;
+  font-family: var(--font);
+}
+.c5-tabela { width: 100%; border-collapse: collapse; }
+.c5-tabela th {
+  padding: 8px 10px; text-align: left; font-size: 0.8rem; font-weight: 700;
+  color: var(--ouro); border-bottom: 1px solid var(--cinza-borda);
+  font-family: var(--font); text-transform: uppercase;
+}
+.c5-tabela td {
+  padding: 8px 10px; border-bottom: 1px solid oklch(0.22 0.02 260);
+  color: oklch(0.82 0 0); vertical-align: top; font-size: 1.1rem;
+  font-family: var(--font);
+}
+[data-theme="light"] .c5-tabela td {
+  color: oklch(0.28 0 0); border-bottom-color: oklch(0.88 0.02 260);
+}
+.c5-tabela td:first-child {
+  font-family: var(--mono); font-weight: 700; color: var(--azul);
+  text-align: center; width: 40px;
+}
+
+/* ═══ ATIVIDADE INTERDISCIPLINAR ═══ */
+.atividade {
+  background: oklch(0.16 0.03 95); padding: 20px 24px; margin: 28px 0;
+  border-left: 3px solid var(--ouro);
+}
+[data-theme="light"] .atividade {
+  background: oklch(0.96 0.02 95);
+}
+.atividade-titulo {
+  font-size: 1rem; font-weight: 700; color: var(--ouro); margin-bottom: 10px;
+  font-family: var(--font);
+}
+.atividade p { font-size: 0.95rem; margin-bottom: 10px; }
+.atividade .conexao {
+  font-size: 0.82rem; font-style: italic; color: var(--cinza);
+  margin-top: 8px; border-top: 1px solid var(--cinza-borda); padding-top: 8px;
+}
+
+/* ═══ RCP (C5 SOLUTION) ═══ */
+.rcp {
+  margin-top: 14px; background: oklch(0.14 0.02 260); padding: 16px 20px;
+  border: 1px solid var(--cinza-borda);
+}
+[data-theme="light"] .rcp {
+  background: oklch(0.94 0.01 260);
+}
+.rcp summary {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--azul); cursor: pointer;
+  font-family: var(--font); padding: 4px 0;
+}
+.rcp summary:hover { color: var(--ouro); }
+.rcp-step {
+  margin: 8px 0; padding-left: 4px;
+}
+.rcp-step-label {
+  font-family: var(--font); font-size: 0.8rem; font-weight: 700;
+  color: var(--ouro); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.rcp-step-text {
+  font-family: var(--font); font-size: 0.9rem; color: oklch(0.78 0 0);
+  line-height: 1.6; margin-top: 2px;
+}
+[data-theme="light"] .rcp-step-text { color: oklch(0.30 0 0); }
+
+/* ═══ FOOTNOTE ═══ */
+.footnote {
+  font-family: var(--font); font-size: 0.85rem; color: var(--cinza);
+  line-height: 1.6; margin: 12px 0; padding: 10px 16px;
+  background: oklch(0.15 0.01 260); border-left: 2px solid var(--cinza-borda);
+}
+[data-theme="light"] .footnote {
+  background: oklch(0.94 0.01 260);
+}
+.footnote strong { color: oklch(0.75 0 0); }
+[data-theme="light"] .footnote strong { color: oklch(0.30 0 0); }
+
+/* ═══ REFS ═══ */
+.refs { padding: 32px 0; border-top: 1px solid var(--cinza-borda); margin-top: 32px; }
+.refs-titulo {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--cinza); margin-bottom: 12px;
+  font-family: var(--font);
+}
+.refs p {
+  font-family: var(--font); font-size: 1.2rem; color: var(--cinza);
+  margin-bottom: 6px; line-height: 1.6;
+}
+
+/* ═══ SEPARADOR ═══ */
+.separador { width: 60px; height: 1px; background: var(--cinza-borda); margin: 36px auto; }
+
+/* ═══ ENCERRAMENTO + FOOTER ═══ */
+.encerramento {
+  max-width: 720px; margin: 40px auto 0; padding: 24px 20px;
+  border-top: 2px solid var(--ouro-claro); text-align: center;
+}
+.fecho-frase {
+  font-family: var(--serif); font-size: 1.5rem; font-style: italic;
+  color: var(--verde); margin-bottom: 10px;
+}
+.footer-line {
+  text-align: center; padding: 20px 0 12px; font-size: 0.75rem;
+  color: var(--cinza); letter-spacing: 0.5px; font-family: var(--font);
+}
+
+/* ═══ CONEXOES TITULO OVERRIDE ═══ */
+#conexoes > .ato-titulo { font-size: 1.5rem; }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.4rem; }
+  .header { padding-left: 46px; padding-right: 46px; }
+  /* Gutter para as abas laterais: sem ele, as abas fixas da borda esquerda
+     cobrem o texto durante a rolagem em tela estreita. */
+  .conteudo { padding: 0 14px 0 46px; }
+  .ato-titulo { font-size: 1rem; letter-spacing: 2px; }
+  .topico-titulo { font-size: 1.2rem; }
+  .equacao-formula { font-size: 1.2rem; }
+  .atividade { padding: 14px 16px; }
+  .capa-disciplina { font-size: 1.2rem; }
+  .capa-curso { font-size: .85rem; }
+  .capa-trilha { font-size: .95rem; }
+  .capa-titulo { font-size: 2rem; }
+  .capa-img { max-width: 280px; margin: 0 auto; }
+  .audio-hint { margin-left: 32px; }
+}
+
+/* ═══ PRINT ═══ */
+@media print {
+  body { background: white !important; color: #1A1A1A !important; padding-bottom: 0 !important; }
+  .capa { min-height: auto !important; background: none !important; padding: 30px 20px !important; }
+  .header { background: none !important; }
+  .ato-titulo { color: #1F3864 !important; border-top-color: #CCC !important; }
+  .topico-titulo { color: #8B6914 !important; border-bottom-color: #DDD !important; }
+  p { color: #333 !important; }
+  .figura-img { border-color: #CCC !important; }
+  .figura-legenda { color: #333 !important; }
+}
+
+.capa-marca { margin-bottom: 18px; }
+.capa-marca .marca { width: 92px; height: 92px; }
+/* PADRAO-ABAS-CREDITOS (decisao do autor 2026-09-02): cargos dos Creditos na secundaria (verde), caixa normal. */
+.creditos-cargo { color: var(--verde); text-transform: none; }
+/* PADRAO-ABAS-MUSICA (decisao do autor 2026-09-02): album e artistas na cor primaria (ouro). */
+.fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
+.fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
+</style>
+<style>
+  input, button, select, textarea { font-family: inherit; }
+/* ABAS:CSS-INICIO */
+/* ==== ABAS LATERAIS (padrao dos TT digitais) ==== */
+.aba-toggle { position: fixed; left: 0; z-index: 998; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #999; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; }
+.aba-toggle:hover { color: #C8A84B; }
+#abaSiteT { top: 56px; }
+#abaMetodoT { top: 120px; }
+#abaMusicaT { top: 208px; }
+#abaEtapa1T { top: 296px; }
+#abaEtapa2T { top: 396px; }
+#abaEtapa3T { top: 496px; }
+#abaDocumentosT { top: 596px; }
+#abaCreditosT { top: 732px; }
+.aba-painel { position: fixed; top: 0; left: 0; z-index: 997; width: 380px; max-width: 88vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-painel.open { transform: translateX(0); }
+.aba-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 14px; }
+.aba-painel p { margin-bottom: 11px; }
+.aba-painel strong { color: #C8A84B; font-weight: normal; }
+.aba-painel em { color: #ddd; }
+.aba-painel a.aba-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
+.aba-painel a.aba-btn:hover { border-color: #C8A84B; color: #C8A84B; }
+.aba-painel .aba-nota { font-size: .8rem; color: #888; }
+.aba-painel ol { margin: 0 0 14px 0; padding-left: 22px; }
+.aba-painel ol li { margin-bottom: 7px; font-size: .88rem; }
+.aba-painel ul.apoio { list-style: none; margin: 0 0 14px 0; padding-left: 22px; border-left: 1px dashed #444; }
+.aba-painel ul.apoio li { margin-bottom: 7px; font-size: .88rem; }
+#abaMetodo b { color: #C8A84B; }
+#abaMusica b { color: #C8A84B; }
+.aba-painel .parada-t { font-family: 'Courier New', Courier, monospace; font-size: .82rem; letter-spacing: 1px; color: #4CAF7D; font-weight: 700; margin: 20px 0 6px; }
+.aba-painel .parada-n { font-size: 1.05rem; text-transform: uppercase; }
+.aba-painel .parada-q { text-transform: lowercase; }
+.aba-painel .parada-porque { color: #ddd; font-size: .88rem; margin-bottom: 11px; }
+.aba-painel .aba-sec { font-family: 'Courier New', Courier, monospace; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 20px 0 12px; }
+.aba-painel .aba-tags { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+.aba-painel .aba-tag { background: #C8A84B; color: #14120d; font-weight: 700; font-size: .72rem; padding: 4px 10px; text-transform: uppercase; letter-spacing: 1px; }
+.aba-painel b { color: #C8A84B; font-weight: 700; }
+.aba-painel .aba-cargo { font-family: 'Courier New', Courier, monospace; font-size: .8rem; font-weight: 700; letter-spacing: 1px; color: #4CAF7D; border-bottom: 1px solid #444; padding-bottom: 3px; margin: 14px 0 4px; }
+.aba-painel .aba-nome { margin-bottom: 0; color: #ddd; }
+.aba-painel .regra { border: 1px solid #C8A84B; padding: 12px 14px; margin: 14px 0 4px; font-size: .88rem; }
+.aba-painel .rcp-ramo { border-left: 3px solid #C8A84B; padding: 2px 0 2px 12px; margin: 0 0 14px; }
+.aba-painel .rcp-qual { border-left-color: #4CAF7D; }
+.aba-painel .rcp-t { font-family: 'Courier New', Courier, monospace; font-size: .82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #C8A84B; margin: 0 0 2px; }
+.aba-painel .rcp-qual .rcp-t { color: #4CAF7D; }
+.aba-painel .rcp-l { font-size: .82rem; color: #aaa; font-style: italic; margin: 0 0 8px; }
+.aba-painel .rcp-ramo ol { margin-bottom: 4px; }
+.aba-painel .rcp-c { font-size: .88rem; }
+.aba-painel .rcp-f { font-size: .88rem; color: #ddd; font-style: italic; }
+@media (max-width: 800px) {
+  /* gutter: as abas fixas nao cobrem o conteudo em tela estreita */
+  .wrap { padding-left: 46px; }
+  .aba-toggle { font-size: .6rem; padding: 6px 6px; }
+}
+/* painel Site no molde da Oficina IA (FC1, 2026-11-26) */
+#abaSite { font-size: 1rem; }
+#abaSite .site-end { font-family: 'Courier New', Courier, monospace; font-size: .95rem; color: #7FB2D6; background: #26272c; border-left: 3px solid #C8A84B; padding: 10px 12px; }
+#abaSite .site-end span { white-space: nowrap; }
+#abaSite .fis-intro { color: #e8e8e8; font-size: 1.05rem; }
+#abaSite .qr-box { display: flex; flex-direction: column; align-items: center; text-align: center; background: #26272c; padding: 16px 12px 10px; margin: 18px 0 14px; }
+#abaSite .qr-box img { width: 200px; height: 200px; max-width: 100%; background: white; padding: 8px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+#abaSite .qr-box p { color: #aaa; font-size: .9rem; margin: 10px 0 0; }
+#abaSite a.aba-btn { text-align: center; font-weight: 700; padding: 13px 14px; }
+#abaSite a.aba-btn.sug { background: #C8A84B; border-color: #C8A84B; color: #fff; }
+#abaSite a.aba-btn.sug:hover { background: #D4B65E; color: #fff; }
+  .aba-painel .etapa-tr { margin: 0 0 12px; }
+  .aba-painel .etapa-tr a.aba-btn { margin: 0; }
+  .aba-painel .etapa-tr .prep { display: block; padding: 11px 14px; border: 1px dashed #444; color: #9a9a9a; font-size: .88rem; }
+  .aba-painel .etapa-tr .prep em { display: block; font-size: .78rem; color: #7f7f7f; margin-top: 4px; font-style: normal; }
+/* ABAS:CSS-FIM */
+
+</style>
+<script data-fc1-tema="fixo">(function () {
+  var h = document.documentElement;
+  function ponte() { h.setAttribute("data-theme", h.getAttribute("data-tema") === "claro" ? "light" : "dark"); }
+  ponte();
+  new MutationObserver(ponte).observe(h, { attributes: true, attributeFilter: ["data-tema"] });
+})();</script>
+<style>
+body { font-variant-numeric: lining-nums; }
+.mat { white-space: nowrap; }
+.conteudo p a[target="_blank"]:not([style]) { color: var(--verde); font-weight: 600; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+  .quadro { padding: 12px 8px; }
+  .quadro table { font-size: 0.95rem; line-height: 1.45; }
+  .quadro th, .quadro td { padding: 7px 5px; overflow-wrap: break-word; }
+  .quadro table:has(th:nth-child(4)) { font-size: 0.82rem; }
+  .quadro table:has(th:nth-child(4)) th, .quadro table:has(th:nth-child(4)) td { padding: 6px 3px; }
+}
+</style>
+<!-- CELULAR:INICIO --><style>
+@media (max-width: 560px) {
+  table { table-layout: fixed; width: 100% !important; max-width: 100%; min-width: 0 !important; }
+  table col { width: auto !important; }
+  th, td { overflow-wrap: anywhere; hyphens: auto; min-width: 0 !important; white-space: normal;
+           padding-left: 5px; padding-right: 5px; }
+  .tabela-rolagem, .quadro { overflow-x: visible; }
+  p, li, a, span, dd, dt, h1, h2, h3, h4, figcaption, blockquote { overflow-wrap: anywhere; }
+  .fase, .fase-oas, .oa-item { flex-wrap: wrap; min-width: 0; }
+  .campo-resultado { flex-wrap: wrap; }
+  .campo-resultado > .rot { flex: 1 1 100%; min-width: 0; }
+}
+</style><!-- CELULAR:FIM -->
+<!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
+@media screen {
+:root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
+/* tema claro: o cinza de apoio das paginas fixas (#A69C82 invertido) fica em 3,8:1 no fundo claro */
+html[data-tema="claro"]:root { --texto-dim: #5E5644; --cinza: oklch(0.45 0.02 260); }
+/* cinza de apoio dos OAs (oklch .55) fica em 3,4:1 no fundo escuro. So onde a cabeca do tema
+   marcou data-tema: TT e AP tem tema proprio e ficam como estao. A folha leva data-fc1-tema="fixo"
+   para o motor do tema claro nao inverter estes valores. */
+html[data-tema="escuro"]:root { --cinza: oklch(0.72 0.02 260); }
+body, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *)) { font-family: var(--fc1-sans) !important; }
+body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::before, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::after { font-family: var(--fc1-sans) !important; }
+body :is(code, pre, kbd, samp, input[type="number"], .fc1-num, .badge, .selo, .contador, .contador *, #seloAcessos, .q-num, .figura-num, .fc1-acessos-num) { font-family: var(--fc1-mono) !important; }
+/* cartao de QR (_qr/) com largura fixa de 344 px passava 4 px da tela de 375 px */
+@media (max-width: 400px) { body .qr { max-width: 100%; box-sizing: border-box; } }
+
+body :is(p, li, dd, blockquote):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary)) {
+  font-size: 1.0625rem; line-height: 1.6; }
+body p:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { max-width: 72ch; }
+body .fc1-corrido { font-size: 1.0625rem !important; line-height: 1.6 !important; }
+body :is(h1, h2, h3):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { letter-spacing: normal; line-height: 1.25; }
+body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { font-weight: 700; }
+}
+</style><script>
+(function () {
+  var RE = /^[\s(±+\-−–]*\d[\d\s.,]*(\s*[±]\s*[\d.,]+)?\s*[)]?\s*([a-zA-Zµμ°%²³·\/]{1,8}\)?)?\s*$/;
+  var NAO = 'header, footer, nav, aside, figcaption, small, svg, table, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="legenda"], [class*="card"], [class*="header"], [class*="piazzi"], [class*="selo"], .badge, button, label, summary';
+  function marcar() {
+    var cs = document.querySelectorAll('td, th'), i, e, n, t;
+    for (i = 0; i < cs.length; i++) {
+      t = cs[i].textContent;
+      if (t && t.length < 40 && RE.test(t)) cs[i].classList.add('fc1-num');
+    }
+    if (!true) return;
+    var raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var todos = document.body.querySelectorAll('div, span, p, li, dd, blockquote');
+    for (i = 0; i < todos.length; i++) {
+      e = todos[i];
+      if (e.closest(NAO)) continue;
+      t = 0;
+      for (n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.textContent.trim().length;
+      if (t < 60) continue;
+      if (parseFloat(getComputedStyle(e).fontSize) / raiz < 1.06) e.classList.add('fc1-corrido');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcar);
+  else marcar();
+})();
+</script><!-- VISUAL:FIM -->
+</head>
+<body data-pagina="t12:tt">
+<!-- TOPO-FC1:INICIO -->
+<style data-fc1-tema="fixo">
+html[data-letra="g"] { font-size: 125%; }
+html[data-letra="gg"] { font-size: 137.5%; }
+.fc1-topo { position: fixed; top: 8px; right: 8px; z-index: 999; display: flex; gap: 6px; font-family: 'Courier New', Courier, monospace; }
+.fc1-topo .tb { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; margin: 0;
+  background: #1a1b1f; color: #4CAF7D; border: 1px solid #444; border-radius: 6px; cursor: pointer; text-decoration: none;
+  font: 700 18px/1 'Courier New', Courier, monospace; letter-spacing: 0; }
+.fc1-topo .tb:hover, .fc1-topo .tb.ativo { border-color: #C8A84B; background: #C8A84B; color: #fff; }
+.fc1-topo .tb:disabled { opacity: .4; cursor: default; background: #1a1b1f; color: #4CAF7D; border-color: #444; }
+.fc1-topo .tb svg { width: 20px; height: 20px; display: block; }
+.fc1-topo .tb .lua, html[data-tema="claro"] .fc1-topo .tb .sol { display: none; }
+html[data-tema="claro"] .fc1-topo .tb .lua { display: block; }
+.fc1-topo .tb.crono-btn { min-width: 38px; width: auto; padding: 0 8px; font-size: 15px; }
+.fc1-topo .fc1-caixa { position: relative; }
+.fc1-menu { position: absolute; top: 44px; right: 0; min-width: 250px; background: #1a1b1f; border: 1px solid #444;
+  border-top: 3px solid #C8A84B; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.fc1-menu[hidden] { display: none; }
+.fc1-menu a, .fc1-menu span { display: block; padding: 11px 16px; color: #e8e8e8; text-decoration: none; font-size: 15px; line-height: 1.4; }
+.fc1-menu a + a, .fc1-menu a + span, .fc1-menu span + a, .fc1-menu span + span { border-top: 1px solid #333; }
+.fc1-menu a:hover { background: #26272c; color: #4CAF7D; }
+.fc1-menu small { display: block; color: #9a9a9a; font-size: 12px; }
+.fc1-menu .off { color: #8a8a8a; cursor: default; }
+.fc1-menu .tit { color: #4CAF7D; font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding-bottom: 6px; }
+.fc1-estilo { position: fixed; top: 54px; right: 8px; z-index: 999; width: 400px; max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 66px); overflow-y: auto; background: #1a1b1f; color: #c4c4c4; border: 1px solid #444;
+  border-top: 3px solid #C8A84B; padding: 18px 20px 16px; font-size: 15px; line-height: 1.6; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.fc1-estilo[hidden] { display: none; }
+.fc1-estilo h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444;
+  padding: 0 30px 8px 0; margin: 0 0 14px; }
+.fc1-estilo .fechar { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: none; border: 1px solid #444;
+  color: #c4c4c4; font: 700 18px/1 'Courier New', Courier, monospace; cursor: pointer; }
+.fc1-estilo p { margin: 0 0 11px; max-width: none; }
+.fc1-estilo .est-lead { color: #e8e8e8; font-size: 16px; line-height: 1.5; }
+.fc1-estilo ul.dims { list-style: none; margin: 0 0 14px; padding: 0; }
+.fc1-estilo ul.dims li { background: #26272c; border-left: 3px solid #4CAF7D; padding: 9px 12px; margin: 0 0 8px; max-width: none; }
+.fc1-estilo ul.dims strong { display: block; color: #4CAF7D; font-weight: 700; }
+.fc1-estilo .est-ref { border-top: 1px solid #444; padding-top: 10px; margin-top: 14px; font-size: 12.5px; color: #9a9a9a; }
+.fc1-estilo a.est-btn { display: block; text-align: center; padding: 12px 14px; margin: 0 0 8px; border: 1px solid #C8A84B;
+  background: #C8A84B; color: #fff; font-weight: 700; text-decoration: none; line-height: 1.35; }
+.fc1-estilo a.est-btn small { display: block; font-weight: 400; font-size: 12.5px; opacity: .9; }
+.fc1-estilo a.est-btn-2 { background: #26272c; color: #4CAF7D; border-color: #4CAF7D; }
+.fc1-estilo a.est-btn:hover { filter: brightness(1.12); }
+html[data-tema="claro"] .fc1-topo .tb { background: #fff; color: #2E7A52; border-color: #c8c8c8; }
+html[data-tema="claro"] .fc1-topo .tb:hover, html[data-tema="claro"] .fc1-topo .tb.ativo { background: #7A5F12; border-color: #7A5F12; color: #fff; }
+html[data-tema="claro"] .fc1-topo .tb:disabled { background: #fff; color: #2E7A52; border-color: #c8c8c8; }
+html[data-tema="claro"] .fc1-menu, html[data-tema="claro"] .fc1-estilo { background: #fff; border-color: #d5d8dd; border-top-color: #7A5F12;
+  box-shadow: 0 10px 28px rgba(0,0,0,.18); color: #2a2a2a; }
+html[data-tema="claro"] .fc1-menu a, html[data-tema="claro"] .fc1-menu span { color: #1c1c1c; border-top-color: #e0e2e6; }
+html[data-tema="claro"] .fc1-menu a:hover { background: #eef2f7; color: #2E7A52; }
+html[data-tema="claro"] .fc1-menu small, html[data-tema="claro"] .fc1-menu .off { color: #6a6a6a; }
+html[data-tema="claro"] .fc1-menu .tit { color: #2E7A52; }
+html[data-tema="claro"] .fc1-estilo h3 { color: #7A5F12; border-bottom-color: #d5d8dd; }
+html[data-tema="claro"] .fc1-estilo .fechar { color: #2a2a2a; border-color: #c8c8c8; }
+html[data-tema="claro"] .fc1-estilo .est-lead { color: #1c1c1c; }
+html[data-tema="claro"] .fc1-estilo ul.dims li { background: #f3f5f7; border-left-color: #2E7A52; }
+html[data-tema="claro"] .fc1-estilo ul.dims strong { color: #2E7A52; }
+html[data-tema="claro"] .fc1-estilo .est-ref { border-top-color: #d5d8dd; color: #5f5f5f; }
+html[data-tema="claro"] .fc1-estilo a.est-btn { background: #7A5F12; border-color: #7A5F12; color: #fff; }
+html[data-tema="claro"] .fc1-estilo a.est-btn-2 { background: #fff; color: #2E7A52; border-color: #2E7A52; }
+/* as barras de navegacao fixas das paginas de documento descem para baixo dos icones */
+.doc-barra, .agr-barra { top: 54px !important; }
+.doc-barra:not(.vis) { transform: translateY(calc(-100% - 60px)) !important; }
+@media (max-width: 900px) { body { padding-top: 54px; } }
+@media (max-width: 420px) {
+  .fc1-topo { gap: 4px; right: 6px; }
+  .fc1-topo .tb { width: 34px; height: 34px; font-size: 16px; }
+  .fc1-topo .tb.crono-btn { min-width: 34px; width: auto; padding: 0 5px; font-size: 13px; }
+  .fc1-topo .tb svg { width: 18px; height: 18px; }
+  .fc1-menu { top: 40px; }
+}
+#fc1CronoMenu { right: auto; left: 0; }
+@media print { .fc1-topo, .fc1-estilo { display: none !important; } }
+.fc1-topo .tb:hover, .fc1-topo .tb.ativo { color: #14120D; }
+.fc1-estilo a.est-btn { color: #14120D; }
+html[data-tema="claro"] .fc1-topo .tb:hover, html[data-tema="claro"] .fc1-topo .tb.ativo, html[data-tema="claro"] .fc1-estilo a.est-btn { color: #fff; }
+.fc1-estilo a.est-btn-2 { color: #4CAF7D; }
+html[data-tema="claro"] .fc1-estilo a.est-btn-2 { color: #2E7A52; }
+body > header { padding-top: 54px !important; }
+#fc1AvaMenu { right: auto; left: 0; }
+footer a.fc1-voltar { display: inline-block; margin: 4px 0 16px; padding: 11px 20px; min-height: 44px; box-sizing: border-box; border: 2px solid #C8A84B; border-radius: 6px; background: #1a1b1f; color: #E8C96B; font: 700 1rem/1.3 'Courier New', Courier, monospace; letter-spacing: 0; text-decoration: none; }
+footer a.fc1-voltar:hover, footer a.fc1-voltar:focus-visible { background: #C8A84B; color: #14120D; }
+html[data-tema="claro"] footer a.fc1-voltar { background: #fff; color: #6B5414; border-color: #9A7B22; }
+html[data-tema="claro"] footer a.fc1-voltar:hover { background: #9A7B22; color: #fff; }
+</style>
+<div class="fc1-topo"><a class="tb" href="../../index.html" aria-label="Início" title="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a><div class="fc1-caixa"><button class="tb" id="fc1AvaBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fc1AvaMenu" aria-label="Fique ligado" title="Fique ligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg></button><nav class="fc1-menu" id="fc1AvaMenu" hidden><span class="tit">Fique ligado</span><a href="../../avisos/">Avisos<small>novidades, prazos e notas</small></a><a href="../../presenca/">Lista de Presença<small>durante a aula no Wi-Fi do IFMG</small></a><a href="../../sugestoes/">Dúvidas e Sugestões<small>texto ou áudio para a equipe</small></a><a href="../../nota/">Como a nota é formada<small>pontos de cada etapa · estudantes e familiares</small></a><a href="../../retorno/">Ficha de Retorno (FR)<small>o retorno da sua prova</small></a><a href="../../celular/">Problema no Site<small>problema de tela, funcionamento · print, texto ou áudio</small></a><a href="https://nidecop-jafb.github.io/painel-ecossistema/monitoria-v1.html?de=fc1" target="_blank" rel="noopener">Monitoria<small>registro das entregas</small></a><a href="../../correcao/">Professor(a)<small>correção de provas</small></a></nav></div><div class="fc1-caixa"><button class="tb" id="fc1CronoBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fc1CronoMenu" aria-label="Cronometrar" title="Cronometrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M12 2.5v3"/></svg></button><nav class="fc1-menu" id="fc1CronoMenu" hidden><span class="tit">Cronometrar uma sessão</span><a href="../../sessao/pre/">Pré-aula · T0A a T10<small>até 20 min</small></a><a href="../../sessao/aula/">Aula · T0A a T10<small>até 45 min</small></a><a href="../../sessao/pos/">Pós-aula · T0A a T10<small>até 20 min</small></a><a href="../../sessao/aula-livro/">Aula · da T11 em diante<small>até 100 min</small></a><a href="../../index.html#etapa3">Pré-aula e Pós-aula da T11 em diante<small>sessão de 30 min na página de cada trilha</small></a></nav></div><button class="tb" id="fc1LetraMenos" type="button" aria-label="Diminuir a letra" title="Diminuir a letra">A&minus;</button><button class="tb" id="fc1LetraMais" type="button" aria-label="Aumentar a letra" title="Aumentar a letra">A+</button><button class="tb" id="fc1TemaBtn" type="button" aria-label="Mudar o tema"><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button><a class="tb" href="../../instalar/" aria-label="Instalar" title="Instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7"/><path d="M9 11l3 3 3-3"/><path d="M10 18h4"/></svg></a><button class="tb" id="fc1EstiloBtn" type="button" aria-controls="fc1Estilo" aria-expanded="false" aria-label="Estilo de aprendizagem" title="Estilo de aprendizagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button></div>
+<aside class="fc1-estilo" id="fc1Estilo" hidden aria-label="Estilo de aprendizagem"><h3>Estilo de aprendizagem</h3><button class="fechar" id="fc1EstiloFechar" type="button" aria-label="Fechar">&times;</button>
+  <p class="est-lead">Conhecer o seu estilo de aprendizagem é descobrir como você prefere receber, processar e organizar o
+  que aprende — na aula e na hora de estudar em casa. O Índice de Estilos de Aprendizagem de Felder e Soloman olha
+  para quatro dimensões, cada uma com dois polos:</p>
+  <ul class="dims">
+    <li><strong>Ativo ou Reflexivo</strong>Aprender resolvendo e discutindo com os colegas, ou pensando sozinho antes de responder.</li>
+    <li><strong>Sensorial ou Intuitivo</strong>Partir de exemplos concretos — a correia, a britagem, o dia a dia —, ou da ideia geral e do modelo.</li>
+    <li><strong>Visual ou Verbal</strong>Lembrar melhor do gráfico, do esquema e da figura, ou do texto escrito e da explicação falada.</li>
+    <li><strong>Sequencial ou Global</strong>Seguir a trilha passo a passo, ou ver o assunto inteiro antes de entrar nos detalhes.</li>
+  </ul>
+  <p>Ninguém é um polo só: cada um pende para um lado, com mais ou menos força, e isso muda com a prática. Não existe
+  estilo melhor nem pior.</p>
+  <p>Vale duas vezes: saber o seu jeito ajuda a escolher como estudar a trilha, e lembrar que cada colega tem o dele
+  ajuda no estudo em grupo — um explica pelo desenho, outro pela conta, outro pela história.</p>
+  <p>Com esse retrato, você escolhe estratégias (e usos da IA) que combinam com o seu jeito e treina, de propósito, o polo que usa menos. Responda de novo em cada Etapa e veja como o seu perfil muda.</p>
+  <a class="est-btn" href="../../estilo/">Responder o questionário<small>20 perguntas · cerca de 5 min</small></a>
+  <p class="est-ref">FELDER, R. M.; SOLOMAN, B. A. <em>Index of Learning Styles Questionnaire</em>. Raleigh: North Carolina State University.</p>
+</aside>
+<script>(function () {
+  var h = document.documentElement, $ = function (id) { return document.getElementById(id); };
+  var menos = $('fc1LetraMenos'), mais = $('fc1LetraMais'), passos = ['', 'g', 'gg'];
+  function atual() { return Math.max(0, passos.indexOf(h.getAttribute('data-letra') || '')); }
+  function mostrar() { var i = atual(); menos.disabled = i === 0; mais.disabled = i === passos.length - 1; }
+  function letra(d) {
+    var i = Math.min(passos.length - 1, Math.max(0, atual() + d));
+    if (passos[i]) { h.setAttribute('data-letra', passos[i]); } else { h.removeAttribute('data-letra'); }
+    try { localStorage.setItem('fc1-letra', passos[i]); } catch (e) { /* sem localStorage */ }
+    mostrar(); window.dispatchEvent(new Event('resize'));
+  }
+  menos.addEventListener('click', function (e) { e.stopPropagation(); letra(-1); });
+  mais.addEventListener('click', function (e) { e.stopPropagation(); letra(1); });
+  mostrar();
+  var tb = $('fc1TemaBtn');
+  function rotulo() { var r = h.getAttribute('data-tema') === 'claro' ? 'Mudar para o modo escuro' : 'Mudar para o modo claro'; tb.setAttribute('aria-label', r); tb.title = r; }
+  tb.addEventListener('click', function (e) { e.stopPropagation(); if (window.fc1Tema) { window.fc1Tema(h.getAttribute('data-tema') === 'claro' ? 'escuro' : 'claro'); } rotulo(); });
+  rotulo();
+  var abertos = [['fc1CronoBtn', 'fc1CronoMenu'], ['fc1AvaBtn', 'fc1AvaMenu'], ['fc1EstiloBtn', 'fc1Estilo']];
+  function fechar(menos1) { abertos.forEach(function (p) { var b = $(p[0]), m = $(p[1]); if (b && m && p[0] !== menos1) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); b.classList.remove('ativo'); } }); }
+  abertos.forEach(function (p) {
+    var b = $(p[0]), m = $(p[1]);
+    if (!b || !m) { return; }
+    b.addEventListener('click', function (e) { e.stopPropagation(); var abre = m.hidden; fechar(p[0]); m.hidden = !abre; b.setAttribute('aria-expanded', abre ? 'true' : 'false'); b.classList.toggle('ativo', abre); });
+    m.addEventListener('click', function (e) { e.stopPropagation(); });
+  });
+  var x = $('fc1EstiloFechar'); if (x) { x.addEventListener('click', function () { fechar(''); }); }
+  document.addEventListener('click', function () { fechar(''); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fechar(''); } });
+})();</script>
+<!-- TOPO-FC1:FIM -->
+<!-- TT-NAVEGADOR-FC1 (tt_navegador_fc1.py) -->
+<!-- ABAS:INICIO -->
+<!-- ABAS:INICIO -->
+<!-- ABAS LATERAIS -->
+<button class="aba-toggle" id="abaSiteT">Site</button>
+<aside class="aba-painel" id="abaSite">
+  <h3>Site</h3>
+  <p>O endereço do site é</p>
+  <p class="site-end"><span>nidecop-jafb.github.io</span><wbr>/<span>fc1-oa</span></p>
+  <p class="fis-intro">Ele abre direto, sem senha nem cadastro. Nos OAs com envio, você se identifica só pelo RA.</p>
+  <div class="qr-box"><img src="../../_qr/fc1-oa-qr.png" alt="QR code que abre o site da Física Conceitual 1" width="200" height="200">
+    <p>Aponte a câmera do celular para o QR code para abrir o site.</p></div>
+  <p>Funciona no celular e no computador. Para instalar, toque no ícone <strong>Instalar</strong>, no topo.</p>
+  <a class="aba-btn" href="../../_qr/">QR do site e cartaz A3 · imprimir</a>
+  <a class="aba-btn" href="../../ineditismo/">Ineditismo · por que estas Trilhas são inéditas</a>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fe1-oa/">Disciplina irmã: FE1 — Física Experimental 1</a>
+  <a class="aba-btn" href="../../agradecimentos/">Agradecimentos · Física e Poesia</a>
+</aside>
+
+<button class="aba-toggle" id="abaMetodoT">Método</button>
+<aside class="aba-painel" id="abaMetodo">
+  <h3>Método de Estudo</h3>
+  <p>A ordem não é burocracia: ela segue como o cérebro aprende — preparação (pergunta antes da resposta), construção ativa (recuperar em vez de reler) e consolidação (revisão no mesmo dia e revisões espaçadas, com o sono fazendo a parte dele).</p>
+  <p class="parada-t"><span class="parada-n">Pré-Aula</span> · <span class="parada-q">em casa, antes da aula</span></p>
+  <p class="parada-porque">Preparar o cérebro para o que será discutido em sala: chegar à aula com pergunta na cabeça, não com a página em branco.</p>
+  <ol>
+    <li><b>Ponto de Partida (PP)</b> — vale nota · antes da aula · 10 min<br><span class="aba-nota">Responder antes de estudar cria erro produtivo: o cérebro marca a lacuna e passa a procurar a resposta. Testar antes de ensinar aumenta o que fica depois — e a curiosidade aberta aqui melhora a fixação do que vem a seguir.</span></li>
+    <li><b>Resumo em Áudio (MD)</b> — ouvir · 6 min (curto) ou 20 min (padrão)<br><span class="aba-nota">O áudio monta o esqueleto do assunto antes da leitura. Com o mapa geral pronto, a memória de trabalho gasta menos esforço para entender o texto — menos carga cognitiva, mais compreensão.</span></li>
+    <li><b>Texto Temático (TT)</b> — leitura · ~40 min<br><span class="aba-nota">Leitura profunda sobre um esquema já ativado: o detalhe novo gruda no que você acabou de ouvir. Ouvir e depois ler codifica o mesmo conteúdo por duas vias e deixa dois caminhos de recuperação.</span></li>
+    <li><b>Cartões Didáticos (CD)</b> — 25 cartões · revisão ativa<br><span class="aba-nota">Recuperação ativa: lembrar custa esforço, e é esse esforço que fixa. Reler dá a sensação de saber; tentar lembrar produz memória de verdade.</span></li>
+    <li><b>Infográfico (IG)</b> — painel visual · sem nota<br><span class="aba-nota">Organiza em imagem o que foi lido em palavras: codificação dupla (verbal e visual) e visão do todo. O cérebro guarda muito melhor o que está estruturado do que o que está solto.</span></li>
+    <li><b>Testinho (TN)</b> — vale nota · antes da aula · 10 min<br><span class="aba-nota">Fecha a Pré-Aula medindo o que ficou, com correção na hora. Erro corrigido na véspera vira aprendizagem; erro descoberto na prova, não.</span></li>
+  </ol>
+  <p class="parada-t"><span class="parada-n">Aula</span> · <span class="parada-q">no encontro presencial, com o professor</span></p>
+  <p class="parada-porque">Construir o conhecimento junto: é aqui que o professor sustenta o raciocínio no ponto em que você ainda não anda sozinho.</p>
+  <ol>
+    <li><b>Folha de Atividades (FA)</b> — impressa · escrever à mão e entregar na monitoria de Física — Pavilhão de Física<br><span class="aba-nota">Escrever à mão obriga a traduzir com as próprias palavras em vez de copiar: o que a gente gera fica mais do que o que a gente transcreve.</span></li>
+    <li><b>Apresentação da Aula (AP)</b> — slides da aula · rever depois<br><span class="aba-nota">Atenção conjunta e fio condutor. O professor é o andaime: sustenta o que você ainda não faz sozinho — e o andaime sai quando a estrutura para em pé.</span></li>
+    <li><b>Provinha (PR)</b> — vale nota · nos últimos minutos da aula<br><span class="aba-nota">Teste curto logo após a construção: consolida enquanto o traço ainda está fresco e mostra, ali mesmo, o que precisa voltar.</span></li>
+  </ol>
+  <p class="parada-t"><span class="parada-n">Pós-Aula</span> · <span class="parada-q">a partir do mesmo dia da aula</span></p>
+  <p class="parada-porque">Consolidar. A memória não se fixa no momento da aula, e sim depois — em boa parte durante o sono da noite em que ocorreu a aula.</p>
+  <ol>
+    <li><b>Tarefa Mínima (TM)</b> — vale nota · no mesmo dia da aula<br><span class="aba-nota">O que é revisto ANTES de dormir entra na fila de consolidação da noite. É o "aula dada, aula estudada hoje" de Piazzi — e a neurociência do sono explica por que funciona.</span></li>
+    <li><b>Tarefa Complementar (TC)</b> — até 3 dias após a aula<br><span class="aba-nota">Repetição espaçada: voltar quando a lembrança já começou a cair rende muito mais do que repetir tudo no mesmo dia. É a resposta direta à curva do esquecimento.</span></li>
+    <li><b>Trabalho (TR)</b> — vale nota · até 6 dias após a aula · peso 20%<br><span class="aba-nota">Segundo intervalo de espaçamento, agora com transferência: aplicar o conceito a um problema novo é o que transforma memória em competência.</span></li>
+  </ol>
+  <div class="aba-sec">Da Trilha 11 em diante</div>
+  <p>Da Trilha 11 em diante, cada trilha é um encontro sobre o livro <em>Física Identidade</em> (Bonjorno), a partir do Tema 06, Leis de Newton e força. A Pré-aula e a Pós-aula são uma sessão de estudo de 30 min cada, aberta no site, com o livro impresso e o caderno; no meio, a aula presencial de 100 min.</p>
+  <ol>
+    <li><b>Fase 1 · Aquecimento — até 10 min</b><br><span class="aba-nota">Responda no celular as 3 perguntas iniciais, abra o livro na página da sessão, ouça o Resumo em Áudio e refaça o exemplo resolvido.</span></li>
+    <li><b>Fase 2 · Estudo focado — até 15 min</b><br><span class="aba-nota">Resolva no caderno 3 questões do livro pelos 5 passos, cada uma com a resolução condensada. Travou? Grave a dúvida em áudio logo abaixo da questão.</span></li>
+    <li><b>Fase 3 · Atividade final — até 5 min</b><br><span class="aba-nota">Analise e refine: refaça a questão em que mais travou e use o prompt da página para a IA apontar o primeiro erro, sem dar a resposta. Na última sessão do tema, faça também a Folha de Atividades e entregue na monitoria.</span></li>
+  </ol>
+  <p class="parada-porque">Toque no cronômetro, no alto da página da sessão, e aperte “Começar o aquecimento”. Ele passa de uma fase para a outra sozinho, avisa quando falta 1 minuto e, aos 30, é hora da pausa.</p>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fc1-oa/_cartazes/FC1-cartaz-sessao-A3-v1.pdf" target="_blank" rel="noopener">Cartaz A3 da sessão de 30 min · Abrir o PDF (1 página)</a>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fc1-oa/_cartazes/FC1-qr-sessoes-A4-v2.pdf" target="_blank" rel="noopener">QR das 15 sessões · Abrir o PDF (1 página)</a>
+  <div class="aba-sec">Resolução Científica do Problema (RCP) — os 5 passos</div>
+  <div class="rcp-ramo rcp-quant">
+    <p class="rcp-t">Pensamento Quantitativo</p>
+    <p class="rcp-l">Problema com grandeza, equação e unidade.</p>
+    <ol>
+      <li><b>O que a questão quer?</b><br><span class="aba-nota">Reescrever o que a questão quer que eu responda</span></li>
+      <li><b>O que eu tenho?</b><br><span class="aba-nota">Separar dados: números, medidas e unidades</span></li>
+      <li><b>Qual é o desenho?</b><br><span class="aba-nota">Escolher estratégia ou estimar o resultado</span></li>
+      <li><b>Minha solução</b><br><span class="aba-nota">Equacionar, calcular e comparar com as alternativas</span></li>
+      <li><b>Confiro e respondo</b><br><span class="aba-nota">Conferir se o número faz sentido, comparar e marcar uma ou mais alternativas</span></li>
+    </ol>
+  </div>
+  <div class="rcp-ramo rcp-qual">
+    <p class="rcp-t">Pensamento Qualitativo</p>
+    <p class="rcp-l">Questão conceitual ou de leitura, sem conta.</p>
+    <ol>
+      <li><b>O que a questão quer?</b><br><span class="aba-nota">Reescrever o que a questão quer que eu interprete</span></li>
+      <li><b>O que eu tenho?</b><br><span class="aba-nota">Separar evidências do texto, da imagem e da fonte</span></li>
+      <li><b>Como eu separo as afirmações?</b><br><span class="aba-nota">Propor uma leitura com base nas evidências</span></li>
+      <li><b>Julgo uma por uma</b><br><span class="aba-nota">Confrontar cada alternativa com as evidências</span></li>
+      <li><b>Confiro e respondo</b><br><span class="aba-nota">Marcar e justificar em uma frase</span></li>
+    </ol>
+  </div>
+  <p class="rcp-c"><strong>A resolução condensada.</strong> É o caminho dos 5 passos em poucas linhas, do tamanho que cabe no tempo da Pré-Aula, Aula e Pós-Aula.</p>
+  <p class="rcp-f">Errar faz parte: cada erro anotado vira o degrau da próxima trilha.</p>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fc1-oa/_cartazes/FC1-cartaz-rcp-A3-v1.pdf" target="_blank" rel="noopener">Cartaz A3 da RCP · Abrir o PDF (1 página)</a>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fc1-oa/_cartazes/FC1-folha-rcp-A4-v1.pdf" target="_blank" rel="noopener">Folha A4 da RCP, frente e verso · Abrir o PDF (2 páginas)</a>
+  <div class="regra"><strong>Não pule nenhum objeto de aprendizagem. Se pulou, volte.</strong><br>Cada objeto de aprendizagem prepara o terreno do seguinte: sem o Ponto de Partida o texto não encontra pergunta; sem o texto a aula vira cópia; sem a Pós-Aula do mesmo dia o que foi construído se dissolve. Pular um objeto de aprendizagem não adianta a trilha — atrasa. Se você pulou, volte ao que ficou para trás e siga dali.</div>
+</aside>
+
+<button class="aba-toggle" id="abaMusicaT">Música</button>
+<aside class="aba-painel" id="abaMusica">
+  <h3>Música</h3>
+  <p style="color:#C8A84B;font-weight:700">&#9733; A desta trilha: Filarm&ocirc;nica de Minas Gerais &mdash; sele&ccedil;&atilde;o instrumental</p>
+  <p>orquestra sinf&ocirc;nica &middot; ouça em repetição enquanto lê.</p>
+  <a class="aba-btn" href="https://music.youtube.com/playlist?list=PLH9GvshumD2s" target="_blank" rel="noopener">YouTube Music</a>
+  <p>Por que estudar ouvindo? Miguel Nicolelis responde em <em>O Verdadeiro Criador de Tudo</em>: ciência e arte saem do mesmo lugar — o cérebro humano. E Pierluigi Piazzi, em <em>Aprendendo Inteligência</em>, acrescenta a parte prática: música sem letra não disputa com a leitura as áreas da linguagem. A palavra cantada rouba a palavra lida; a música instrumental sustenta, e some.</p>
+  <p>Daí a regra do projeto — <strong>uma trilha, uma música</strong>: <strong>ler, escrever e medir</strong> ouvindo música instrumental. A peça de cada trilha aparece na barra do topo dos OAs e na aba Música do Texto Temático.</p>
+  <div class="aba-tags"><span class="aba-tag">Ler</span><span class="aba-tag">Escrever</span><span class="aba-tag">Medir</span></div>
+  <div class="aba-sec">O acervo — as oito playlists</div>
+  <p><b>1 · Baden Powell</b> — nos Afro-sambas cabem a bossa, o candomblé e a harmonia de câmara. Somar mundos é o ofício de quem estuda Física: a bancada mede, o caderno deduz, a mina explica por que importa.</p>
+  <p><b>2 · Yamandu Costa</b> — improvisa porque conhece a estrutura até o último traste. Improviso não é sorte: é o nome da liberdade de quem estudou.</p>
+  <p><b>3 · Orquestra Ouro Preto</b> — no ano 2000, numa cidade de igrejas barrocas e de uma escola de minas, o professor Ronaldo R. B. Toffolo e o compositor e bandoneonista argentino Rufo Herrera decidiram que Ouro Preto merecia uma orquestra sua. Deu certo: hoje ela leva a música brasileira ao repertório de concerto — de <em>Ritmos Brasileiros</em> às óperas <em>Auto da Compadecida</em> e <em>Hilda Furacão</em> — e forma jovens músicos na Academia Jovem e no Núcleo de Apoio a Bandas.</p>
+  <p>É, literalmente, uma casa: dos filhos de Ronaldo, Rodrigo rege a orquestra, Rodolfo é o violino solo e as gêmeas Marina e Mara também estão nos violinos.</p>
+  <p>E é a casa desta escola. Ronaldo R. B. Toffolo foi aluno, professor e diretor-geral da Escola Técnica Federal de Ouro Preto — a instituição que hoje é o IFMG Campus Ouro Preto — e defende, hoje como então, a audição de música instrumental como hábito saudável. A orquestra da cidade nasceu, em boa parte, dentro de casa. Estudar Física com ela ao fundo é estudar ouvindo a própria escola.</p>
+  <p><b>4 · Filarmônica de Minas Gerais</b> — noventa músicos, um único referencial de tempo, erro na casa dos milissegundos: ordem de grandeza, sincronia, medida.</p>
+  <p><b>5 · J. S. Bach</b> — a fuga é a definição de sistema físico: muitas vozes, uma lei só.</p>
+  <p><b>6 · W. A. Mozart</b> — nada sobra, nada falta. Elegância é saber o que pode ser retirado sem quebrar o todo — no pentagrama e na montagem experimental.</p>
+  <p><b>7 · L. van Beethoven</b> — de quatro notas, uma sinfonia; de duas ou três letras, uma lei. Muda a escala; a lei, não. E a Nona, composta já na surdez, lembra: o modelo vem antes da medida.</p>
+  <p><b>8 · Marco Antônio Araújo</b> — violoncelista da Sinfônica de Minas e compositor que fez o barroco mineiro, a modinha e a seresta caberem no rock progressivo. A obra, interrompida aos 36 anos, ficou inacabada — e é isso que ela ensina: todo caderno fechado deixa uma pergunta aberta.</p>
+  <p class="aba-nota">Na FC1, as playlists 1 a 4 giram em ciclo pelas trilhas T01-T12; a partir da T13 entram Bach, Mozart e Beethoven. Marco Antônio Araújo completa o acervo de oito e ganha trilha própria na próxima edição.</p>
+  <div class="aba-sec">Ampliando o acervo — em preparação</div>
+  <p><b>Raphael Rabello</b> (Petrópolis, 1962 — Rio de Janeiro, 1995) — primeiro registro profissional aos treze anos; discípulo de Dino 7 Cordas e parceiro de Radamés Gnattali, levou o violão de sete cordas do acompanhamento ao centro do palco. Morreu aos 32 anos, deixando uma obra relevante e inacabada: cabe a quem ouve — e a quem estuda — continuá-la.</p>
+</aside>
+
+<button class="aba-toggle" id="abaEtapa1T">Etapa 1</button>
+<aside class="aba-painel" id="abaEtapa1">
+  <h3>Etapa 1 &middot; Introdução à Física Conceitual</h3>
+  <p>As trilhas desta Etapa, na ordem em que você vai fazê-las.</p>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t01">T01 &middot; Física, uma linguagem básica da ciência</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t02">T02 &middot; Sistema de Numeração de Base 12</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t03">T03 &middot; Sistema de Numeração de Base 10</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t04">T04 &middot; O SI e a Metrologia no Brasil</a></div>
+</aside>
+
+<button class="aba-toggle" id="abaEtapa2T">Etapa 2</button>
+<aside class="aba-painel" id="abaEtapa2">
+  <h3>Etapa 2 &middot; Cinemática</h3>
+  <p>As trilhas desta Etapa, na ordem em que você vai fazê-las.</p>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t07">T07 &middot; Referencial, Posição e Tempo</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t08">T08 &middot; Velocidade Média e Instantânea</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t09">T09 &middot; Aceleração Média e Instantânea</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t10">T10 &middot; O Movimento Uniforme (MU)</a></div>
+</aside>
+
+<button class="aba-toggle" id="abaEtapa3T">Etapa 3</button>
+<aside class="aba-painel" id="abaEtapa3">
+  <h3>Etapa 3 &middot; Dinâmica, Estática e Hidrostática</h3>
+  <p>As trilhas desta Etapa, na ordem em que você vai fazê-las.</p>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t11">T11 &middot; Principais forças da Mecânica Clássica</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t12" style="border-color:#C8A84B;color:#C8A84B">T12 &middot; As 3 Leis do Movimento de Isaac Newton</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t14">T13 &middot; Trabalho, Energia e Potência na Mecânica</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t16">T14 &middot; Hidrostática</a></div>
+</aside>
+<script>
+(function () {
+  [].slice.call(document.querySelectorAll('.etapa-tr a[href^="#"]')).forEach(function (a) {
+    a.addEventListener('click', function () {
+      var d = document.getElementById(a.getAttribute('href').slice(1));
+      if (d && d.tagName === 'DETAILS') { d.open = true; }
+      var p = a.closest('.aba-painel'); if (p) { p.classList.remove('open'); }
+    });
+  });
+})();
+</script>
+
+<button class="aba-toggle" id="abaDocumentosT">Documentos</button>
+<aside class="aba-painel" id="abaDocumentos">
+  <h3>Documentos</h3>
+  <p>Os documentos que regem o seu curso e a Física I — em HTML, para ler no celular, cada um com PDF e QR próprios. No fim, o projeto das Trilhas, escrito para professores e coordenação.</p>
+  <a class="aba-btn" href="../../documentos/ppc/">Projeto Pedagógico do Curso (PPC) · guia + PDF integral</a>
+  <a class="aba-btn" href="../../documentos/matriz/">Matriz Curricular · guia + PDF</a>
+  <a class="aba-btn" href="../../documentos/ementa/">Ementa · em vigor (PPC) e proposta</a>
+  <a class="aba-btn" href="../../documentos/plano/">Plano de Ensino · 2026 · proposta</a>
+  <a class="aba-btn" href="../../documentos/trilhas/">Etapas e Trilhas · as 3 Etapas e as 20 trilhas</a>
+  <a class="aba-btn" href="../../documentos/regulamento/">Regulamento de Ensino · resumo + PDF oficial</a>
+  <a class="aba-btn" href="https://ouropreto.ifmg.edu.br/ouropreto/ensino/legislacao-e-normas-de-ensino" target="_blank" rel="noopener">Legislação e Normas de Ensino · página oficial do IFMG</a>
+  <a class="aba-btn" href="../../projeto/">O projeto — versão executiva · 20 páginas</a>
+  <p class="aba-nota">A proposta de nova ementa e o Plano de Ensino seguem para a Coordenadoria da Área de Física (CODAFIS) e, em seguida, para a Coordenadoria da Área de Mineração (CODAMIN); até a aprovação, vale a ementa em vigor.</p>
+</aside>
+
+<button class="aba-toggle" id="abaCreditosT">Créditos</button>
+<aside class="aba-painel" id="abaCreditos">
+  <h3>Créditos</h3>
+  <p class="aba-cargo">Reitor</p>
+  <p class="aba-nome">Rafael Bastos Teixeira</p>
+  <p class="aba-cargo">Pró-Reitor de Ensino</p>
+  <p class="aba-nome">Mário Luiz Viana Alvarenga</p>
+  <p class="aba-cargo">Diretor-Geral do Campus Ouro Preto</p>
+  <p class="aba-nome">Reginato Fernandes dos Santos</p>
+  <p class="aba-cargo">Diretora de Ensino</p>
+  <p class="aba-nome">Talita Valadares</p>
+  <p class="aba-cargo">Coordenador do Curso Técnico em Mineração Integrado ao Ensino Médio</p>
+  <p class="aba-nome">Salatiel Assis Resende</p>
+  <p class="aba-cargo">Coordenador da Área de Física (CODAFIS)</p>
+  <p class="aba-nome">Lázaro Souza Lima</p>
+  <p class="aba-cargo">Autor da Trilha</p>
+  <p class="aba-nome">Julio Azevedo — Professor do Ensino Técnico e Tecnológico do Instituto Federal de Minas Gerais (IFMG), atuando na Área de Física do campus Ouro Preto desde 1985. Criador do Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) em 2016. Ex-aluno do Curso de Engenharia de Minas e do Curso de Física, ambos da Universidade Federal de Ouro Preto (UFOP).</p>
+  <p class="aba-cargo">Colaborador</p>
+  <p class="aba-nome">Felipe Beato — Professor, pesquisador, colaborador do Núcleo de Inovação e Desenvolvimento de Experimentos Científicos do IFMG campus Ouro Preto. Licenciado em Física, Mestre em Física dos Materiais.</p>
+  <p class="aba-cargo">Edição</p>
+  <p class="aba-nome">1.ª edição — Ouro Preto, 2026</p>
+  <p class="aba-cargo">Equipe</p>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/painel-ecossistema/acompanhamento/" target="_blank" rel="noopener">Acompanhamento (professor) · TE2 e TE2-2</a>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/painel-ecossistema/monitoria-v1.html" target="_blank" rel="noopener">Monitoria · registro das entregas</a>
+</aside>
+<!-- ABAS:FIM -->
+<!-- ABAS:FIM -->
+
+<!-- PROGRESS BAR -->
+<div class="progress-top"><div class="bar" id="progressBar"></div></div>
+
+
+<!-- ═══════════════════ CAPA ═══════════════════ -->
+<div class="capa" id="capa">
+  <div class="capa-marca"><svg class="marca" viewBox="0 0 120 120" role="img" aria-label="Símbolo das Trilhas de Aprendizagem">
+    <g fill="none" stroke="#C8A84B" stroke-width="3">
+      <ellipse cx="60" cy="58" rx="46" ry="18"/>
+      <ellipse cx="60" cy="58" rx="46" ry="18" transform="rotate(60 60 58)"/>
+      <ellipse cx="60" cy="58" rx="46" ry="18" transform="rotate(120 60 58)"/>
+    </g>
+    <g fill="#C8A84B">
+      <circle cx="53" cy="53" r="7"/>
+      <circle cx="67" cy="53" r="7"/>
+      <circle cx="60" cy="64" r="9"/>
+      <circle cx="60" cy="110" r="4"/>
+    </g>
+  </svg></div>
+  <div class="capa-disciplina">Física Aplicada à Mineração</div>
+  <div class="capa-curso">Física Conceitual 1 - Curso Técnico em Mineração Integrado ao Ensino Médio</div>
+  <div class="capa-img"><img src="../_imagens/_web/T12-IT-00-v3.jpg" alt="Imagem de abertura da trilha"></div>
+  <div class="capa-trilha">Trilha de Aprendizagem T12</div>
+  <div class="capa-titulo">As 3 Leis do Movimento de Isaac Newton</div>
+  <div class="capa-autores"><strong>Julio Azevedo</strong></div>
+  <div class="capa-inst">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FC1 &middot; T12 &middot; Primeira edição &middot; 2026</div>
+  <div class="capa-scroll">&#x25BC; role para ler</div>
+</div>
+
+<!-- AUDIO HINT -->
+<div class="audio-hint" id="audioHint" role="button" tabindex="0">&#9834; <em>Leia ouvindo</em> &mdash; clique aqui ou na aba <strong>MÚSICA</strong> e conheça a recomendação de Piazzi.</div>
+
+<div class="conteudo">
+
+<div class="epigrafe" id="epigrafe">
+  <blockquote>&ldquo;Tudo o que se move é necessariamente movido por algo.&rdquo;</blockquote>
+  <div class="autor">&mdash; Aristóteles (384&ndash;322 a.C.)<br><span style="font-size:0.8rem;"><em>Física</em>, livro VII, cap.&nbsp;1 (241b; tradução livre)</span></div>
+  <div class="epigrafe-img" style="margin:28px 0 0;"><img src="../_imagens/_web/T12-IT-EP-v3.jpg" alt="Desenho que ilustra a epígrafe" style="display:block;width:100%;height:auto;"></div>
+</div>
+
+<div class="ato" id="ato-i">
+  <div class="ato-titulo">Ato I &mdash; O Gancho</div>
+
+  <p>O ônibus da escola parou no alto do morro. Sofia, Pedro e Lucas puseram o capacete e o colete e foram os primeiros a chegar ao mirante. Lá embaixo se abria uma mina de ferro do Quadrilátero Ferrífero, em degraus de terra vermelha, como mostra a Figura&nbsp;1.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T12-IT-01-v3.jpg" alt="A chegada ao mirante. O trio observa o caminhão, a estrada em curva e o comboio de minério." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 1</span> &mdash; <strong>A chegada ao mirante.</strong> O trio observa o caminhão, a estrada em curva e o comboio de minério.</figcaption>
+  </figure>
+
+  <p>Um caminhão carregado descia a estrada. Antes da curva, ele começou a frear e levou muito tempo para ficar devagar.</p>
+  <p>&mdash; Quem freia um bicho desse tamanho? &mdash; perguntou Lucas. &mdash; O freio ou o chão?</p>
+  <p>Do outro lado da cava, um comboio de minério corria num trecho reto, sempre com a mesma velocidade.</p>
+  <p>&mdash; A locomotiva puxa o tempo todo &mdash; disse Sofia. &mdash; Se ela puxa, por que o comboio não vai cada vez mais rápido?</p>
+  <p>O caminhão entrou na curva. Pedro acompanhou com o dedo.</p>
+  <p>&mdash; E por que ele não segue reto? O que faz o caminhão virar?</p>
+  <p>O Prof. Julio, que vinha atrás com o resto da turma, ouviu as três perguntas e anotou cada uma num cartão.</p>
+  <p>&mdash; Um inglês respondeu às três em 1687, em latim, sem nunca ter visto um caminhão. E vocês já fizeram a experiência. No domingo, no Parque das Candeias, não estavam de skate?</p>
+  <p>Estavam. Sofia tinha empurrado Pedro e soltado, e o skate seguiu sozinho. Com o mesmo empurrão, Lucas, de mais massa, mal saiu do lugar. E, quando Pedro empurrou as costas de Sofia, os dois se afastaram.</p>
+  <p>&mdash; Então o skate e o caminhão obedecem à mesma regra? &mdash; perguntou Pedro.</p>
+  <p>&mdash; <strong>A três regras</strong> &mdash; respondeu o professor. &mdash; As mesmas que valem para o navio, para o avião e para o foguete. Guardem os cartões. Na volta, vocês é que respondem.</p>
+
+  <div class="separador"></div>
+  <div class="explore" id="explore">
+    <div class="explore-titulo">Explore este lugar &mdash; mina de ferro, Itabirito, MG</div>
+  <p>Procure uma mina a céu aberto perto de Itabirito, na vista de satélite, e siga uma estrada interna com o dedo.</p>
+  <p>Em que trechos o caminhão muda só a direção da velocidade? Em que trechos ele precisa frear?</p>
+    <p style="margin-top:14px;"><a href="https://www.google.com/maps/search/mina+de+ferro,+Itabirito,+MG" target="_blank" rel="noopener" style="display:inline-block;padding:8px 16px;background:var(--verde);color:oklch(0.10 0 0);font-weight:700;font-size:0.85rem;text-decoration:none;letter-spacing:0.5px;">Abrir no Google Maps</a></p>
+  </div>
+
+</div><!-- fim ato-i -->
+
+<div class="ato" id="ato-ii">
+  <div class="ato-titulo">Ato II &mdash; O Desenvolvimento</div>
+
+  <div class="topico" id="topico-1">
+    <div class="topico-titulo">Tópico 1 &mdash; Newton e o ponto de vista</div>
+
+  <p>Antes das leis, uma história. Em agosto de 1684, o astrônomo Edmond Halley foi a Cambridge fazer uma pergunta a Isaac Newton: que curva descreve um planeta atraído pelo Sol? Newton respondeu na hora: uma elipse. Já tinha feito a conta, mas não achou o papel. Prometeu refazê-la, e a promessa virou um livro &mdash; veja a Figura&nbsp;2.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T12-IT-02-v3.jpg" alt="O livro de 1687. Folha de rosto do Principia; ao lado, cena recriada de Newton e Halley." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 2</span> &mdash; <strong>O livro de 1687.</strong> Folha de rosto do Principia; ao lado, cena recriada de Newton e Halley.</figcaption>
+  </figure>
+
+  <p>O <em>Philosophiae Naturalis Principia Mathematica</em> saiu em Londres, em 1687. A Royal Society estava sem dinheiro, e Halley pagou a impressão. Logo no começo, Newton escreveu três <em>Axiomata, sive Leges Motus</em>: axiomas, ou leis do movimento.</p>
+
+    <div class="quadro">
+      <table>
+        <thead>
+          <tr><th><strong>Lei</strong></th><th><strong>Latim (<em>Principia</em>, 1687)</strong></th><th><strong>Tradução</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lex&nbsp;I</td><td><em>Corpus omne perseverare in statu suo quiescendi vel movendi uniformiter in directum, nisi quatenus a viribus impressis cogitur statum illum mutare.</em></td><td>Todo corpo persevera no seu estado de repouso ou de movimento uniforme em linha reta, a menos que forças nele exercidas o obriguem a mudar esse estado.</td></tr>
+          <tr><td>Lex&nbsp;II</td><td><em>Mutationem motus proportionalem esse vi motrici impressae, et fieri secundum lineam rectam qua vis illa imprimitur.</em></td><td>A mudança do movimento é proporcional à força motriz exercida e se dá na reta em que essa força é exercida.</td></tr>
+          <tr><td>Lex&nbsp;III</td><td><em>Actioni contrariam semper et aequalem esse reactionem.</em></td><td>A toda ação opõe-se sempre uma reação igual.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <p>&mdash; Não decorem o latim &mdash; disse o professor. &mdash; Guardem <em>perseverare</em>, <em>mutationem</em> e <em>reactionem</em>.</p>
+  <p>Onze anos depois do livro, em 1698, bandeirantes acharam ouro no córrego do Tripuí, onde nasceria Vila Rica. As leis de Newton chegaram a Ouro Preto mais tarde, com a Escola de Minas, em 1876. Hoje, cada caminhão, cabo e trilho de uma mina é projetado com elas.</p>
+  <p><strong>Quem observa?</strong> Um balão sobe. Para quem está no cesto, o colega ao lado está parado. Para quem ficou no chão, esse mesmo colega sobe. Os dois estão certos: o movimento depende do <strong>referencial</strong>, o corpo a partir do qual se observa.</p>
+  <p>As três leis valem para <strong>referenciais inerciais</strong>. No dia a dia, usamos o observador parado no chão. Quem está num veículo que arranca, freia ou faz curva está acelerado e precisa de outra descrição, que aparece no Tópico&nbsp;2.</p>
+  <p><strong>Que eixos usar?</strong> Escolhido o referencial, desenhamos dois eixos no corpo. O eixo x segue a direção e o sentido do movimento. O eixo y é perpendicular a ele, para cima. No balão e no foguete, que se movem na vertical, o eixo y continua na vertical.</p>
+  <p>Com o observador no chão e os eixos no lugar, toda cena deste texto segue o mesmo caminho: forças, componentes, resultante, ação e reação.</p>
+  <p><strong>No vídeo:</strong> o balão, o foguete e quem observa &mdash; <a href="https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v3" target="_blank" rel="noopener">Resumo em Vídeo&nbsp;3</a>.</p>
+
+  </div><!-- fim topico -->
+
+  <div class="topico" id="topico-2">
+    <div class="topico-titulo">Tópico 2 &mdash; Lex&nbsp;I: a Lei da Inércia</div>
+
+  <p>Sofia pegou o seu cartão: a locomotiva puxa, e a velocidade não aumenta. Um carro na estrada tem o mesmo mistério. O motorista mantém o pé no acelerador, e o velocímetro não sai do lugar.</p>
+  <p>Para resolver, desenhamos as forças que agem no carro &mdash; veja o Esquema&nbsp;1. Três corpos exercem força nele: a Terra, a pista e o ar.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T12-ESQ-01-v3.jpg" alt="O carro com velocidade constante" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 1</span> &mdash; <strong>O carro com velocidade constante.</strong> (a) Forças; (b) componentes; (c) resultante nula; (d) ação e reação.</figcaption>
+  </figure>
+
+    <div class="quadro">
+      <div class="quadro-titulo">Quadro 1 &mdash; O carro em linha reta</div>
+      <table>
+        <thead>
+          <tr><th><strong>Etapa</strong></th><th><strong>Análise</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Condição inicial</td><td>o carro já se move, com velocidade constante</td></tr>
+          <tr><td>Referencial e eixos</td><td>chão; x para a frente, y para cima</td></tr>
+          <tr><td>Forças (PETECA)</td><td>Peso (Terra), Compressão (pista), Aerodinâmica (ar)</td></tr>
+          <tr><td>Componentes (NASA)</td><td>Normal e Atrito; Sustentação e Arrasto</td></tr>
+          <tr><td>Equações</td><td>y: <span class="mat"><em>N</em> + <em>S</em> − <em>P</em> = 0</span>; x: <span class="mat"><em>A</em><sub>t</sub> − <em>A</em><sub>r</sub> = 0</span></td></tr>
+          <tr><td>Resultante</td><td>nula: movimento retilíneo uniforme (MRU), Lex&nbsp;I</td></tr>
+          <tr><td>Ação e reação</td><td>a pista exerce Compressão nos pneus (motores, <span class="mat"><span style="position:relative;display:inline-block;"><em>C</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>m</sub></span>; livres, <span class="mat"><span style="position:relative;display:inline-block;"><em>C</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>l</sub></span>); os pneus, na pista</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <p>O motor gira a roda motora, e o Atrito nela aponta para a frente. Na roda livre, ele é menor e aponta para trás. O Arrasto do ar aponta para trás, com a mesma intensidade do Atrito total. As duas componentes se equilibram.</p>
+  <p>A soma vetorial de todas as forças que agem num corpo é a <strong>resultante das forças</strong>, <span class="mat"><span style="position:relative;display:inline-block;"><em>R</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span></span>. Ela não é uma força a mais: é o resultado de uma conta, e nenhum corpo a exerce. Quando ela é nula, a velocidade não muda:</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><span style="position:relative;display:inline-block;"><em>R</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span> = <span style="position:relative;display:inline-block;">0<span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span> &hArr; <span style="position:relative;display:inline-block;"><em>a</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span> = <span style="position:relative;display:inline-block;">0<span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span> &hArr; <span style="position:relative;display:inline-block;"><em>v</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span> constante (repouso ou MRU)</div></div>
+
+  <p>A força não mantém o movimento; a resultante <strong>muda</strong> o movimento. O navio, o avião, o homem-jato e a nave da Figura&nbsp;3 contam a mesma história. A nave viaja longe de tudo, com o motor desligado, e segue em frente.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T12-IT-03-v3.jpg" alt="Quatro viagens, resultante nula. (a) Navio; (b) avião; (c) homem-jato; (d) nave: velocidade constante, resultante nula." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 3</span> &mdash; <strong>Quatro viagens, resultante nula.</strong> (a) Navio; (b) avião; (c) homem-jato; (d) nave: velocidade constante, resultante nula.</figcaption>
+  </figure>
+
+  <p>A tendência de um corpo a manter a sua velocidade chama-se <strong>inércia</strong>. A <strong>massa</strong> mede a inércia. No ônibus, ela aparece de três jeitos, vistos do chão:</p>
+  <p><strong>Arrancada:</strong> o passageiro em pé tende a ficar onde estava. É o ônibus que avança.</p>
+  <p><strong>Freada:</strong> ele tende a seguir com a velocidade que tinha. Por isso existe o cinto.</p>
+  <p><strong>Curva:</strong> ele tende a seguir em linha reta, pela tangente.</p>
+  <p>Quem está dentro do ônibus sente um empurrão para trás, para a frente ou para fora. Descreve isso com <strong>forças de inércia</strong>, que nenhum corpo exerce e que não têm par. As duas descrições são corretas, cada uma no seu referencial.</p>
+  <p>Na usina, a correia transportadora para de repente, e o minério solto sobre ela tende a seguir. A Folha de Atividades vai perguntar o que o faz parar.</p>
+  <p><strong>No vídeo:</strong> o carro e a nave &mdash; <a href="https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v1" target="_blank" rel="noopener">Resumo em Vídeo&nbsp;1</a> e <a href="https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v2" target="_blank" rel="noopener">Resumo em Vídeo&nbsp;2</a>.</p>
+
+  </div><!-- fim topico -->
+
+  <div class="topico" id="topico-3">
+    <div class="topico-titulo">Tópico 3 &mdash; Lex&nbsp;II: a Lei Fundamental da Dinâmica</div>
+
+  <p>Agora, o cartão de Lucas: quem freia o caminhão? Os freios prendem as rodas, mas fazem parte do próprio caminhão. Só um corpo de fora pode mudar a velocidade dele. No Esquema&nbsp;2, procure esse corpo.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T12-ESQ-02-v3.jpg" alt="O caminhão freando" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 2</span> &mdash; <strong>O caminhão freando.</strong> (a) Forças; (b) componentes; (c) resultante para trás; (d) ação e reação.</figcaption>
+  </figure>
+
+    <div class="quadro">
+      <div class="quadro-titulo">Quadro 2 &mdash; O caminhão carregado na freada</div>
+      <table>
+        <thead>
+          <tr><th><strong>Etapa</strong></th><th><strong>Análise</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Condição inicial</td><td>o caminhão já se move e começa a frear</td></tr>
+          <tr><td>Referencial e eixos</td><td>chão; x para a frente, y para cima</td></tr>
+          <tr><td>Forças (PETECA)</td><td>Peso (Terra), Compressão (pista); ar desprezado</td></tr>
+          <tr><td>Componentes (NASA)</td><td>Normal e Atrito, para trás em todas as rodas</td></tr>
+          <tr><td>Equações</td><td>y: <span class="mat"><em>N</em> − <em>P</em> = 0</span>; x: <span class="mat">−<em>A</em><sub>t</sub> = <em>m</em> &middot; <em>a</em></span></td></tr>
+          <tr><td>Resultante</td><td>intensidade <em>A</em><sub>t</sub>, horizontal, para trás: movimento retardado, Lex&nbsp;II</td></tr>
+          <tr><td>Ação e reação</td><td>a pista exerce Compressão nos pneus (dianteiros, <span class="mat"><span style="position:relative;display:inline-block;"><em>C</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>1</sub></span>; traseiros, <span class="mat"><span style="position:relative;display:inline-block;"><em>C</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>2</sub></span>); os pneus, na pista</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <p>Quem freia o caminhão é o chão. Sem Atrito, as rodas travariam, e ele deslizaria.</p>
+  <p>Newton escreveu a segunda lei em palavras. A forma matemática veio cerca de 60 anos depois, em 1750, com Leonhard Euler. Na linguagem de hoje:</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><span class="mat"><span style="position:relative;display:inline-block;"><em>R</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span> = <em>m</em> &middot; <span style="position:relative;display:inline-block;"><em>a</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span></span></div></div>
+
+  <p>A resultante produz na massa uma <strong>aceleração</strong> com a mesma direção e o mesmo sentido dela. Repare: o sentido é o da resultante, não o do movimento. O caminhão ainda anda para a frente, e a aceleração já aponta para trás.</p>
+  <p>A Figura&nbsp;4 mostra os dois casos. No primeiro passo e na moto que arranca, a resultante tem o sentido do movimento, e a velocidade aumenta. Na freada e no balão que desce freando, ela é contrária, e a velocidade diminui.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T12-IT-04-v3.jpg" alt="A resultante muda a velocidade. (a) Primeiro passo; (b) freada; (c) moto arrancando; (d) balão que desce e freia." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 4</span> &mdash; <strong>A resultante muda a velocidade.</strong> (a) Primeiro passo; (b) freada; (c) moto arrancando; (d) balão que desce e freia.</figcaption>
+  </figure>
+
+  <p>A lei também define a unidade de força. Um <strong>newton</strong> é a resultante que dá a 1&nbsp;kg uma aceleração de 1&nbsp;m/s<sup>2</sup>:</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula">1 N = 1 kg &middot; m/s<sup>2</sup></div></div>
+
+  <p><strong>E a massa?</strong> Isolando a aceleração, <span class="mat"><em>a</em> = <em>R</em>/<em>m</em></span>: a mesma resultante acelera menos o corpo de maior massa. No domingo, no Parque das Candeias, a resultante sobre o skate era de cerca de 24&nbsp;N. Pedro e o skate, com 48&nbsp;kg, ganharam <span class="mat"><em>a</em> = 24/48 = 0,50</span>&nbsp;m/s<sup>2</sup>. Lucas e o skate, com 64&nbsp;kg, ganharam só <span class="mat">24/64 &asymp; 0,38</span>&nbsp;m/s<sup>2</sup>.</p>
+  <p>Na mina, um caminhão fora de estrada carregado tem mais que o dobro da massa de um vazio. Com a mesma resultante, precisa de mais que o dobro da distância para parar. Nas ladeiras de Ouro Preto, a conta é antiga: o tropeiro que descia com a mula carregada sabia que era preciso segurar mais cedo.</p>
+  <p><strong>No vídeo:</strong> o primeiro passo, o caminhão e o balão &mdash; <a href="https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v1" target="_blank" rel="noopener">Resumo em Vídeo&nbsp;1</a> e <a href="https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v3" target="_blank" rel="noopener">Resumo em Vídeo&nbsp;3</a>.</p>
+
+  </div><!-- fim topico -->
+
+  <div class="topico" id="topico-4">
+    <div class="topico-titulo">Tópico 4 &mdash; Lex&nbsp;III: a Lei da Ação e Reação</div>
+
+  <p>No alto da atmosfera quase não há ar, e não há chão. Em que o foguete se apoia para subir? Nos gases que ele mesmo expele. Os motores empurram os gases para baixo, e os gases empurram o foguete para cima, como mostra o Esquema&nbsp;3.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T12-ESQ-03-v3.jpg" alt="O lançamento do foguete" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 3</span> &mdash; <strong>O lançamento do foguete.</strong> (a) Forças; (b) componente; (c) resultante para cima; (d) ação e reação.</figcaption>
+  </figure>
+
+    <div class="quadro">
+      <div class="quadro-titulo">Quadro 3 &mdash; O foguete na subida</div>
+      <table>
+        <thead>
+          <tr><th><strong>Etapa</strong></th><th><strong>Análise</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Condição inicial</td><td>parte do repouso; já saiu da plataforma</td></tr>
+          <tr><td>Referencial e eixos</td><td>chão; y para cima, x na horizontal</td></tr>
+          <tr><td>Forças</td><td>Peso (Terra), Propulsão <span class="mat"><span style="position:relative;display:inline-block;"><em>F</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>p</sub></span> (gases), Aerodinâmica (ar)</td></tr>
+          <tr><td>Componentes (NASA)</td><td>Arrasto, para baixo; Sustentação nula</td></tr>
+          <tr><td>Equações</td><td>y: <span class="mat"><em>F</em><sub>p</sub> − <em>P</em> − <em>A</em><sub>r</sub> = <em>m</em> &middot; <em>a</em></span>; x: <span class="mat">0 = 0</span></td></tr>
+          <tr><td>Resultante</td><td>vertical, para cima: movimento acelerado, Lex&nbsp;II</td></tr>
+          <tr><td>Ação e reação</td><td>os gases empurram o foguete para cima; o foguete, os gases para baixo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <p>Toda força é uma ação mútua entre dois corpos. Por isso, as forças aparecem sempre aos pares. Newton chamou uma de <strong>ação</strong> e a outra de <strong>reação</strong>:</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><span class="mat"><span style="position:relative;display:inline-block;"><em>F</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>AB</sub> = −&thinsp;<span style="position:relative;display:inline-block;"><em>F</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>BA</sub></span></div></div>
+
+    <div class="quadro">
+      <div class="quadro-titulo">Quadro 4 &mdash; As oito características do par</div>
+      <table>
+        <thead>
+          <tr><th><strong>Característica</strong></th><th><strong>Significado</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Mesma intensidade</td><td>mesmo valor, em newtons</td></tr>
+          <tr><td>2. Mesma direção</td><td>agem na mesma reta</td></tr>
+          <tr><td>3. Sentidos opostos</td><td>uma vai, a outra volta</td></tr>
+          <tr><td>4. Mesma natureza</td><td>campo com campo, contato com contato</td></tr>
+          <tr><td>5. Corpos distintos</td><td>uma no receptor, outra no agente</td></tr>
+          <tr><td>6. Sem resultante</td><td>não se somam nem se anulam</td></tr>
+          <tr><td>7. Acelerações diferentes</td><td>se as massas forem diferentes</td></tr>
+          <tr><td>8. Efeitos diferentes</td><td>se as resistências forem diferentes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <p>A bala e a arma mostram a sétima característica do Quadro&nbsp;4: a bala dispara, a arma só recua. A pedra e a vidraça mostram a oitava: o vidro quebra, a pedra não.</p>
+  <p>Na Figura&nbsp;5, cada seta sai do corpo em que a força age. O pé empurra o chão para trás, e o chão empurra o pé para a frente. A hélice faz o mesmo com a água, e a asa, com o ar.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T12-IT-05-v3.jpg" alt="Quatro pares, corpos diferentes. (a) Pé e chão; (b) hélice e água; (c) asa e ar; (d) skates." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 5</span> &mdash; <strong>Quatro pares, corpos diferentes.</strong> (a) Pé e chão; (b) hélice e água; (c) asa e ar; (d) skates.</figcaption>
+  </figure>
+
+  <p>No domingo, Pedro empurrou as costas de Sofia, e os dois se afastaram. As forças tinham a mesma intensidade, mas cada uma agiu num corpo. Quem se afasta mais depressa? Use a característica 7.</p>
+  <p>Na mina, o trator de esteira empurra o minério, e o minério empurra a lâmina. O trator avança porque as esteiras empurram o chão para trás.</p>
+  <p><strong>Uma armadilha.</strong> Um livro está parado na mesa. O Peso e a Normal têm a mesma intensidade, mas <strong>não</strong> formam um par: agem no mesmo livro e têm naturezas diferentes. O par do Peso é a força com que o livro atrai a Terra. O par da Compressão da mesa é a Compressão que o livro exerce na mesa.</p>
+  <p><strong>No vídeo:</strong> o chão, a água, o ar e os gases &mdash; <a href="https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v2" target="_blank" rel="noopener">Resumo em Vídeo&nbsp;2</a> e <a href="https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v3" target="_blank" rel="noopener">Resumo em Vídeo&nbsp;3</a>.</p>
+
+  </div><!-- fim topico -->
+
+  <div class="topico" id="topico-5">
+    <div class="topico-titulo">Tópico 5 &mdash; As curvas e a saída pela tangente</div>
+
+  <p>Faltava o cartão de Pedro: o que faz o caminhão virar? Comece por um carro numa rotatória, com o velocímetro parado em 30&nbsp;km/h. A intensidade da velocidade não muda, mas a direção muda a todo instante. Se a velocidade muda, há aceleração; se há aceleração, há resultante. Veja o Esquema&nbsp;4.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T12-ESQ-04-v3.jpg" alt="O carro na rotatória" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 4</span> &mdash; <strong>O carro na rotatória.</strong> (a) Forças, por trás; (b) componentes; (c) resultante, de cima; (d) ação e reação.</figcaption>
+  </figure>
+
+    <div class="quadro">
+      <div class="quadro-titulo">Quadro 5 &mdash; O carro na rotatória</div>
+      <table>
+        <thead>
+          <tr><th><strong>Etapa</strong></th><th><strong>Análise</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Condição inicial</td><td>o carro já se move, com velocidade de intensidade constante</td></tr>
+          <tr><td>Referencial e eixos</td><td>chão; radial (para o centro), tangencial e vertical</td></tr>
+          <tr><td>Forças (PETECA)</td><td>Peso (Terra), Compressão (pista); ar desprezado</td></tr>
+          <tr><td>Componentes (NASA)</td><td>Normal, para cima; Atrito, para o centro</td></tr>
+          <tr><td>Equações</td><td>vertical: <span class="mat"><em>N</em> − <em>P</em> = 0</span>; radial: <span class="mat"><em>A</em><sub>t</sub> = <em>m</em> &middot; <em>v</em><sup>2</sup>/<em>r</em></span></td></tr>
+          <tr><td>Resultante</td><td>horizontal, para o centro: movimento circular uniforme, Lex&nbsp;II</td></tr>
+          <tr><td>Ação e reação</td><td>a pista empurra os pneus para o centro; os pneus empurram a pista para fora</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <p>A parte da resultante que aponta para o centro da curva é a <strong>resultante centrípeta</strong>, <span class="mat"><span style="position:relative;display:inline-block;"><em>R</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>c</sub></span>. Ela só muda a direção da velocidade. Sua intensidade depende da massa, da velocidade e do raio <em>r</em> da curva:</p>
+
+    <div class="equacao" style="padding:10px 16px;"><div class="equacao-formula"><span class="mat"><em>R</em><sub>c</sub> = <em>m</em> &middot; <em>v</em><sup>2</sup>/<em>r</em></span></div></div>
+
+  <p>Com o dobro da velocidade, a resultante precisa ser quatro vezes maior. Com o dobro do raio, basta a metade. Por isso a placa manda reduzir antes da curva fechada.</p>
+  <p>A resultante centrípeta não é uma força nova. Em cada cena da Figura&nbsp;6, outro corpo empurra para o centro: o banco, na roda-gigante; o ar, no avião; a parede do tambor, na centrífuga; o trilho, no comboio.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T12-IT-06-v3.jpg" alt="Quatro curvas, quatro centros. (a) Roda-gigante; (b) looping; (c) centrífuga; (d) comboio: resultante centrípeta para o centro." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 6</span> &mdash; <strong>Quatro curvas, quatro centros.</strong> (a) Roda-gigante; (b) looping; (c) centrífuga; (d) comboio: resultante centrípeta para o centro.</figcaption>
+  </figure>
+
+  <p>No looping, o avião sobe e perde velocidade. A resultante tem então duas componentes: <span class="mat"><span style="position:relative;display:inline-block;"><em>R</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>c</sub></span>, que curva a trajetória, e <span class="mat"><span style="position:relative;display:inline-block;"><em>R</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>t</sub></span>, tangencial, que freia.</p>
+  <p><strong>E se o Atrito sumir?</strong> Numa poça de óleo, a resultante fica nula, e o carro segue em linha reta. Ele sai pela <strong>tangente</strong>, a reta que toca a curva num só ponto. Ninguém o empurrou para fora: é a Lex&nbsp;I. A água da roupa sai pelos furos do tambor do mesmo modo.</p>
+  <p>Para quem está no carro, parece haver uma força para fora. É uma força de inércia, chamada centrífuga, que só existe para esse observador acelerado.</p>
+  <p>A mineração usa essa ideia desde Vila Rica. O faiscador gira a <strong>bateia</strong>: a areia leve sai pela borda, e o ouro, mais denso, fica no fundo. Os concentradores centrífugos de hoje giram a polpa muito mais depressa para separar o ouro fino.</p>
+  <p><strong>No vídeo:</strong> as curvas e a tangente &mdash; <a href="https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v4" target="_blank" rel="noopener">Resumo em Vídeo&nbsp;4</a> e <a href="https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v5" target="_blank" rel="noopener">Resumo em Vídeo&nbsp;5</a>.</p>
+
+  </div><!-- fim topico -->
+
+</div><!-- fim ato-ii -->
+
+<div class="ato" id="ato-iii">
+  <div class="ato-titulo">Ato III &mdash; O Fechamento</div>
+
+  <p>O sol já baixava quando a turma deixou o mirante. Sofia levava o caderno cheio de setas. O professor tirou os três cartões do bolso &mdash; veja a Figura&nbsp;7.</p>
+
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T12-IT-07-v3.jpg" alt="A volta pela trilha. Ao entardecer, o trio deixa a mina, com os três cartões respondidos." loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 7</span> &mdash; <strong>A volta pela trilha.</strong> Ao entardecer, o trio deixa a mina, com os três cartões respondidos.</figcaption>
+  </figure>
+
+  <p>&mdash; A locomotiva puxa para a frente; o Atrito e o ar puxam para trás, com a mesma intensidade &mdash; disse Sofia. &mdash; A resultante é nula, e a velocidade não muda. <strong>Lex&nbsp;I.</strong></p>
+  <p>&mdash; Quem freia o caminhão é o chão &mdash; disse Lucas. &mdash; O freio prende a roda, a roda empurra o chão para a frente, e o chão empurra a roda para trás. <strong>Lex&nbsp;III.</strong> E essa resultante, dividida por uma massa enorme, dá uma aceleração pequena. <strong>Lex&nbsp;II.</strong></p>
+  <p>&mdash; Na curva, o Atrito aponta para o centro &mdash; disse Pedro. &mdash; Sem ele, o caminhão sairia pela tangente.</p>
+  <p>O professor fechou o caderno com um quadro.</p>
+
+    <div class="quadro">
+      <div class="quadro-titulo">Quadro 6 &mdash; As leis na mina</div>
+      <table>
+        <thead>
+          <tr><th><strong>Lei</strong></th><th><strong>O que diz</strong></th><th><strong>Equação</strong></th><th><strong>Na mina</strong></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lex&nbsp;I</td><td>resultante nula, velocidade constante</td><td><span class="mat"><span style="position:relative;display:inline-block;"><em>R</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span> = <span style="position:relative;display:inline-block;">0<span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span></span></td><td>comboio no trecho reto</td></tr>
+          <tr><td>Lex&nbsp;II</td><td>a resultante muda a velocidade</td><td><span class="mat"><span style="position:relative;display:inline-block;"><em>R</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span> = <em>m</em> &middot; <span style="position:relative;display:inline-block;"><em>a</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span></span></td><td>caminhão que freia</td></tr>
+          <tr><td>Lex&nbsp;II, em curva</td><td>a resultante aponta para o centro</td><td><span class="mat"><em>R</em><sub>c</sub> = <em>m</em> &middot; <em>v</em><sup>2</sup>/<em>r</em></span></td><td>caminhão na curva</td></tr>
+          <tr><td>Lex&nbsp;III</td><td>toda força tem par em outro corpo</td><td><span class="mat"><span style="position:relative;display:inline-block;"><em>F</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>AB</sub> = −<span style="position:relative;display:inline-block;"><em>F</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>BA</sub></span></td><td>pneu e chão</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  <p>&mdash; Aristóteles olharia o comboio e diria: anda porque a locomotiva puxa &mdash; disse Lucas.</p>
+  <p>&mdash; E Newton perguntaria: puxa mais do que o chão segura? &mdash; completou Sofia.</p>
+  <p>As leis dizem como as forças mudam o movimento. Falta saber o que elas gastam e o que entregam ao longo do caminho: na T13, trabalho e energia.</p>
+
+</div><!-- fim ato-iii -->
+
+<div class="ato" id="conexoes">
+  <div class="ato-titulo">Problemas Interdisciplinares</div>
+
+  <p>Cinco problemas ligam a Física a outras áreas. Todos se resolvem com a Resolução Científica do Problema (RCP) em 5 passos: o primeiro aparece passo a passo; os demais, na resolução condensada. Neste capítulo, a incerteza das medidas não será considerada.</p>
+
+  <div class="c5-box">
+    <div class="c5-titulo">RCP &mdash; Resolução Científica do Problema em 5 passos</div>
+
+    <table class="c5-tabela">
+      <thead><tr><th>Passo</th><th>Pensamento Quantitativo<br><em>grandeza, equação e unidade</em></th><th>Pensamento Qualitativo<br><em>conceito ou leitura, sem conta</em></th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>O que a questão quer?</td><td>O que a questão quer?</td></tr>
+        <tr><td>2</td><td>O que eu tenho?</td><td>O que eu tenho?</td></tr>
+        <tr><td>3</td><td>Qual é o desenho?</td><td>Como eu separo as afirmações?</td></tr>
+        <tr><td>4</td><td>Minha solução</td><td>Julgo uma por uma</td></tr>
+        <tr><td>5</td><td>Confiro e respondo</td><td>Confiro e respondo</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px;">Depois dos cinco passos vem a <strong>resolução condensada</strong>: o mesmo caminho em poucas linhas.</p>
+  </div>
+
+  <div class="atividade">
+    <div class="atividade-titulo">1. Física e Engenharia de Minas: a gaiola do poço</div>
+
+  <p></p>
+  <p>Na antiga Mina de Morro Velho, em Nova Lima, os mineiros subiam e desciam o poço numa gaiola presa a um cabo de aço vertical. Considere uma gaiola que, com os mineiros, tem massa de <span class="mat">4,0 &times; 10<sup>3</sup></span>&nbsp;kg. Calcule a Tração do cabo (a) na subida com velocidade constante e (b) na arrancada para cima, com aceleração de 1,5&nbsp;m/s<sup>2</sup>. (c) Diga onde está o par de cada força. Despreze o atrito com as guias e o ar.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T12-ESQ-05-v3.png" alt="A gaiola no poço" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 5</span> &mdash; <strong>A gaiola no poço.</strong> Peso e Tração do cabo: iguais na subida constante; Tração maior na arrancada.</figcaption>
+  </figure>
+
+    <details class="rcp">
+      <summary>Resolução Científica do Problema &mdash; Pensamento Quantitativo</summary>
+      <div class="rcp-step"><div class="rcp-step-label">1. O que a questão quer?</div><div class="rcp-step-text">A Tração do cabo nas duas situações e o par de cada força.</div></div>
+      <div class="rcp-step"><div class="rcp-step-label">2. O que eu tenho?</div><div class="rcp-step-text"><span class="mat"><em>m</em> = 4,0 &times; 10<sup>3</sup></span>&nbsp;kg; <span class="mat"><em>g</em> = 9,8</span>&nbsp;N/kg; <span class="mat"><em>a</em> = 0</span> em (a) e <span class="mat"><em>a</em> = 1,5</span>&nbsp;m/s<sup>2</sup>, para cima, em (b).</div></div>
+      <div class="rcp-step"><div class="rcp-step-label">3. Qual é o desenho?</div><div class="rcp-step-text">Veja o Esquema&nbsp;5: o Peso (Terra), para baixo, e a Tração (cabo), para cima.</div></div>
+      <div class="rcp-step"><div class="rcp-step-label">4. Minha solução</div><div class="rcp-step-text">Convenções: observador no chão; origem no ponto em que a gaiola está em <span class="mat"><em>t</em><sub>0</sub> = 0</span>, logo <span class="mat"><em>y</em><sub>0</sub> = 0</span>; eixo y vertical, positivo para cima.<br>(a) Lex&nbsp;I: <span class="mat"><em>T</em> − <em>P</em> = 0</span>, logo <em>T</em> = <em>m</em> &middot; <em>g</em> = 4,0 &times; 10<sup>3</sup> &middot; 9,8 = 3,92 &times; 10<sup>4</sup>&nbsp;N.<br>(b) Lex&nbsp;II: <span class="mat"><em>T</em> − <em>P</em> = <em>m</em> &middot; <em>a</em></span>, logo <em>T</em> = <em>m</em>&thinsp;(<em>g</em> + <em>a</em>) = 4,0 &times; 10<sup>3</sup> &middot; 11,3 = 4,52 &times; 10<sup>4</sup>&nbsp;N.<br>(c) Lex&nbsp;III: o par da Tração está no cabo, puxado para baixo pela gaiola. O par do Peso está na Terra, atraída para cima pela gaiola.</div></div>
+      <div class="rcp-step"><div class="rcp-step-label">5. Confiro e respondo</div><div class="rcp-step-text">Na arrancada, a Tração supera o Peso em <span class="mat"><em>m</em> &middot; <em>a</em> = 6,0 &times; 10<sup>3</sup></span>&nbsp;N, cerca de 15%. Faz sentido: a resultante aponta para cima. Resposta: <span class="mat"><em>T</em> &asymp; 3,9 &times; 10<sup>4</sup></span>&nbsp;N na subida constante e <span class="mat"><em>T</em> &asymp; 4,5 &times; 10<sup>4</sup></span>&nbsp;N na arrancada.</div></div>
+      <div class="rcp-step"><div class="rcp-step-label">Resolução condensada</div><div class="rcp-step-text">Constante: <em>T</em> = <em>m</em> &middot; <em>g</em> &asymp; 3,9 &times; 10<sup>4</sup>&nbsp;N. Arrancada: <em>T</em> = <em>m</em>&thinsp;(<em>g</em> + <em>a</em>) &asymp; 4,5 &times; 10<sup>4</sup>&nbsp;N. Pares: no cabo, para baixo; na Terra, para cima.</div></div>
+    </details>
+
+  </div>
+
+  <div class="atividade">
+    <div class="atividade-titulo">2. Física e Segurança do Trabalho: o cinto na freada</div>
+
+  <p></p>
+  <p>Um operador de 80&nbsp;kg dirige um caminhão a 54&nbsp;km/h (15&nbsp;m/s). O caminhão freia e para em 3,0&nbsp;s, com aceleração constante. (a) O que acontece com o operador sem cinto? (b) Que força o cinto exerce nele? Despreze o Atrito do assento.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T12-ESQ-06-v3.png" alt="O operador na freada" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 6</span> &mdash; <strong>O operador na freada.</strong> Sem cinto, resultante nula; com cinto, a Tração do cinto freia o operador.</figcaption>
+  </figure>
+
+  <p><strong>Resolução condensada.</strong> Veja o Esquema&nbsp;6. Convenções: observador no chão, eixo x positivo para a frente, <span class="mat"><em>t</em><sub>0</sub> = 0</span> e <span class="mat"><em>x</em><sub>0</sub> = 0</span> no início da freada.</p>
+  <p>(a) Sem cinto, nenhuma força horizontal age no operador. Ele segue a 15&nbsp;m/s (Lex&nbsp;I) enquanto a cabine para, até bater no volante.</p>
+  <p>(b) Com cinto, ele freia junto com a cabine: <span class="mat"><em>a</em> = (0 − 15)/3,0 = −5,0</span>&nbsp;m/s<sup>2</sup>. A resultante é <em>R</em> = 80 &middot; (−5,0) = −4,0 &times; 10<sup>2</sup>&nbsp;N. O cinto exerce, portanto, uma Tração de <span class="mat">4,0 &times; 10<sup>2</sup></span>&nbsp;N, para trás (Lex&nbsp;II). O operador puxa o cinto para a frente com a mesma intensidade (Lex&nbsp;III).</p>
+
+  </div>
+
+  <div class="atividade">
+    <div class="atividade-titulo">3. Física e Biologia: a centrífuga de sangue</div>
+
+  <p></p>
+  <p>No laboratório, um tubo com 5,0&nbsp;g de sangue gira na horizontal. O sangue está a 0,10&nbsp;m do eixo e tem velocidade de 30&nbsp;m/s. (a) Calcule a resultante centrípeta e diga quem a exerce. (b) Compare-a com o Peso do sangue. (c) Por que os glóbulos vermelhos se juntam no fundo do tubo?</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T12-ESQ-07-v3.png" alt="O tubo na centrífuga" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 7</span> &mdash; <strong>O tubo na centrífuga.</strong> O fundo do tubo empurra o sangue para o centro; o Peso é desprezível.</figcaption>
+  </figure>
+
+  <p><strong>Resolução condensada.</strong> Veja o Esquema&nbsp;7. Observador no chão; eixo radial positivo para o centro.</p>
+  <p>(a) <em>R</em><sub>c</sub> = <em>m</em> &middot; <em>v</em><sup>2</sup>/<em>r</em> = 5,0 &times; 10<sup>−3</sup> &middot; 30<sup>2</sup>/0,10 = 45&nbsp;N. É a Compressão do fundo do tubo, para o centro.</p>
+  <p>(b) <em>P</em> = 5,0 &times; 10<sup>−3</sup> &middot; 9,8 = 0,049&nbsp;N. A resultante é cerca de 900 vezes maior que o Peso.</p>
+  <p>(c) Os glóbulos são mais densos que o plasma. O plasma não consegue empurrá-los para o centro o bastante para mantê-los na curva, e eles se afastam do eixo até o fundo. É a bateia do laboratório.</p>
+
+  </div>
+
+  <div class="atividade">
+    <div class="atividade-titulo">4. Física e Matemática: o comboio na curva</div>
+
+  <p></p>
+  <p>Um vagão de minério de <span class="mat">1,0 &times; 10<sup>5</sup></span>&nbsp;kg faz uma curva horizontal de raio 500&nbsp;m. (a) Calcule a resultante centrípeta a 10&nbsp;m/s e a 20&nbsp;m/s. (b) E a 10&nbsp;m/s, numa curva de raio 250&nbsp;m? (c) Que gráfico de <em>R</em><sub>c</sub> é uma reta, e o que mede a sua declividade?</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T12-ESQ-08-v3.png" alt="O vagão na curva" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 8</span> &mdash; <strong>O vagão na curva.</strong> O trilho externo empurra a roda para o centro; ao lado, os valores.</figcaption>
+  </figure>
+
+  <p><strong>Resolução condensada.</strong> Veja o Esquema&nbsp;8. Observador no chão; eixo radial positivo para o centro. A única força horizontal é a Normal lateral do trilho externo, <span class="mat"><span style="position:relative;display:inline-block;"><em>N</em><span aria-hidden="true" style="position:absolute;left:0;right:0;top:-0.55em;text-align:center;font-size:0.8em;font-style:normal;line-height:1;">&rarr;</span></span><sub>l</sub></span>, para o centro.</p>
+  <p>(a) A 10&nbsp;m/s: <em>R</em><sub>c</sub> = 1,0 &times; 10<sup>5</sup> &middot; 10<sup>2</sup>/500 = 2,0 &times; 10<sup>4</sup>&nbsp;N. A 20&nbsp;m/s: <span class="mat">8,0 &times; 10<sup>4</sup></span>&nbsp;N. Dobrou a velocidade, quadruplicou a resultante.</p>
+  <p>(b) Com <span class="mat"><em>r</em> = 250</span>&nbsp;m: <span class="mat"><em>R</em><sub>c</sub> = 4,0 &times; 10<sup>4</sup></span>&nbsp;N. Metade do raio, dobro da resultante.</p>
+  <p>(c) <em>R</em><sub>c</sub> em função de <em>v</em> é uma parábola. Em função de <em>v</em><sup>2</sup>, é uma reta pela origem, com declividade <em>m</em>/<em>r</em> = 1,0 &times; 10<sup>5</sup>/500 = 2,0 &times; 10<sup>2</sup>&nbsp;kg/m.</p>
+
+  </div>
+
+  <div class="atividade">
+    <div class="atividade-titulo">5. Física e História: Aristóteles, Newton e o carro de bois</div>
+
+  <p></p>
+  <p>No século XVIII, carros de bois levavam pedra para as igrejas de Vila Rica. Num trecho plano e reto, os bois puxam o carro com velocidade constante. Quando param de puxar, o carro logo para. Julgue as afirmações.</p>
+  <p>I. O carro só se move enquanto os bois puxam; logo, a força é a causa do movimento.</p>
+  <p>II. Com velocidade constante, a Tração dos bois e o Atrito do chão têm a mesma intensidade, e a resultante é nula.</p>
+
+  <figure class="figura figura-esquema">
+    <img class="figura-img" src="../_imagens/_web/T12-ESQ-09-v3.png" alt="O carro de bois" loading="lazy" style="background:#fff;max-width:560px;">
+    <figcaption class="figura-legenda"><span class="figura-num">Esquema 9</span> &mdash; <strong>O carro de bois.</strong> Com velocidade constante, Tração e Atrito se equilibram; sem os bois, sobra o Atrito.</figcaption>
+  </figure>
+
+  <p><strong>Resolução condensada.</strong> Veja o Esquema&nbsp;9. Observador no chão; ar desprezado.</p>
+  <p>I é <strong>falsa</strong>. É a leitura de Aristóteles, da epígrafe. Ele viu o carro parar, mas não contou o Atrito. Quando os bois param, o Atrito vira a resultante, para trás, e freia o carro (Lex&nbsp;II).</p>
+  <p>II é <strong>verdadeira</strong>. É a leitura de Newton: resultante nula, velocidade constante (Lex&nbsp;I). A força dos bois não causa o movimento; ela compensa o Atrito.</p>
+
+  </div>
+
+</div><!-- fim conexoes -->
+
+  <div class="topico" id="ciencia-arte">
+    <div class="topico-titulo">Ciência e Arte</div>
+  <p>Meninos disputam a bola num campo de terra, com bois pastando ao fundo. A Figura&nbsp;8 recria a cena num distrito de Ouro Preto.</p>
+  <figure class="figura">
+    <img class="figura-img" src="../_imagens/_web/T12-IT-08-v3.jpg" alt="Pelada no campo de terra" loading="lazy">
+    <figcaption class="figura-legenda"><span class="figura-num">Figura 8</span> &mdash; Pelada no campo de terra</figcaption>
+  </figure>
+  <p><strong>Pintura:</strong> <em>Futebol</em> &mdash; Candido Portinari, 1935, óleo sobre tela, 97 &times; 130&nbsp;cm &mdash; Projeto Portinari (catálogo FCO-1127)</p>
+  <p>Portinari pintou as peladas da infância em Brodowski. No chute, o pé empurra a bola, e a bola empurra o pé (Lex&nbsp;III). A bola, leve, sai depressa (Lex&nbsp;II). Depois rola até o Atrito e o Arrasto a pararem; sem eles, seguiria (Lex&nbsp;I).</p>
+  <p>Aristóteles viu que nada se move sem alguém empurrando. Newton viu que o empurrão só muda o movimento e sempre volta para quem empurra. Portinari pôs tudo isso no pé de um menino. Três cérebros, o mesmo gesto.</p>
+  </div>
+
+<!-- ═══════════════════ REFERÊNCIAS ═══════════════════ -->
+<div class="refs" id="referencias">
+  <div class="refs-titulo">Referências &mdash; Bibliografia Básica de Física</div>
+  <p>BONJORNO, J. R. <em>Identidade Saraiva: Física</em>. São Paulo: Saraiva, 2024.</p>
+  <p>MÁXIMO, A. et al. <em>Física: contexto &amp; aplicações</em>. São Paulo: Scipione, 2013.</p>
+  <p>TALAVEIRA, A. C. et al. <em>Física: ensino médio</em>, v. único. São Paulo: Nova Geração, 2005.</p>
+
+  <div class="refs-titulo" style="margin-top:24px;">Referências &mdash; Bibliografia Pedagógica Científica</div>
+  <p>BLOOM, Benjamin S. (org.). <em>O desenvolvimento de talentos na juventude</em>. Porto Alegre: Globo, 1988.</p>
+  <p>HEWITT, Paul G. <em>Física conceitual</em>. 12. ed. Porto Alegre: Bookman, 2015.</p>
+  <p>NICOLELIS, Miguel. <em>O verdadeiro criador de tudo: como o cérebro humano esculpiu o universo que conhecemos</em>. São Paulo: Planeta, 2020.</p>
+  <p>PIAZZI, Pierluigi. <em>Aprendendo inteligência: manual de instruções do cérebro para estudantes em geral</em>. São Paulo: Aleph, 2008.</p>
+  <p>PIAZZI, Pierluigi. <em>Inteligência em concursos: manual de instruções do cérebro para concurseiros e universitários</em>. São Paulo: Aleph, 2013.</p>
+
+  <div class="refs-titulo" style="margin-top:24px;">Referências &mdash; Bibliografia Complementar</div>
+  <p>ARISTÓTELES. <em>Physica</em>. In: BEKKER, I. (ed.). <em>Aristotelis opera</em>. Berolini: Academia Regia Borussica, 1831. v.&nbsp;1.</p>
+  <p>NEWTON, I. <em>Philosophiae naturalis principia mathematica</em>. Londini: Jussu Societatis Regiae ac Typis Josephi Streater, 1687.</p>
+  <p>PORTINARI, C. <em>Futebol</em>. 1935. Óleo sobre tela, 97 &times; 130&nbsp;cm. Catálogo Projeto Portinari FCO-1127.</p>
+
+  <div class="refs-titulo" style="margin-top:24px;">Créditos das imagens</div>
+  <p>Fotografias e vídeos: Coverr-Free-Footage, LadislavBur, LukasMediaProduction, munir92 e Olga_Fil (Pixabay); NASA e NASA/JPL-Caltech. Folha de rosto do <em>Principia</em> (1687): domínio público. Demais cenas: geradas no Google Gemini, 2026. Setas e esquemas: Julio Azevedo.</p>
+
+  <div class="refs-titulo" style="margin-top:24px;">Declaração de autoria</div>
+  <p>Todos os Objetos de Aprendizagem de todas as Trilhas de Aprendizagem são concebidos, dirigidos e revisados por uma equipe humana &mdash; autor, coautor, colaboradores, monitores e a equipe do Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC).</p>
+  <p>A inteligência artificial entra no processo como ferramenta, nunca como autora: é usada sob curadoria humana, com princípios claros, diretrizes pedagógicas explícitas e honestidade intelectual.</p>
+  <p>Assim, declaramos o uso de IA como assistente de elaboração de todos os Objetos de Aprendizagem (Claude Opus 5.5 e Claude Code, Anthropic, 2026; Gemini, Google, 2026), do mesmo modo que se declara o uso de qualquer ferramenta de autoria.</p>
+</div>
+
+</div><!-- fim .conteudo -->
+
+<!-- ═══════════════════ ENCERRAMENTO ═══════════════════ -->
+<div class="encerramento">
+  <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
+</div>
+<div class="footer-line"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; NIDEC-CODAFIS Campus Ouro Preto &middot; FC1 &middot; T12 &middot; Julio Azevedo &middot; 1.<sup>a</sup> edição 2026.</div>
+
+<!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
+<script>
+// ─── READING PROGRESS ───
+window.addEventListener('scroll', function() {
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  var pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+// ─── SAVE/RESTORE SCROLL POSITION ───
+var STORAGE_KEY = 'T12-TT-v3';
+window.addEventListener('beforeunload', function() {
+  try { localStorage.setItem(STORAGE_KEY + '-scroll', window.scrollY); } catch(e) {}
+});
+window.addEventListener('load', function() {
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY + '-scroll');
+    if (saved) { setTimeout(function() { window.scrollTo(0, parseInt(saved)); }, 100); }
+  } catch(e) {}
+});
+
+
+</script>
+<!-- ABAS-JS:INICIO -->
+<script>
+/* Abas laterais: uma aberta por vez; com a aba aberta, UM clique em qualquer
+   regiao fecha (celular e PC) — dentro do painel so link e botao agem; fora
+   dele o clique so fecha, nao aciona o que estiver embaixo. */
+(function () {
+  var pares = [['abaSiteT', 'abaSite'],
+               ['abaMetodoT', 'abaMetodo'],
+               ['abaMusicaT', 'abaMusica'],
+               ['abaEtapa1T', 'abaEtapa1'],
+               ['abaEtapa2T', 'abaEtapa2'],
+               ['abaEtapa3T', 'abaEtapa3'],
+               ['abaDocumentosT', 'abaDocumentos'],
+               ['abaCreditosT', 'abaCreditos']];
+  /* Espacamento UNIFORME entre as linguetas: o rotulo e vertical e a altura
+     real varia com a fonte do navegador — medir e empilhar com folga fixa
+     garante o que a estimativa em CSS (12px por letra) so aproximava. */
+  var y = 56;
+  pares.forEach(function (p) {
+    var t = document.getElementById(p[0]);
+    t.style.top = y + 'px';
+    y += t.offsetHeight + 14;
+  });
+  var abas = pares.map(function (p) {
+    return [document.getElementById(p[0]), document.getElementById(p[1])];
+  });
+  abas.forEach(function (par) {
+    par[0].addEventListener('click', function () {
+      abas.forEach(function (outro) {
+        if (outro[1] === par[1]) { outro[1].classList.toggle('open'); }
+        else { outro[1].classList.remove('open'); }
+      });
+    });
+  });
+  function aberta() {
+    for (var i = 0; i < abas.length; i++) { if (abas[i][1].classList.contains('open')) { return abas[i]; } }
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var par = aberta();
+    if (!par) { return; }
+    var t = e.target;
+    for (var i = 0; i < abas.length; i++) {
+      if (abas[i][0].contains(t)) { return; }            /* lingueta: troca ou fecha no proprio botao */
+    }
+    if (par[1].contains(t)) {
+      if (t.closest('a, button, input, select, textarea, audio, video, summary, label')) { return; }
+      var sel = window.getSelection && String(window.getSelection());
+      if (sel) { return; }                               /* arrastou para selecionar texto: nao fecha */
+    } else {
+      e.preventDefault();                                /* fora do painel: so fecha */
+      e.stopPropagation();
+    }
+    par[1].classList.remove('open');
+  }, true);
+
+  /* Um link de fora pode pedir uma aba: .../#abaDocumentos ja chega com ela
+     aberta. Sem hash, nada muda. */
+  function porHash() {
+    var id = (location.hash || '').replace(/^#/, '').replace(/T$/, '');
+    if (!id) { return; }
+    var achou = false;
+    abas.forEach(function (par) {
+      if (par[1].id === id) { achou = true; }
+    });
+    if (!achou) { return; }
+    abas.forEach(function (par) {
+      par[1].classList.toggle('open', par[1].id === id);
+    });
+  }
+  window.addEventListener('hashchange', porHash);
+  porHash();
+})();
+</script>
+<!-- ABAS-JS:FIM -->
+<script>
+// Links do site (Inicio/casinha, menus e abas) sao relativos a t{nn}/tt/. Aberto fora do site (arquivo da
+// pasta Pre_Aula, anexo, download), apontam para o fc1-oa publicado (autor, 2026-12-13: link da casinha).
+(function () {
+  if (/\/t\d\w\/tt\/(index\.html)?$/i.test(location.pathname)) { return; }
+  var base = 'https://nidecop-jafb.github.io/fc1-oa/';
+  document.querySelectorAll('a[href^="../../"]').forEach(function (a) {
+    a.setAttribute('href', base + a.getAttribute('href').slice(6));
+  });
+})();
+// convite "Leia ouvindo" abre a aba Musica do trilho do indice
+(function () {
+  var hint = document.getElementById('audioHint');
+  if (!hint) { return; }
+  function abrir(e) {
+    if (e) { e.stopPropagation(); }
+    var b = document.getElementById('abaMusicaT');
+    var p = document.getElementById('abaMusica');
+    if (b && p && !p.classList.contains('open')) { b.click(); }
+  }
+  hint.addEventListener('click', abrir);
+  hint.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(e); } });
+})();
+</script>
+<!-- CONTADOR:INICIO -->
+<script src="../../contador-config.js"></script>
+<script src="../../acessos.js"></script>
+<!-- CONTADOR:FIM -->
+</body>
+</html>
