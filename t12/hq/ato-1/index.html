@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>T12 · História em Quadrinhos · Quem empurra o skate?</title><style>
+<title>T12 · Física em Quadrinhos · Quem empurra o skate?</title><style>
 :root{--cor:#0B7A6B;--claro:#D6F1EC;--papel:#FBF8F1;--tinta:#111827;--noite:#0B1220;--ouro:#F5B301}
 *{box-sizing:border-box} body{margin:0;background:var(--papel);color:var(--tinta);overflow-x:hidden;
 font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -9,6 +9,8 @@ font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .faixa p{margin:0 0 4px;font-size:14px;opacity:.95} .faixa h1{margin:0;font-size:24px;line-height:1.15}
 @media(min-width:601px){.marca,.faixa{padding-left:52px}}   /* a aba Site fica sobre a borda esquerda */
 .prov{background:#FFF1C2;color:var(--tinta);margin:0;padding:6px 16px;font-weight:700}
+.capa{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media(min-width:601px){.capa{max-width:min(560px,calc((100vh - 48px)*2/3))}}   /* capa inteira na tela do computador */
 main{max-width:560px;margin:0 auto;padding:12px 0 40px}
 .q{margin:0 0 14px;position:relative;container-type:inline-size;border:3px solid var(--tinta);background:#fff}
 .q img{display:block;width:100%;height:auto}
@@ -37,9 +39,13 @@ text-align:center}
 .bal.livre{font-size:3.7cqw;border-width:.37cqw} .leg.livre{font-size:3.6cqw;border-width:.37cqw}
 .giz.livre{font-size:4cqw;border-width:.56cqw}
 /* o estilo comum do site (zona VISUAL) poe 17px e entrelinha 1.6 em todo paragrafo: o balao cresceria e cobriria outro */
-.q .bal.livre{font-size:3.7cqw!important;line-height:1.3!important}
-.q .leg.livre{font-size:3.6cqw!important;line-height:1.3!important}
-.q .giz.livre{font-size:4cqw!important;line-height:1.35!important;font-family:"Cascadia Mono",Consolas,monospace!important}
+.q .bal{font-size:clamp(13px,3.7cqw,20px)!important;line-height:1.3!important}
+.q .leg{font-size:clamp(13px,3.6cqw,19px)!important;line-height:1.3!important}
+.q .giz{font-size:clamp(14px,4cqw,21px)!important;line-height:1.35!important}
+.q .bal.livre{font-size:3.7cqw!important}
+.q .leg.livre{font-size:3.6cqw!important}
+.q .giz.livre{font-size:4cqw!important}
+.q .giz{font-family:"Cascadia Mono",Consolas,monospace!important}
 .bal.fala.livre::after{display:none}
 .rabichos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -100,8 +106,9 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 </script><!-- VISUAL:FIM -->
 </head><body>
 <div class="marca">Física Conceitual 1 · versão 2</div>
+<img class="capa" src="img/T12-FQ-capa-v1.webp" width="1080" height="1620" alt="Capa. Física em Quadrinhos: Quem empurra o skate? Pedro desce de skate em direção a quem olha; atrás, Sofia acaba de soltá-lo; ao fundo, a cava da mina de ferro.">
 <header class="faixa"><p>Etapa 3 · T12 — As 3 Leis do Movimento de Isaac Newton · Pré-Aula · leitura alternativa ao Texto Temático</p>
-<h1>História em Quadrinhos · Ato I: Quem empurra o skate?</h1></header>
+<h1>Física em Quadrinhos · Ato I: Quem empurra o skate?</h1></header>
 <main><figure class="q" id="q1">
 <img src="img/T12-HQ1-01-v1.webp" width="1080" height="1350" alt="Vista do alto de uma mina de ferro em degraus de terra vermelha: um caminhão amarelo carregado desce a estrada em curva e, ao longe, um comboio de minério corre num trecho reto." >
 <p class="leg livre" style="left:17.60%;top:3.10%;width:72.00%">Quadrilátero Ferrífero, de manhã. Do mirante, a mina de ferro parece uma escada gigante de terra vermelha.</p></figure><figure class="q" id="q2">
@@ -115,8 +122,8 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 <svg class="rabichos" viewBox="0 0 100 125" aria-hidden="true" focusable="false"><polygon points="37.3,38.3 42.1,38.3 39.7,51.1" fill="#fff" stroke="#111827" stroke-width=".45" stroke-linejoin="round"/></svg><p class="leg livre" style="left:3.00%;top:3.00%;width:76.00%">A mão já soltou. O skate segue sozinho.</p><p class="bal fala livre" style="left:6.20%;top:14.00%;width:46.00%"><span class="sr">Lucas diz: </span><b class="quem" aria-hidden="true">Lucas</b>Ué! Se ninguém encosta nele, cadê a força?</p><p class="bal pensamento livre" style="left:58.00%;top:14.00%;width:39.00%"><span class="sr">Pedro pensa: </span><b class="quem" aria-hidden="true">Pedro</b>Será que ela está acabando?</p></figure><figure class="q" id="q6">
 <img src="img/T12-HQ1-06-v1.webp" width="1080" height="1350" alt="De volta ao mirante, o Prof. Julio mostra os três cartões; Sofia, Pedro e Lucas ouvem, pensativos." loading="lazy" decoding="async">
 <svg class="rabichos" viewBox="0 0 100 125" aria-hidden="true" focusable="false"><polygon points="36.7,18.9 41.5,18.9 35.1,56.6" fill="#fff" stroke="#111827" stroke-width=".45" stroke-linejoin="round"/><polygon points="34.5,84.8 39.3,84.8 32.6,59.9" fill="#fff" stroke="#111827" stroke-width=".45" stroke-linejoin="round"/></svg><p class="bal fala livre" style="left:35.10%;top:2.30%;width:51.00%"><span class="sr">Prof. Julio diz: </span><b class="quem" aria-hidden="true">Prof. Julio</b>Guardem os três cartões. E levem mais uma pergunta:</p><p class="bal fala livre" style="left:32.90%;top:66.90%;width:38.00%"><span class="sr">Prof. Julio diz: </span><b class="quem" aria-hidden="true">Prof. Julio</b>Depois que a mão solta, quem continua empurrando o skate?</p></figure>
-<p class="fim">Guarde essa pergunta. A resposta vem no Ato III e no Texto Temático, o próximo passo da trilha.</p><nav class="nav" aria-label="Atos da História em Quadrinhos"><a href="../ato-2/index.html">Ato II: o desenvolvimento →</a></nav></main>
-<footer>T12-HQ1 v1 · NIDEC · IFMG Campus Ouro Preto</footer>
+<p class="fim">Guarde essa pergunta. A resposta vem no Ato III e no Texto Temático, o próximo passo da trilha.</p><nav class="nav" aria-label="Atos da Física em Quadrinhos"><a href="../ato-2/index.html">Ato II: o desenvolvimento →</a></nav></main>
+<footer>T12-FQ1 v1 · NIDEC · IFMG Campus Ouro Preto</footer>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
 .aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }

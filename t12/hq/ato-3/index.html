@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>T12 · História em Quadrinhos · O fechamento</title><style>
+<title>T12 · Física em Quadrinhos · O fechamento</title><style>
 :root{--cor:#0B7A6B;--claro:#D6F1EC;--papel:#FBF8F1;--tinta:#111827;--noite:#0B1220;--ouro:#F5B301}
 *{box-sizing:border-box} body{margin:0;background:var(--papel);color:var(--tinta);overflow-x:hidden;
 font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -9,6 +9,8 @@ font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .faixa p{margin:0 0 4px;font-size:14px;opacity:.95} .faixa h1{margin:0;font-size:24px;line-height:1.15}
 @media(min-width:601px){.marca,.faixa{padding-left:52px}}   /* a aba Site fica sobre a borda esquerda */
 .prov{background:#FFF1C2;color:var(--tinta);margin:0;padding:6px 16px;font-weight:700}
+.capa{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media(min-width:601px){.capa{max-width:min(560px,calc((100vh - 48px)*2/3))}}   /* capa inteira na tela do computador */
 main{max-width:560px;margin:0 auto;padding:12px 0 40px}
 .q{margin:0 0 14px;position:relative;container-type:inline-size;border:3px solid var(--tinta);background:#fff}
 .q img{display:block;width:100%;height:auto}
@@ -37,9 +39,13 @@ text-align:center}
 .bal.livre{font-size:3.7cqw;border-width:.37cqw} .leg.livre{font-size:3.6cqw;border-width:.37cqw}
 .giz.livre{font-size:4cqw;border-width:.56cqw}
 /* o estilo comum do site (zona VISUAL) poe 17px e entrelinha 1.6 em todo paragrafo: o balao cresceria e cobriria outro */
-.q .bal.livre{font-size:3.7cqw!important;line-height:1.3!important}
-.q .leg.livre{font-size:3.6cqw!important;line-height:1.3!important}
-.q .giz.livre{font-size:4cqw!important;line-height:1.35!important;font-family:"Cascadia Mono",Consolas,monospace!important}
+.q .bal{font-size:clamp(13px,3.7cqw,20px)!important;line-height:1.3!important}
+.q .leg{font-size:clamp(13px,3.6cqw,19px)!important;line-height:1.3!important}
+.q .giz{font-size:clamp(14px,4cqw,21px)!important;line-height:1.35!important}
+.q .bal.livre{font-size:3.7cqw!important}
+.q .leg.livre{font-size:3.6cqw!important}
+.q .giz.livre{font-size:4cqw!important}
+.q .giz{font-family:"Cascadia Mono",Consolas,monospace!important}
 .bal.fala.livre::after{display:none}
 .rabichos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -101,7 +107,7 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 </head><body>
 <div class="marca">Física Conceitual 1 · versão 2</div>
 <header class="faixa"><p>Etapa 3 · T12 — As 3 Leis do Movimento de Isaac Newton · Pré-Aula · leitura alternativa ao Texto Temático</p>
-<h1>História em Quadrinhos · Ato III: O fechamento</h1></header>
+<h1>Física em Quadrinhos · Ato III: O fechamento</h1></header>
 <main><h2 class="cap">Fechamento</h2><figure class="q" id="q1">
 <img src="img/T12-HQ3-01-v1.webp" width="1080" height="1350" alt="Ao entardecer, na trilha ao lado da mina, o Prof. Julio entrega um cartão a Sofia, um a Pedro e um a Lucas." >
 <p class="leg livre" style="left:3.00%;top:3.00%;width:94.00%">O sol baixa. O Prof. Julio devolve os três cartões: agora, quem responde é a turma.</p></figure><figure class="q" id="q2">
@@ -115,8 +121,8 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 <p class="leg livre" style="left:3.00%;top:3.00%;width:94.00%">Futebol, de Candido Portinari (1935): meninos e uma bola num campo de terra. Este quadro é uma releitura original.</p><p class="leg livre" style="left:3.00%;top:89.00%;width:94.00%">O pé empurra a bola, e a bola empurra o pé.</p></figure><figure class="q" id="q6">
 <img src="img/T12-HQ3-06-v1.webp" width="1080" height="1350" alt="Caderno aberto com três desenhos a lápis: um carro de bois, um livro antigo e um menino que chuta uma bola." loading="lazy" decoding="async">
 <p class="leg livre" style="left:3.00%;top:3.00%;width:94.00%">Aristóteles viu que nada se move sem alguém empurrando. Newton viu que o empurrão só muda o movimento.</p><p class="leg livre" style="left:3.00%;top:19.00%;width:94.00%">Portinari pôs tudo isso no pé de um menino. Três cérebros, o mesmo gesto.</p></figure>
-<p class="fim">Fim da história. Na T13, o que as forças gastam e o que entregam pelo caminho: trabalho e energia.</p><nav class="nav" aria-label="Atos da História em Quadrinhos"><a href="../ato-2/index.html">← Ato II: o desenvolvimento</a></nav></main>
-<footer>T12-HQ3 v1 · NIDEC · IFMG Campus Ouro Preto</footer>
+<p class="fim">Fim da história. Na T13, o que as forças gastam e o que entregam pelo caminho: trabalho e energia.</p><nav class="nav" aria-label="Atos da Física em Quadrinhos"><a href="../ato-2/index.html">← Ato II: o desenvolvimento</a></nav></main>
+<footer>T12-FQ3 v1 · NIDEC · IFMG Campus Ouro Preto</footer>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
 .aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }

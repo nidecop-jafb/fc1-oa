@@ -1,13 +1,16 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>T11 · História em Quadrinhos · Quem empurra a peteca?</title><style>
+<title>T11 · Física em Quadrinhos · Quem empurra a peteca?</title><style>
 :root{--cor:#0B7A6B;--claro:#D6F1EC;--papel:#FBF8F1;--tinta:#111827;--noite:#0B1220;--ouro:#F5B301}
 *{box-sizing:border-box} body{margin:0;background:var(--papel);color:var(--tinta);overflow-x:hidden;
 font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .marca{background:var(--noite);color:var(--papel);padding:10px 16px;font-weight:800;font-size:15px}
 .faixa{background:var(--cor);color:#fff;padding:14px 16px}
 .faixa p{margin:0 0 4px;font-size:14px;opacity:.95} .faixa h1{margin:0;font-size:24px;line-height:1.15}
+@media(min-width:601px){.marca,.faixa{padding-left:52px}}   /* a aba Site fica sobre a borda esquerda */
 .prov{background:#FFF1C2;color:var(--tinta);margin:0;padding:6px 16px;font-weight:700}
+.capa{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media(min-width:601px){.capa{max-width:min(560px,calc((100vh - 48px)*2/3))}}   /* capa inteira na tela do computador */
 main{max-width:560px;margin:0 auto;padding:12px 0 40px}
 .q{margin:0 0 14px;position:relative;container-type:inline-size;border:3px solid var(--tinta);background:#fff}
 .q img{display:block;width:100%;height:auto}
@@ -28,11 +31,27 @@ border-right:2px solid var(--tinta);border-bottom:2px solid var(--tinta)}
 .giz{margin:0;align-self:center;max-width:94%;background:#1F3A2E;color:#F8FAF5;border:3px solid #8B5E34;
 border-radius:1.5cqw;padding:1.8cqw 3.2cqw;font:600 clamp(14px,4cqw,21px)/1.35 "Cascadia Mono",Consolas,monospace;
 text-align:center}
+.setas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.setas .rot{font:800 4.6px system-ui,Arial,sans-serif;fill:#111827;stroke:#fff;stroke-width:1.1;paint-order:stroke}
+.setas .rotc{font:italic 700 7.2px Georgia,'Times New Roman',serif;stroke:#111827;stroke-width:1.3;paint-order:stroke;stroke-linejoin:round}
+.setas .corpo{font:800 4.2px system-ui,Arial,sans-serif;stroke:#111827;stroke-width:1.4;paint-order:stroke;stroke-linejoin:round}
+.livre{position:absolute;margin:0;max-width:none;align-self:auto}
+.bal.livre{font-size:3.7cqw;border-width:.37cqw} .leg.livre{font-size:3.6cqw;border-width:.37cqw}
+.giz.livre{font-size:4cqw;border-width:.56cqw}
+/* o estilo comum do site (zona VISUAL) poe 17px e entrelinha 1.6 em todo paragrafo: o balao cresceria e cobriria outro */
+.q .bal{font-size:clamp(13px,3.7cqw,20px)!important;line-height:1.3!important}
+.q .leg{font-size:clamp(13px,3.6cqw,19px)!important;line-height:1.3!important}
+.q .giz{font-size:clamp(14px,4cqw,21px)!important;line-height:1.35!important}
+.q .bal.livre{font-size:3.7cqw!important}
+.q .leg.livre{font-size:3.6cqw!important}
+.q .giz.livre{font-size:4cqw!important}
+.q .giz{font-family:"Cascadia Mono",Consolas,monospace!important}
+.bal.fala.livre::after{display:none}
+.rabichos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cap{margin:22px 12px 10px;padding:8px 12px;background:var(--cor);color:#fff;font-size:18px;line-height:1.25;border-radius:4px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin:14px 12px 0;font-size:16px}
 .nav a{color:var(--cor);font-weight:700}
-.setas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.setas .rot{font:800 4.6px system-ui,Arial,sans-serif;fill:#111827;stroke:#fff;stroke-width:1.1;paint-order:stroke}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #q6{border-color:var(--cor)}
 .fim{margin:4px 12px 0;padding:12px 14px;background:var(--claro);border-left:6px solid var(--cor);font-size:15px}
@@ -88,7 +107,7 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 </head><body>
 <div class="marca">Física Conceitual 1 · versão 2</div>
 <header class="faixa"><p>Etapa 3 · T11 — Principais Forças da Mecânica Clássica · Pré-Aula · leitura alternativa ao Texto Temático</p>
-<h1>História em Quadrinhos · Ato I: Quem empurra a peteca?</h1></header>
+<h1>Física em Quadrinhos · Ato I: Quem empurra a peteca?</h1></header>
 <main><figure class="q" id="q1">
 <img src="img/T11-HQ1-01-v3.webp" width="1080" height="1350" alt="Plano geral da Praça Tiradentes, em Ouro Preto, num sábado de manhã: Sofia, Pedro e Lucas atravessam a praça rumo à coluna." >
 <div class="camada topo"><p class="leg">Sábado, nove da manhã. A Praça Tiradentes ainda tem mais pombos que turistas.</p></div></figure><figure class="q" id="q2">
@@ -102,8 +121,8 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 <div class="camada topo"><p class="bal pensamento esq"><span class="sr">Sofia pensa: </span><b class="quem" aria-hidden="true">Sofia</b>Parece que ela sabe alguma coisa que a gente não sabe.</p></div><div class="camada base"><p class="leg">Sofia bate mais alto. A peteca sobe, para lá em cima por um instante… e desce de bico outra vez.</p></div></figure><figure class="q" id="q6">
 <img src="img/T11-HQ1-06-v3.webp" width="1080" height="1350" alt="O Prof. Julio, com um saco de pão de queijo, segura no alto a peteca que apanhou no ar; Sofia, Pedro e Lucas olham atentos." loading="lazy" decoding="async">
 <div class="camada base"><p class="leg">O Prof. Julio, vindo da Rua Direita com pão de queijo, apanha a peteca no ar.</p><p class="bal fala esq"><span class="sr">Prof. Julio diz: </span><b class="quem" aria-hidden="true">Prof. Julio</b>Lá em cima, ninguém encosta nela. Nenhuma mão, nenhuma raquete. Quem empurra a peteca?</p></div></figure>
-<p class="fim">Guarde essa pergunta. A resposta vem no Ato II e no Texto Temático, o próximo passo da trilha.</p><nav class="nav" aria-label="Atos da História em Quadrinhos"><a href="../ato-2/index.html">Ato II: o desenvolvimento →</a></nav></main>
-<footer>T11-HQ1 v3 · NIDEC · IFMG Campus Ouro Preto</footer>
+<p class="fim">Guarde essa pergunta. A resposta vem no Ato II e no Texto Temático, o próximo passo da trilha.</p><nav class="nav" aria-label="Atos da Física em Quadrinhos"><a href="../ato-2/index.html">Ato II: o desenvolvimento →</a></nav></main>
+<footer>T11-FQ1 v3 · NIDEC · IFMG Campus Ouro Preto</footer>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
 .aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }

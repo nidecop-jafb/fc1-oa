@@ -1,13 +1,16 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>T11 · História em Quadrinhos · O fechamento</title><style>
+<title>T11 · Física em Quadrinhos · O fechamento</title><style>
 :root{--cor:#0B7A6B;--claro:#D6F1EC;--papel:#FBF8F1;--tinta:#111827;--noite:#0B1220;--ouro:#F5B301}
 *{box-sizing:border-box} body{margin:0;background:var(--papel);color:var(--tinta);overflow-x:hidden;
 font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .marca{background:var(--noite);color:var(--papel);padding:10px 16px;font-weight:800;font-size:15px}
 .faixa{background:var(--cor);color:#fff;padding:14px 16px}
 .faixa p{margin:0 0 4px;font-size:14px;opacity:.95} .faixa h1{margin:0;font-size:24px;line-height:1.15}
+@media(min-width:601px){.marca,.faixa{padding-left:52px}}   /* a aba Site fica sobre a borda esquerda */
 .prov{background:#FFF1C2;color:var(--tinta);margin:0;padding:6px 16px;font-weight:700}
+.capa{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+@media(min-width:601px){.capa{max-width:min(560px,calc((100vh - 48px)*2/3))}}   /* capa inteira na tela do computador */
 main{max-width:560px;margin:0 auto;padding:12px 0 40px}
 .q{margin:0 0 14px;position:relative;container-type:inline-size;border:3px solid var(--tinta);background:#fff}
 .q img{display:block;width:100%;height:auto}
@@ -28,11 +31,27 @@ border-right:2px solid var(--tinta);border-bottom:2px solid var(--tinta)}
 .giz{margin:0;align-self:center;max-width:94%;background:#1F3A2E;color:#F8FAF5;border:3px solid #8B5E34;
 border-radius:1.5cqw;padding:1.8cqw 3.2cqw;font:600 clamp(14px,4cqw,21px)/1.35 "Cascadia Mono",Consolas,monospace;
 text-align:center}
+.setas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.setas .rot{font:800 4.6px system-ui,Arial,sans-serif;fill:#111827;stroke:#fff;stroke-width:1.1;paint-order:stroke}
+.setas .rotc{font:italic 700 7.2px Georgia,'Times New Roman',serif;stroke:#111827;stroke-width:1.3;paint-order:stroke;stroke-linejoin:round}
+.setas .corpo{font:800 4.2px system-ui,Arial,sans-serif;stroke:#111827;stroke-width:1.4;paint-order:stroke;stroke-linejoin:round}
+.livre{position:absolute;margin:0;max-width:none;align-self:auto}
+.bal.livre{font-size:3.7cqw;border-width:.37cqw} .leg.livre{font-size:3.6cqw;border-width:.37cqw}
+.giz.livre{font-size:4cqw;border-width:.56cqw}
+/* o estilo comum do site (zona VISUAL) poe 17px e entrelinha 1.6 em todo paragrafo: o balao cresceria e cobriria outro */
+.q .bal{font-size:clamp(13px,3.7cqw,20px)!important;line-height:1.3!important}
+.q .leg{font-size:clamp(13px,3.6cqw,19px)!important;line-height:1.3!important}
+.q .giz{font-size:clamp(14px,4cqw,21px)!important;line-height:1.35!important}
+.q .bal.livre{font-size:3.7cqw!important}
+.q .leg.livre{font-size:3.6cqw!important}
+.q .giz.livre{font-size:4cqw!important}
+.q .giz{font-family:"Cascadia Mono",Consolas,monospace!important}
+.bal.fala.livre::after{display:none}
+.rabichos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cap{margin:22px 12px 10px;padding:8px 12px;background:var(--cor);color:#fff;font-size:18px;line-height:1.25;border-radius:4px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin:14px 12px 0;font-size:16px}
 .nav a{color:var(--cor);font-weight:700}
-.setas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.setas .rot{font:800 4.6px system-ui,Arial,sans-serif;fill:#111827;stroke:#fff;stroke-width:1.1;paint-order:stroke}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #q6{border-color:var(--cor)}
 .fim{margin:4px 12px 0;padding:12px 14px;background:var(--claro);border-left:6px solid var(--cor);font-size:15px}
@@ -88,22 +107,22 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 </head><body>
 <div class="marca">Física Conceitual 1 · versão 2</div>
 <header class="faixa"><p>Etapa 3 · T11 — Principais Forças da Mecânica Clássica · Pré-Aula · leitura alternativa ao Texto Temático</p>
-<h1>História em Quadrinhos · Ato III: O fechamento</h1></header>
+<h1>Física em Quadrinhos · Ato III: O fechamento</h1></header>
 <main><h2 class="cap">Fechamento</h2><figure class="q" id="q1">
 <img src="img/T11-HQ3-01-v3.webp" width="1080" height="1350" alt="Ao entardecer de sexta-feira, Sofia, Pedro e Lucas voltam à Praça Tiradentes; Sofia leva uma folha cheia de setas." >
 <div class="camada topo"><p class="leg">Sexta-feira, fim de tarde. Os três voltam à Praça Tiradentes com a folha das oito situações cheia de setas.</p></div></figure><figure class="q" id="q2">
 <img src="img/T11-HQ3-02-v3.webp" width="1080" height="1350" alt="Sofia bate a peteca para cima e os três falam as forças em sequência. Setas na peteca subindo: Peso e Arrasto, ambos para baixo." loading="lazy" decoding="async">
-<svg class="setas" viewBox="0 0 100 125" aria-hidden="true" focusable="false"><defs><marker id="pc" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker><marker id="po" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M1.5,2 L8.5,5 L1.5,8 z" fill="#F5B301"/></marker></defs><line x1="49.0" y1="23.8" x2="49.0" y2="38.8" stroke="#111827" stroke-width="2.3" marker-end="url(#pc)"/><line x1="49.0" y1="23.8" x2="49.0" y2="38.8" stroke="#F5B301" stroke-width="1.1" marker-end="url(#po)"/><text x="49.0" y="45.9" text-anchor="middle" class="rot">P</text><line x1="53.0" y1="18.8" x2="53.0" y2="28.8" stroke="#111827" stroke-width="2.3" marker-end="url(#pc)" stroke-dasharray="2.6 1.8"/><line x1="53.0" y1="18.8" x2="53.0" y2="28.8" stroke="#F5B301" stroke-width="1.1" marker-end="url(#po)" stroke-dasharray="2.6 1.8"/><text x="53.0" y="35.9" text-anchor="middle" class="rot">Ar</text></svg><div class="camada topo"><p class="bal fala esq"><span class="sr">Sofia diz: </span><b class="quem" aria-hidden="true">Sofia</b>Peso: a Terra, vertical, para baixo.</p></div><div class="camada base"><p class="bal fala dir"><span class="sr">Lucas diz: </span><b class="quem" aria-hidden="true">Lucas</b>Aerodinâmica: o ar. Arrasto contra o movimento.</p><p class="bal fala esq"><span class="sr">Pedro diz: </span><b class="quem" aria-hidden="true">Pedro</b>E, no golpe, Compressão da mão: Normal e um pouco de Atrito.</p></div></figure><figure class="q" id="q3">
+<svg class="setas" viewBox="0 0 100 125" aria-hidden="true" focusable="false"><defs><marker id="pc2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker><marker id="po2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M1.5,2 L8.5,5 L1.5,8 z" fill="#F5B301"/></marker></defs><line x1="49.0" y1="23.8" x2="49.0" y2="38.8" stroke="#111827" stroke-width="2.3" marker-end="url(#pc2)"/><line x1="49.0" y1="23.8" x2="49.0" y2="38.8" stroke="#F5B301" stroke-width="1.1" marker-end="url(#po2)"/><text x="49.0" y="45.9" text-anchor="middle" class="rot">P</text><line x1="53.0" y1="18.8" x2="53.0" y2="28.8" stroke="#111827" stroke-width="2.3" marker-end="url(#pc2)" stroke-dasharray="2.6 1.8"/><line x1="53.0" y1="18.8" x2="53.0" y2="28.8" stroke="#F5B301" stroke-width="1.1" marker-end="url(#po2)" stroke-dasharray="2.6 1.8"/><text x="53.0" y="35.9" text-anchor="middle" class="rot">Ar</text></svg><div class="camada topo"><p class="bal fala esq"><span class="sr">Sofia diz: </span><b class="quem" aria-hidden="true">Sofia</b>Peso: a Terra, vertical, para baixo.</p></div><div class="camada base"><p class="bal fala dir"><span class="sr">Lucas diz: </span><b class="quem" aria-hidden="true">Lucas</b>Aerodinâmica: o ar. Arrasto contra o movimento.</p><p class="bal fala esq"><span class="sr">Pedro diz: </span><b class="quem" aria-hidden="true">Pedro</b>E, no golpe, Compressão da mão: Normal e um pouco de Atrito.</p></div></figure><figure class="q" id="q3">
 <img src="img/T11-HQ3-03-v3.webp" width="1080" height="1350" alt="A peteca cai de bico na mão aberta de Lucas, que responde à pergunta do Prof. Julio; Sofia e Pedro sorriem ao fundo." loading="lazy" decoding="async">
 <div class="camada base"><p class="bal fala esq"><span class="sr">Lucas diz: </span><b class="quem" aria-hidden="true">Lucas</b>Ninguém encosta nela lá em cima. Quem exerce força está longe: a Terra embaixo e o ar em volta.</p></div></figure><figure class="q" id="q4">
 <img src="img/T11-HQ3-04-v3.webp" width="1080" height="1350" alt="Sofia, sentada nos degraus da coluna da Praça Tiradentes, olha pensativa a torre do relógio contra o céu do entardecer." loading="lazy" decoding="async">
 <div class="camada topo"><p class="bal pensamento dir"><span class="sr">Sofia pensa: </span><b class="quem" aria-hidden="true">Sofia</b>O que está parado tem as forças equilibradas. O que se move… alguma não se equilibra.</p><p class="leg">Na T12, as Leis de Newton vão dizer o que uma resultante não nula faz com o movimento.</p></div></figure><h2 class="cap">Ciência e Arte</h2><figure class="q" id="q5">
 <img src="img/T11-HQ3-05-v3.webp" width="1080" height="1350" alt="Releitura original, em cores chapadas, de balões acesos sobre igrejas de Ouro Preto à noite. Setas num balão: Empuxo para cima, maior que o Peso." loading="lazy" decoding="async">
-<svg class="setas" viewBox="0 0 100 125" aria-hidden="true" focusable="false"><defs><marker id="pc" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker><marker id="po" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M1.5,2 L8.5,5 L1.5,8 z" fill="#F5B301"/></marker></defs><line x1="48.0" y1="67.5" x2="48.0" y2="50.0" stroke="#111827" stroke-width="2.3" marker-end="url(#pc)"/><line x1="48.0" y1="67.5" x2="48.0" y2="50.0" stroke="#F5B301" stroke-width="1.1" marker-end="url(#po)"/><text x="48.0" y="46.1" text-anchor="middle" class="rot">F<tspan dy="1.3" font-size="3.2">emp</tspan></text><line x1="48.0" y1="71.2" x2="48.0" y2="80.0" stroke="#111827" stroke-width="2.3" marker-end="url(#pc)"/><line x1="48.0" y1="71.2" x2="48.0" y2="80.0" stroke="#F5B301" stroke-width="1.1" marker-end="url(#po)"/><text x="48.0" y="87.1" text-anchor="middle" class="rot">P</text></svg><div class="camada topo"><p class="leg">Guignard pintou Ouro Preto: Noite de São João (1942). Aqui, uma releitura original: o Empuxo do ar supera o Peso do balão.</p><p class="leg">Soltar balão, hoje, é crime ambiental (Lei 9.605/1998).</p></div></figure><figure class="q" id="q6">
+<svg class="setas" viewBox="0 0 100 125" aria-hidden="true" focusable="false"><defs><marker id="pc5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker><marker id="po5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M1.5,2 L8.5,5 L1.5,8 z" fill="#F5B301"/></marker></defs><line x1="48.0" y1="67.5" x2="48.0" y2="50.0" stroke="#111827" stroke-width="2.3" marker-end="url(#pc5)"/><line x1="48.0" y1="67.5" x2="48.0" y2="50.0" stroke="#F5B301" stroke-width="1.1" marker-end="url(#po5)"/><text x="48.0" y="46.1" text-anchor="middle" class="rot">F<tspan dy="1.3" font-size="3.2">emp</tspan></text><line x1="48.0" y1="71.2" x2="48.0" y2="80.0" stroke="#111827" stroke-width="2.3" marker-end="url(#pc5)"/><line x1="48.0" y1="71.2" x2="48.0" y2="80.0" stroke="#F5B301" stroke-width="1.1" marker-end="url(#po5)"/><text x="48.0" y="87.1" text-anchor="middle" class="rot">P</text></svg><div class="camada topo"><p class="leg">Guignard pintou Ouro Preto: Noite de São João (1942). Aqui, uma releitura original: o Empuxo do ar supera o Peso do balão.</p><p class="leg">Soltar balão, hoje, é crime ambiental (Lei 9.605/1998).</p></div></figure><figure class="q" id="q6">
 <img src="img/T11-HQ3-06-v3.webp" width="1080" height="1350" alt="À noite, Sofia, de costas no meio da Praça Tiradentes vazia, olha o céu com as primeiras estrelas e a torre do relógio ao longe." loading="lazy" decoding="async">
 <div class="camada topo"><p class="leg">“A força, com o movimento corporal, e a gravidade, com a resistência, são as quatro potências externas…” (Leonardo da Vinci)</p><p class="bal pensamento dir"><span class="sr">Sofia pensa: </span><b class="quem" aria-hidden="true">Sofia</b>Leonardo, Hooke e Guignard: três cérebros, o mesmo gesto.</p></div></figure>
-<p class="fim">Fim da história. Na T12, as Leis de Newton: o que uma resultante não nula faz com o movimento.</p><nav class="nav" aria-label="Atos da História em Quadrinhos"><a href="../ato-2/index.html">← Ato II: o desenvolvimento</a></nav></main>
-<footer>T11-HQ3 v3 · NIDEC · IFMG Campus Ouro Preto</footer>
+<p class="fim">Fim da história. Na T12, as Leis de Newton: o que uma resultante não nula faz com o movimento.</p><nav class="nav" aria-label="Atos da Física em Quadrinhos"><a href="../ato-2/index.html">← Ato II: o desenvolvimento</a></nav></main>
+<footer>T11-FQ3 v3 · NIDEC · IFMG Campus Ouro Preto</footer>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
 .aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
