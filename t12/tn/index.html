@@ -882,6 +882,8 @@ let precargaAtiva = false;
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
   setupInputListeners();
+  /* No site, quem escolhe a versão é o sistema (autor, 2026-12-26): os botões só aparecem no arquivo local */
+  if (typeof COLETA_URL !== 'undefined' && COLETA_URL) mostrarSeletor(false);
   checkLocalStorage();
 });
 
@@ -1623,14 +1625,19 @@ function aplicarConfigOA(cfg) {
 
 /* Pre-carga da versao A/B/C (chamada pelo coletor apos identificar o RA).
    Estado salvo do estudante SEMPRE prevalece — nunca descartar trabalho. */
+function mostrarSeletor(sim) {
+  ['versionLabel', 'versionSelector'].forEach(id => { document.getElementById(id).style.display = sim ? '' : 'none'; });
+}
+
 function aplicarPrecargaOA(aluno) {
   const modo = OA_CFG.versao_precarga;
-  if (modo === 'livre') return;
+  if (modo === 'livre') { mostrarSeletor(true); return; }
   let alvo = null;
   if (modo === 'A' || modo === 'B' || modo === 'C') alvo = modo;
   else if (modo === 'auto' && aluno && aluno.ra) alvo = ['A','B','C'][parseInt(aluno.ra, 10) % 3];
-  if (!alvo && !currentVersion) return; /* auto sem RA e sem estado salvo: escolha livre */
+  if (!alvo && !currentVersion) { mostrarSeletor(true); return; } /* auto sem RA e sem estado salvo: escolha livre */
   precargaAtiva = true;
+  mostrarSeletor(true);
   if (!currentVersion && alvo) {
     switchVersion(alvo);
     toast('info', 'Versão ' + alvo + ' carregada automaticamente para você');
@@ -1644,7 +1651,7 @@ function travarSeletorVersao() {
     if (btn.dataset.v !== currentVersion) btn.classList.add('locked');
   });
   const lbl = document.getElementById('versionLabel');
-  if (lbl) lbl.textContent = 'Versão definida automaticamente';
+  if (lbl) lbl.textContent = 'Sua versão, escolhida pelo sistema';
 }
 
 /* ============================================================
