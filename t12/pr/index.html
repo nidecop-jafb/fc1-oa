@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T12 &middot; As 3 Leis do Movimento de Isaac Newton &mdash; Estudante</title>
+<title>T12 · As 3 Leis do Movimento de Isaac Newton — Provinha</title>
 <style>
-  input, button, select, textarea { font-family: inherit; }
 :root {
   --azul: oklch(0.65 0.22 45);
   --azul-claro: oklch(0.72 0.19 45);
@@ -26,7 +25,7 @@
   --hover-bg: oklch(0.22 0.02 260);
   --r: 0px;
   --r-sm: 0px;
-  --font: 'Courier New', Courier, monospace;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
   --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
 }
@@ -96,7 +95,7 @@ body {
 .restore-banner .btn-discard { background: transparent; color: var(--ouro); border: 1px solid var(--ouro); }
 
 /* PROGRESS BAR */
-.progress-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin-bottom: 24px; }
+.progress-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; margin-bottom: 24px; }
 .progress-seg {
   height: 6px; background: var(--cinza-claro);
   border-radius: var(--r-sm); transition: background 0.3s;
@@ -270,10 +269,7 @@ body {
   text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;
 }
 .score-breakdown {
-  /* flex-wrap: com 8 questoes a linha unica estourava 375 px e o celular
-     ganhava rolagem lateral (medido em T08 e T09). */
-  display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 8px 16px; margin-top: 12px; max-width: 100%;
+  display: flex; justify-content: center; gap: 16px; margin-top: 12px;
   font-family: var(--mono); font-size: 0.75rem; color: var(--cinza);
 }
 .score-breakdown span { display: flex; align-items: center; gap: 4px; }
@@ -363,6 +359,84 @@ body {
   .id-form label { color: #555; }
   .id-form input, .id-form select { background: #fff; border-color: #ccc; color: #111; }
 }
+/* ── MOLDE PP-v5 (T12 em diante, 2026-12-26): letra maior, cinza legível, sem etiquetas ── */
+:root { --cinza: oklch(0.78 0.02 260); }
+.header-sub { font-size: 1rem; }
+.intro-box, .phase-desc, .confirm-text { font-size: 1.0625rem; }
+.phase-sep .phase-label, .phase-sep .phase-range { font-size: .9rem; }
+.phase-sep .phase-name { font-size: 1.1rem; }
+.id-form label, .just-label, .char-counter { font-size: .9rem; letter-spacing: 0; text-transform: none; }
+.id-form input, .id-form select, .q-textarea { font-size: 1.0625rem; }
+.q-num { font-size: 1rem; }
+.q-text, .alt-btn { font-size: 1.0625rem; line-height: 1.6; }
+.q-nota { display: block; margin-top: 8px; font-size: 1rem; color: var(--cinza); }
+.q-fig { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto 14px; }
+.q-esq { background: #fff; max-width: 460px; }
+.alt-btn.locked { opacity: .85; }
+.alt-btn.correta, .alt-btn.errada { opacity: 1; }
+.fb-box { font-size: 1.0625rem; }
+.fb-titulo { font-size: 1rem; text-transform: none; letter-spacing: 0; }
+.fb-box.err .fb-titulo, .alt-btn.errada .alt-letra { color: oklch(0.78 0.14 25); }
+.fb-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fb-links span { flex-basis: 100%; color: var(--cinza); }
+.fb-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid var(--ouro); color: var(--ouro); text-decoration: none; font-weight: 700; font-size: 1rem; }
+/* fecho: despedida em destaque, cartões com ícone, faixa institucional */
+.encerramento { border-top: 0; padding: 0 16px; margin-top: 44px; }
+.encerramento .fecho-frase { font-family: var(--font); font-size: 1.6rem; font-weight: 700; line-height: 1.35; padding: 26px 18px; background: var(--superficie); border-top: 4px solid var(--ouro); border-bottom: 1px solid var(--cinza-borda); }
+.encerramento .fecho-frase strong { color: var(--ouro); font-weight: 900; }
+.encerramento .fecho-acao { text-transform: none; font-size: 1.15rem; color: var(--texto); margin-top: 28px; }
+.fecho-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+.fecho-links a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px 10px 18px; background: var(--superficie); border: 1px solid var(--cinza-borda); border-top: 4px solid var(--cor); color: var(--texto); text-decoration: none; line-height: 1.3; transition: transform .15s, border-color .15s; }
+.fecho-links a:hover, .fecho-links a:focus-visible { transform: translateY(-3px); border-color: var(--cor); }
+.fecho-links svg { width: 52px; height: 52px; fill: none; stroke: var(--cor); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
+.fecho-links svg .cheio { fill: var(--cor); stroke: none; }
+.fc-verbo { color: var(--cor); font-size: 1rem; font-weight: 700; }
+.fc-nome { font-size: 1.0625rem; font-weight: 700; margin-top: 2px; }
+.cx-tt { --cor: oklch(0.85 0.18 95); } .cx-rv { --cor: oklch(0.72 0.19 45); } .cx-md { --cor: oklch(0.76 0.15 150); } .cx-fq { --cor: oklch(0.76 0.13 235); }
+.encerramento .fecho-nidec { margin-top: 28px; padding: 18px 16px; border-top: 1px solid var(--cinza-borda); font-size: 1rem; }
+.encerramento .fecho-nidec > div svg { width: 46px; height: 46px; }
+.footer-line { font-size: .95rem; }
+@media (max-width: 600px) { .fecho-links { grid-template-columns: 1fr 1fr; } .encerramento { padding: 0 12px; } .encerramento .fecho-frase { font-size: 1.25rem; padding: 22px 8px; } }
+@media (max-width: 600px) { .alt-btn { font-size: 1.0625rem; } }
+@media print { .fb-links, .fecho-links { display: none; } }
+/* ── MOLDE TN-v5: o que é só do Testinho ── */
+.intro-box { background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: 4px solid var(--azul); padding: 16px 20px; margin-bottom: 20px; }
+.intro-box strong { color: var(--ouro); }
+.version-label { font-size: .9rem; letter-spacing: 0; text-transform: none; }
+.version-btn { font-size: 1.0625rem; text-transform: none; letter-spacing: 0; }
+.version-btn.locked:not(.active) { display: none; }
+.version-btn.locked { opacity: 1; }
+.restore-banner { font-size: 1rem; } .restore-banner button { font-size: .9rem; min-height: 44px; }
+.q-dica { font-size: 1rem; color: var(--cinza); }
+.check-item, .vf-texto { font-size: 1.0625rem; line-height: 1.6; }
+.check-item { min-height: 44px; }
+.check-box { width: 24px; height: 24px; font-size: 1rem; }
+.vf-btn { width: 48px; height: 44px; font-size: 1.0625rem; color: var(--texto); }
+.vf-item { flex-wrap: wrap; }
+.vf-texto { flex: 1 1 60%; }
+.vf-resultado { flex-basis: 100%; font-family: var(--font); font-size: 1rem; line-height: 1.55; margin-top: 2px; }
+.assoc { display: flex; flex-direction: column; gap: 10px; }
+.assoc-item { background: var(--input-bg); border: 1px solid var(--cinza-borda); padding: 12px 14px; }
+.assoc-item label { display: block; font-size: 1.0625rem; line-height: 1.5; margin-bottom: 8px; }
+.assoc-item select { width: 100%; min-height: 46px; padding: 8px 10px; font-family: var(--font); font-size: 1.0625rem; background: var(--superficie); color: var(--texto); border: 1px solid var(--cinza-borda); }
+.assoc-item select:disabled { opacity: 1; }
+.assoc-item.certa { border-color: var(--verde); background: var(--verde-claro); }
+.assoc-item.errada { border-color: var(--erro); background: var(--erro-claro); }
+.assoc-res { font-size: 1rem; margin-top: 8px; }
+.q-feedback, .q-feedback.ok, .q-feedback.nok, .q-feedback.parcial { color: var(--texto); font-size: 1.0625rem; }
+.q-feedback .fb-level { font-size: 1.0625rem; margin-bottom: 8px; }
+.q-feedback .fb-title { font-size: 1.0625rem; }
+.q-feedback.ok .fb-title { color: var(--verde); } .q-feedback.nok .fb-title { color: oklch(0.78 0.14 25); } .q-feedback.parcial .fb-title { color: var(--ouro); }
+.score-label, .score-breakdown { font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.score-breakdown { flex-wrap: wrap; }
+@media (max-width: 600px) { .alt-btn, .check-item { font-size: 1.0625rem; } .vf-item { flex-direction: row; } .vf-texto { flex-basis: 100%; } }
+@media print { .q-feedback, .q-feedback.ok, .q-feedback.nok { color: #111; } }
+.fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
+.fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 /* ── Coleta (login RA + envio) ── */
 .coleta-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .coleta-overlay[hidden], .coleta-status[hidden], .coleta-retry[hidden] { display: none !important; }
@@ -381,15 +455,33 @@ body {
 .coleta-status.ok { border-color: var(--verde, #4CAF7D); color: var(--verde, #4CAF7D); }
 .coleta-status.falha { border-color: var(--erro, #E05252); color: var(--erro, #E05252); }
 .coleta-retry { background: transparent; border: 1px solid var(--erro, #E05252); color: var(--erro, #E05252); font-family: var(--mono, monospace); font-size: 0.8rem; padding: 6px 12px; cursor: pointer; }
+.coleta-pend { flex-basis: 100%; font-family: var(--mono, monospace); font-size: 0.85rem; line-height: 1.5; color: #ddd; border-top: 1px solid #333; padding-top: 10px; }
+.coleta-pend p { margin: 0 0 8px; }
+.coleta-pend-lista { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; }
+.coleta-pend-lista span, .coleta-pend-lista a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border: 1px solid #555; text-decoration: none; font-weight: 700; }
+.coleta-pend-lista span { color: var(--verde, #4CAF7D); border-color: var(--verde, #4CAF7D); }
+.coleta-pend-lista a { color: #000; background: var(--ouro, #C8A84B); border-color: var(--ouro, #C8A84B); }
 @media print { .coleta-overlay, .coleta-status { display: none !important; } }
-.fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
-.fecho-marcas svg { width: 30px; height: 30px; display: block; }
-.fecho-marcas a, .fa-marcas a { display: flex; }
-.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
-.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
-.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 </style>
-<!-- TOPO-FC1-CABECA:INICIO -->
+<style data-fc1-tema="fixo">/* tema claro do site: letra branca onde o fundo fica escuro */
+html[data-tema="claro"] :is(.badge, .piazzi-yt, .btn-submit, .btn-export) { color: #fff !important; }
+html[data-tema="claro"] .btn-submit { background: #9A3412 !important; }
+html[data-tema="claro"] .btn-export { background: #1F6B3A !important; }.rcp { margin-top: 14px; padding: 14px; background: var(--input-bg); border: 1px solid var(--cinza-borda); font-size: 1.0625rem; line-height: 1.7; }
+.rcp-t { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--cinza-borda); color: var(--ouro); }
+.rcp-t span { color: oklch(0.75 0.02 260); }
+.rcp-l { display: flex; gap: 10px; margin-bottom: 8px; }
+.rcp-l > b { flex: 0 0 1.7em; height: 1.7em; line-height: 1.7em; text-align: center; background: var(--ouro); color: oklch(0.14 0.02 260); font-size: .9em; }
+.rcp-l > div { flex: 1; min-width: 0; }
+.rcp-l > div > strong { display: block; color: var(--ouro); }
+.rcp-e { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--cinza-borda); }
+.rcp-e .rcp-l > b { background: none; color: oklch(0.75 0.02 260); border: 1px solid var(--cinza-borda); }
+.rcp-e .rcp-l > div > strong { color: var(--texto); }
+.rcp-c { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--cinza-borda); }
+.rcp-c > strong { display: block; color: var(--ouro); }
+@media (max-width: 600px) { .rcp { padding: 12px 10px; } .rcp-e { padding-left: 0; border-left: 0; } }
+@media print { .rcp { background: #fff; } .rcp *, .rcp-l > b { color: #111 !important; background: none; } }
+</style>
+<style>@media(max-width:600px){:root{--mv:0}}.tf{font-size:calc(var(--fs)*1%)}.nw{white-space:nowrap}.vt{font-family:var(--serif);font-style:italic;position:relative;display:inline-block}.vt::before{content:'\2192';position:absolute;left:50%;top:-.62em;transform:translateX(-50%);font-size:.72em;font-style:normal;line-height:1}.jt{display:inline-block}.jt.bl{display:block;width:100%}:is(.alt-btn,.check-item)>span:has(>.jt){flex:1;min-width:0}.q-cena{display:block;width:100%;margin:0 auto 14px}.q-cena svg{display:block;width:100%;height:auto;background:#fff;font-family:"Segoe UI",Roboto,Arial,sans-serif}</style><!-- TOPO-FC1-CABECA:INICIO -->
 <script data-fc1-tema="fixo">(function () {
   var h = document.documentElement, t, l;
   try { t = localStorage.getItem('fc1-tema'); l = localStorage.getItem('fc1-letra'); } catch (e) { /* sem localStorage */ }
@@ -615,7 +707,7 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
       <h1><span class="trilha-code">T12</span> &middot; As 3 Leis do Movimento de Isaac Newton</h1>
       <span class="badge">Provinha (PR)</span>
     </div>
-    <div class="header-sub">2 quest&otilde;es &middot; 10 pontos &middot; 10 min</div>
+    <div class="header-sub">O &uacute;ltimo passo da Aula &middot; cerca de 10 min</div>
   </header>
 
   <!-- PIAZZI BAR -->
@@ -625,8 +717,14 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
     <span class="piazzi-tag">Escrever</span>
     <span class="piazzi-tag">Medir</span>
     <span class="piazzi-text">ouvindo m&uacute;sica instrumental</span>
-    <a class="piazzi-yt" href="https://music.youtube.com/playlist?list=OLAK5uy_k2K52NQMTbkvnYWW1QUNcUpKtn_Tt3q00&amp;si=5Y9RIXnT0HX_sCd_" target="_blank" rel="noopener">YouTube Music</a>
-    <span class="piazzi-text">Yamandu Costa e Facundo Rodriguez &mdash; Guitarras Pal Sur &middot; 2026 &middot; 14 m&uacute;sicas &middot; 44 min</span>
+    <a class="piazzi-yt" href="https://music.youtube.com/playlist?list=PLXyZd3QdGENs" target="_blank" rel="noopener">YouTube Music</a>
+    <span class="piazzi-text">Yamandu Costa &mdash; sele&ccedil;&atilde;o instrumental &middot; viol&atilde;o de 7 cordas</span>
+  </div>
+
+  <div class="intro-box">
+    A aula termina aqui: veja o que ela <strong>deixou com voc&ecirc;</strong>. S&atilde;o 2 quest&otilde;es, que somam 10 pontos, e
+    <strong>valem nota</strong>. Responda sem consulta; pode usar calculadora. Depois de enviar, voc&ecirc; v&ecirc; a corre&ccedil;&atilde;o
+    com a resolu&ccedil;&atilde;o em 5 passos. O envio &eacute; &uacute;nico.
   </div>
 
   <!-- VERSION SELECTOR -->
@@ -664,8 +762,8 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 
   <!-- SCORE BOX -->
   <div class="score-box" id="scoreBox">
-    <div class="score-value" id="scoreValue">0/10</div>
-    <div class="score-label">Pontuação Final</div>
+    <div class="score-value" id="scoreValue">0 de 10</div>
+    <div class="score-label">Sua pontuação</div>
     <div class="score-breakdown" id="scoreBreakdown"></div>
   </div>
 
@@ -688,13 +786,19 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 </div>
 
 <div class="encerramento">
-  <div class="fecho-frase">Terminamos por aqui, um abraço, e até o próximo encontro.</div>
-  <div class="fecho-acao">Aula encerrada! Agora, a <strong>Pós-aula</strong>: a sessão T07-S1, no site.</div>
-  <div class="fecho-nidec"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>Trilhas de Aprendizagem em Física é uma metodologia que faz parte de um esforço do NIDEC+CODAFIS em inovar no ensino de física aplicada ao ensino técnico em Mineração.</div>
+  <div class="fecho-frase">Terminamos por aqui, <span style="white-space:nowrap"><strong>um abra&ccedil;o</strong>,</span><br>e at&eacute; o pr&oacute;ximo encontro!</div>
+  <div class="fecho-acao">Voc&ecirc; concluiu a Aula: a pr&oacute;xima parada &eacute; a <strong>Tarefa M&iacute;nima</strong>!<br>Quer rever algo antes? Escolha:</div>
+  <div class="fecho-links">
+    <a class="cx-tt" href="https://nidecop-jafb.github.io/fc1-oa/t12/tt/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-11-5-18-5v29c7 0 13 1 18 5 5-4 11-5 18-5V7c-7 0-13 1-18 5z"/><path d="M24 12v29M12 15c3 .3 5 1 7 2M12 23c3 .3 5 1 7 2M36 15c-3 .3-5 1-7 2M36 23c-3 .3-5 1-7 2"/></svg><span class="fc-verbo">Ler</span><span class="fc-nome">Texto Tem&aacute;tico</span></a>
+    <a class="cx-rv" href="https://nidecop-jafb.github.io/fc1-oa/t12/rv/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="3"/><path d="M20 16l11 6-11 6z" class="cheio"/><path d="M16 41h16"/></svg><span class="fc-verbo">Assistir</span><span class="fc-nome">Resumo em V&iacute;deo</span></a>
+    <a class="cx-md" href="https://nidecop-jafb.github.io/fc1-oa/t12/md/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 28v-4a17 17 0 0 1 34 0v4"/><rect x="5" y="27" width="8" height="13" rx="3" class="cheio"/><rect x="35" y="27" width="8" height="13" rx="3" class="cheio"/></svg><span class="fc-verbo">Ouvir</span><span class="fc-nome">Resumo em &Aacute;udio</span></a>
+    <a class="cx-fq" href="https://nidecop-jafb.github.io/fc1-oa/t12/hq/ato-1/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 7h36v24H26l-8 9v-9H6z"/><circle cx="16" cy="19" r="2" class="cheio"/><circle cx="24" cy="19" r="2" class="cheio"/><circle cx="32" cy="19" r="2" class="cheio"/></svg><span class="fc-verbo">Imaginar</span><span class="fc-nome">F&iacute;sica em Quadrinhos</span></a>
+  </div>
+  <div class="fecho-nidec"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>Trilhas de Aprendizagem em F&iacute;sica &eacute; uma metodologia que faz parte de um esfor&ccedil;o do NIDEC+CODAFIS em inovar no ensino de f&iacute;sica aplicada ao ensino t&eacute;cnico em Minera&ccedil;&atilde;o.</div>
 </div>
 
 <div class="footer-line">
-  IFMG &mdash; Campus Ouro Preto &middot; FC1 &middot; T12 &middot; J. Azevedo &amp; F. Beato &middot; 2026
+  IFMG &mdash; Campus Ouro Preto &middot; FC1 &middot; T12 &middot; Julio Azevedo &middot; 2026
 </div>
 
 <div class="toast-container" id="toastContainer"></div>
@@ -725,272 +829,46 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-m
 <script>
 /* ============================================================
    BANCO DE QUESTÕES — 3 VERSÕES (A, B, C) × 2 QUESTÕES
-   Provinha (PR-v2 digital) — Q1 Pensamento Quantitativo (MC, 4 pt) +
-   Q2 Pensamento Qualitativo (VF, 6 pt) — plano FC1 v3, 10 min = 10 pt
    ============================================================ */
 
 const BANCO = {
-  "A": [
-    {
-      "id": "T12-PR-Q1-A",
-      "num": 1,
-      "bloom": "L3",
-      "pts": 4,
-      "tipo": "MC",
-      "tipoLabel": "Pensamento Quantitativo",
-      "enunciado": "Um <strong>caminhão fora de estrada de 20 000 kg<\/strong> faz uma curva de <strong>raio 50 m<\/strong> na rampa da cava, com velocidade de módulo constante <strong>10 m/s<\/strong>. <strong>Qual é o módulo da força resultante centrípeta sobre o caminhão?<\/strong>",
-      "opcoes": [
-        {
-          "letra": "A",
-          "texto": "4 000 N"
-        },
-        {
-          "letra": "B",
-          "texto": "40 000 N"
-        },
-        {
-          "letra": "C",
-          "texto": "40 000 m/s²"
-        },
-        {
-          "letra": "D",
-          "texto": "200 000 N"
-        }
-      ],
-      "correta": "B",
-      "feedbacks": {
-        "A": {
-          "ok": false,
-          "html": "<div class=\"fb-title\">❌ Atenção!<\/div><div class=\"fb-level\"><strong>① CORREÇÃO:<\/strong> A velocidade entra ao quadrado: 10² = 100. Com 10 no lugar de 100, a força sai dez vezes menor.<\/div><div class=\"fb-level\"><strong>② ERRO E2:<\/strong> Estrutura da operação.<\/div><div class=\"fb-level\"><strong>③ ORIENTAÇÃO:<\/strong> Volte ao Passo 4 (<em>Minha solução<\/em>): equacionar, calcular e comparar com as alternativas. Refaça com o livro, pp. 100–105 (sessão T06-S3).<\/div>"
-        },
-        "B": {
-          "ok": true,
-          "html": "<div class=\"fb-title\">✔ Correto!<\/div><div class=\"fb-level\"><strong>① VALIDAÇÃO:<\/strong> F = m·v²/R = 20 000 × 100 ÷ 50 = 40 000 N.<\/div><div class=\"fb-level\"><strong>② REFORÇO:<\/strong> É o atrito dos pneus com a pista que tem de dar conta desses 40 000 N; pista molhada pede velocidade menor.<\/div><div class=\"fb-level\"><strong>③ EXTENSÃO:<\/strong> Resolução condensada: F = 20 000 × 10² ÷ 50 = 40 000 N.<\/div>"
-        },
-        "C": {
-          "ok": false,
-          "html": "<div class=\"fb-title\">❌ Atenção!<\/div><div class=\"fb-level\"><strong>① CORREÇÃO:<\/strong> O número está certo, mas a pergunta é a força, em newtons; m/s² é unidade de aceleração.<\/div><div class=\"fb-level\"><strong>② ERRO E6:<\/strong> Conversão de grandeza derivada.<\/div><div class=\"fb-level\"><strong>③ ORIENTAÇÃO:<\/strong> Volte ao Passo 5 (<em>Confiro e respondo<\/em>): conferir se o número faz sentido, comparar e marcar uma ou mais alternativas. Refaça com o livro, pp. 100–105 (sessão T06-S3).<\/div>"
-        },
-        "D": {
-          "ok": false,
-          "html": "<div class=\"fb-title\">❌ Atenção!<\/div><div class=\"fb-level\"><strong>① CORREÇÃO:<\/strong> m·v (20 000 × 10) é quantidade de movimento, não força. A centrípeta é m·v²/R.<\/div><div class=\"fb-level\"><strong>② ERRO E5:<\/strong> Modelo mental.<\/div><div class=\"fb-level\"><strong>③ ORIENTAÇÃO:<\/strong> Volte ao Passo 3 (<em>Qual é o desenho?<\/em>): escolher estratégia ou estimar o resultado. Refaça com o livro, pp. 100–105 (sessão T06-S3).<\/div>"
-        }
-      }
-    },
-    {
-      "id": "T12-PR-Q2-A",
-      "num": 2,
-      "bloom": "L4",
-      "pts": 6,
-      "tipo": "VF",
-      "tipoLabel": "Pensamento Qualitativo",
-      "enunciado": "O motorista do caminhão anotou: <em>“Na curva da rampa o velocímetro marcou sempre 36 km/h. Então, nesse trecho, o caminhão não teve aceleração.”<\/em> <strong>Julgue uma por uma: marque V ou F em cada afirmação.<\/strong>",
-      "afirmacoes": [
-        {
-          "texto": "O velocímetro mostra só o módulo da velocidade.",
-          "correta": "V",
-          "just": "Ele não informa a direção do movimento."
-        },
-        {
-          "texto": "Se o módulo da velocidade é constante, a aceleração é nula.",
-          "correta": "F",
-          "just": "Na curva a direção da velocidade muda: há aceleração, apontando para o centro. Erro E5 — modelo mental."
-        },
-        {
-          "texto": "Na curva, a direção da velocidade muda a cada instante.",
-          "correta": "V",
-          "just": "A velocidade é sempre tangente à trajetória."
-        },
-        {
-          "texto": "A aceleração nesse trecho aponta para o centro da curva.",
-          "correta": "V",
-          "just": "É a aceleração centrípeta, v²/R."
-        },
-        {
-          "texto": "A força que produz essa aceleração vem do atrito dos pneus com a pista.",
-          "correta": "V",
-          "just": "Sem atrito, o caminhão seguiria pela tangente."
-        }
-      ],
-      "feedbackGeral": "Função pedagógica: separar módulo e direção da velocidade — na curva, mudar a direção já é acelerar. Resolução condensada: Na curva, a direção muda → há aceleração para o centro, dada pelo atrito. V F V V V."
-    }
+  A: [
+    {"id": "T12-PR-Q1-A", "num": 1, "bloom": "L3", "pts": 4, "tipo": "MC", "enunciado": "<span class=\"q-cena\" style=\"max-width:480px;\"><svg class=\"cena\" viewBox=\"0 0 96 58\" style=\"--w:96\" role=\"img\" aria-label=\"Bomba de água, num fio vertical. Do centro de massa saem a Tração, de 4 520 N, para cima, e o Peso, de 3 920 N, para baixo. O eixo y aponta para cima.\"><g><g transform=\"translate(33 0) scale(1)\"><path d=\"M0 0V18.8\" stroke=\"#4B5563\" stroke-width=\".7\"/><\/g><\/g><g><g transform=\"translate(33 29) scale(1)\"><path d=\"M-2.2 -8.5h4.4v-1.7h-4.4z\" fill=\"#4B5563\"/><rect x=\"-4.2\" y=\"-8.5\" width=\"8.4\" height=\"15.5\" rx=\"1.6\" fill=\"#93A3B5\" stroke=\"#374151\" stroke-width=\".4\"/><path d=\"M-4.2 -4.2h8.4M-4.2 -1.4h8.4M-4.2 1.4h8.4\" stroke=\"#374151\" stroke-width=\".3\"/><path d=\"M-3.2 7h6.4l-.8 2.6h-4.8z\" fill=\"#374151\"/><path d=\"M4.2 -6.3h2.6v-2.8\" fill=\"none\" stroke=\"#4B5563\" stroke-width=\"1.3\"/><\/g><\/g><g><path d=\"M33,29L33 9.268\" stroke=\"#fff\" stroke-width=\"1.2\" opacity=\".8\"/><path d=\"M33,29L33 9.268\" stroke=\"#C00000\" stroke-width=\"0.6\" /><path d=\"M33 7L33.9072 9.52L32.0928 9.52Z\" fill=\"#C00000\"/><g><text x=\"38.5\" y=\"12.428\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"4.2\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.924\" paint-order=\"stroke\" stroke-linejoin=\"round\">T<\/text><path d=\"M37.198 8.648h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#fff\" stroke-width=\"0.8400000000000001\"/><path d=\"M37.198 8.648h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#C00000\" stroke-width=\"0.29400000000000004\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><\/g><g><path d=\"M33,29L33 45.812\" stroke=\"#fff\" stroke-width=\"1.2\" opacity=\".8\"/><path d=\"M33,29L33 45.812\" stroke=\"#C00000\" stroke-width=\"0.6\" /><path d=\"M33 48.08L32.0928 45.559999999999995L33.9072 45.559999999999995Z\" fill=\"#C00000\"/><g><text x=\"38.5\" y=\"46.507999999999996\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"4.2\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.924\" paint-order=\"stroke\" stroke-linejoin=\"round\">P<\/text><path d=\"M37.198 42.727999999999994h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#fff\" stroke-width=\"0.8400000000000001\"/><path d=\"M37.198 42.727999999999994h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#C00000\" stroke-width=\"0.29400000000000004\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><\/g><g><path d=\"M13,38L13 22.945\" stroke=\"#6B7280\" stroke-width=\"0.25\" /><path d=\"M13 22L13.378 23.05L12.622 23.05Z\" fill=\"#6B7280\"/><g><text x=\"16\" y=\"24.724\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"3.6\" fill=\"#6B7280\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\">y<\/text><\/g><\/g><g><circle cx=\"33\" cy=\"29\" r=\".75\" fill=\"#000\" stroke=\"#fff\" stroke-width=\".25\"/><\/g><g><text x=\"42\" y=\"12.292\" text-anchor=\"start\" font-weight=\"400\"  font-size=\"3.8\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.836\" paint-order=\"stroke\" stroke-linejoin=\"round\">4 520 N<\/text><\/g><g><text x=\"42\" y=\"46.372\" text-anchor=\"start\" font-weight=\"400\"  font-size=\"3.8\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.836\" paint-order=\"stroke\" stroke-linejoin=\"round\">3 920 N<\/text><\/g><g><text x=\"66\" y=\"27.224\" text-anchor=\"start\" font-weight=\"700\"  font-size=\"3.6\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\">Bomba de água<\/text><\/g><g><g><text x=\"67.29990234375\" y=\"33.224000000000004\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"3.6\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\">m<\/text><text x=\"68.5998046875\" y=\"33.224000000000004\" text-anchor=\"start\" font-weight=\"400\"  font-size=\"3.6\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\"> = 400 kg<\/text><\/g><\/g><g><text x=\"37.5\" y=\"31.152\" text-anchor=\"middle\" font-weight=\"400\"  font-size=\"2.8\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.616\" paint-order=\"stroke\" stroke-linejoin=\"round\">CM<\/text><\/g><\/svg><\/span>No poço de uma mina, uma bomba de água de 400 kg está em repouso, presa a um cabo de aço vertical. O guincho muda a Tração do cabo. O esquema mostra as forças que passam a agir nela, vistas por quem está no chão. Despreze o ar. <strong>Qual é a aceleração da bomba, a partir desse instante?<\/strong><span class=\"q-nota\">Neste problema, a incerteza das medidas não será considerada.<\/span>", "links": [{"rot": "Vídeo 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v1"}, {"rot": "Áudio 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/md/#audio1"}, {"rot": "Quadrinhos", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/hq/ato-1/#t3", "fq": true}], "opcoes": [{"letra": "A", "texto": "1,5 m/s², para baixo"}, {"letra": "B", "texto": "11,3 m/s², para cima"}, {"letra": "C", "texto": "1,5 m/s², para cima"}, {"letra": "D", "texto": "21,1 m/s², para cima"}], "correta": "C", "feedbacks": {"A": "A intensidade está certa; o sentido, não. A aceleração tem o sentido da resultante, e a maior força é a Tração: para cima.", "B": "Aqui, só a Tração entrou na conta. A resultante é a soma vetorial de todas as forças: falta o Peso.", "C": "As duas forças têm sentidos opostos: <i>R<\/i> = 4 520 − 3 920 = 600 N, para cima, no sentido da maior. <i>a<\/i> = <i>R<\/i> ÷ <i>m<\/i> = 600 ÷ 400 = 1,5 m/s².", "D": "Aqui, as intensidades foram somadas. A Tração e o Peso têm sentidos opostos: as intensidades se subtraem."}, "rcp": {"ramo": "quant", "condensada": "<i>R<\/i> = 4 520 − 3 920 = 600 N, para cima. <i>a<\/i> = 600 ÷ 400 = 1,5 m/s², para cima.", "passos": ["A aceleração da bomba: a intensidade e o sentido.", "<i>m<\/i> = 400 kg; <i>T<\/i> = 4 520 N, para cima; <i>P<\/i> = 3 920 N, para baixo; no início, repouso; ar desprezado.", "A bomba, em repouso, presa ao cabo. Estratégia: achar a resultante <span class=\"vt\">R<\/span>; depois, <i>a<\/i> = <i>R<\/i> ÷ <i>m<\/i>.", "Problema de força e movimento: sigo as 6 etapas da Dinâmica.", "N/kg = m/s². A Tração é maior que o Peso: a bomba começa a subir. <strong>Resposta:<\/strong> 1,5 m/s², para cima."], "etapas": ["No chão. Marco zero (pirâmide) no piso do poço; <i>t<\/i><sub>0<\/sub> = 0 quando a Tração muda.", "Centro de massa (CM) da bomba: <i>y<\/i> na vertical, para cima (+); <i>x<\/i> na horizontal.", "<span class=\"vt\">T<\/span>, exercida pelo cabo, para cima. <span class=\"vt\">P<\/span>, exercido pela Terra, para baixo.", "Não há: nenhuma força se decompõe.", "<i>x<\/i>: não há força. <i>y<\/i>: <i>R<\/i> = <i>T<\/i> − <i>P<\/i> = 4 520 − 3 920 = 600 N, para cima. <i>a<\/i> = <i>R<\/i> ÷ <i>m<\/i> = 600 ÷ 400 = 1,5 m/s², para cima: movimento acelerado (Lex II).", "Par de <span class=\"vt\">T<\/span>: no cabo, para baixo. Par de <span class=\"vt\">P<\/span>: na Terra, para cima."]}},
+    {"id": "T12-PR-Q2-A", "num": 2, "bloom": "L4", "pts": 6, "tipo": "VF", "enunciado": "No pátio da mina, um caminhão fora de estrada, de ré, bate numa caminhonete em repouso. Só a caminhonete amassa. O motorista diz: “O caminhão exerceu uma força maior do que a caminhonete.” <strong>Julgue cada afirmação.<\/strong>", "links": [{"rot": "Vídeo 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v1"}, {"rot": "Áudio 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/md/#audio1"}, {"rot": "Quadrinhos", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/hq/ato-1/#t4", "fq": true}], "afirmacoes": [{"texto": "Antes da batida, a resultante das forças na caminhonete era nula.", "correta": "V", "just": "Em repouso, a velocidade não muda: a resultante das forças é nula (Lex I)."}, {"texto": "A força do caminhão na caminhonete é maior que a força da caminhonete no caminhão.", "correta": "F", "just": "As duas forças são um par de ação e reação: têm sempre a mesma intensidade (Lex III)."}, {"texto": "Só a caminhonete amassa porque ela resiste menos a forças de mesma intensidade.", "correta": "V", "just": "As forças são iguais em intensidade; a resistência dos dois corpos é que é diferente."}, {"texto": "As duas forças da batida se anulam, porque têm a mesma intensidade e sentidos opostos.", "correta": "F", "just": "Uma age na caminhonete; a outra, no caminhão. Só se somam, e podem se anular, forças que agem no mesmo corpo."}, {"texto": "Na batida, a caminhonete começa a se mover porque a resultante das forças nela deixa de ser nula.", "correta": "V", "just": "A velocidade dela muda; logo, há resultante, no sentido em que ela passa a se mover (Lex II)."}], "rcp": {"ramo": "qual", "condensada": "Par de ação e reação: mesma intensidade, corpos diferentes, não se anulam. O dano maior mostra menor resistência, e não força maior.", "passos": ["Dizer se o motorista está certo e julgar cinco afirmações sobre a batida.", "Dois corpos, o caminhão e a caminhonete. A caminhonete estava em repouso e foi a única a amassar.", "Separo as que falam do par de forças das que falam do que acontece com cada corpo.", "<strong>Par de forças:<\/strong> mesma intensidade, em corpos diferentes; não se anulam (Lex III). <strong>Caminhonete:<\/strong> antes, repouso e resultante nula (Lex I); na batida, a velocidade muda e a resultante não é nula (Lex II).", "O motorista está errado: as forças têm a mesma intensidade. A caminhonete amassa porque resiste menos."], "etapas": []}}
   ],
-  "B": [
-    {
-      "id": "T12-PR-Q1-B",
-      "num": 1,
-      "bloom": "L3",
-      "pts": 4,
-      "tipo": "MC",
-      "tipoLabel": "Pensamento Quantitativo",
-      "enunciado": "Na galeria da Mina da Passagem, um <strong>vagonete de 400 kg<\/strong> percorre um trecho de trilho curvo de <strong>raio 8,0 m<\/strong> com velocidade de módulo constante <strong>2,0 m/s<\/strong>. <strong>Qual é o módulo da força resultante centrípeta sobre o vagonete?<\/strong>",
-      "opcoes": [
-        {
-          "letra": "A",
-          "texto": "100 N"
-        },
-        {
-          "letra": "B",
-          "texto": "200 m/s²"
-        },
-        {
-          "letra": "C",
-          "texto": "800 N"
-        },
-        {
-          "letra": "D",
-          "texto": "200 N"
-        }
-      ],
-      "correta": "D",
-      "feedbacks": {
-        "A": {
-          "ok": false,
-          "html": "<div class=\"fb-title\">❌ Atenção!<\/div><div class=\"fb-level\"><strong>① CORREÇÃO:<\/strong> A velocidade entra ao quadrado: 2,0² = 4,0, e não 2,0.<\/div><div class=\"fb-level\"><strong>② ERRO E2:<\/strong> Estrutura da operação.<\/div><div class=\"fb-level\"><strong>③ ORIENTAÇÃO:<\/strong> Volte ao Passo 4 (<em>Minha solução<\/em>): equacionar, calcular e comparar com as alternativas. Refaça com o livro, pp. 100–105 (sessão T06-S3).<\/div>"
-        },
-        "B": {
-          "ok": false,
-          "html": "<div class=\"fb-title\">❌ Atenção!<\/div><div class=\"fb-level\"><strong>① CORREÇÃO:<\/strong> O número está certo, mas a pergunta é a força, em newtons; m/s² é unidade de aceleração.<\/div><div class=\"fb-level\"><strong>② ERRO E6:<\/strong> Conversão de grandeza derivada.<\/div><div class=\"fb-level\"><strong>③ ORIENTAÇÃO:<\/strong> Volte ao Passo 5 (<em>Confiro e respondo<\/em>): conferir se o número faz sentido, comparar e marcar uma ou mais alternativas. Refaça com o livro, pp. 100–105 (sessão T06-S3).<\/div>"
-        },
-        "C": {
-          "ok": false,
-          "html": "<div class=\"fb-title\">❌ Atenção!<\/div><div class=\"fb-level\"><strong>① CORREÇÃO:<\/strong> m·v (400 × 2,0) é quantidade de movimento, não força.<\/div><div class=\"fb-level\"><strong>② ERRO E5:<\/strong> Modelo mental.<\/div><div class=\"fb-level\"><strong>③ ORIENTAÇÃO:<\/strong> Volte ao Passo 3 (<em>Qual é o desenho?<\/em>): escolher estratégia ou estimar o resultado. Refaça com o livro, pp. 100–105 (sessão T06-S3).<\/div>"
-        },
-        "D": {
-          "ok": true,
-          "html": "<div class=\"fb-title\">✔ Correto!<\/div><div class=\"fb-level\"><strong>① VALIDAÇÃO:<\/strong> F = 400 × 2,0² ÷ 8,0 = 400 × 4,0 ÷ 8,0 = 200 N.<\/div><div class=\"fb-level\"><strong>② REFORÇO:<\/strong> Quem faz essa força é o trilho, empurrando a roda para dentro da curva.<\/div><div class=\"fb-level\"><strong>③ EXTENSÃO:<\/strong> Resolução condensada: F = 400 × 2,0² ÷ 8,0 = 200 N.<\/div>"
-        }
-      }
-    },
-    {
-      "id": "T12-PR-Q2-B",
-      "num": 2,
-      "bloom": "L4",
-      "pts": 6,
-      "tipo": "VF",
-      "tipoLabel": "Pensamento Qualitativo",
-      "enunciado": "Na pracinha do bairro, uma criança brinca no balanço. Um colega afirmou: <em>“No ponto mais baixo, a criança está no meio do movimento, então ali a força resultante sobre ela é nula.”<\/em> <strong>Julgue uma por uma: marque V ou F em cada afirmação.<\/strong>",
-      "afirmacoes": [
-        {
-          "texto": "No ponto mais baixo, a criança descreve um arco de circunferência.",
-          "correta": "V",
-          "just": "O balanço gira em torno do ponto de apoio das correntes."
-        },
-        {
-          "texto": "Ali, a tração das correntes e o peso da criança são verticais.",
-          "correta": "V",
-          "just": "Tração para cima, peso para baixo."
-        },
-        {
-          "texto": "Como ela passa pelo meio do movimento, a força resultante ali é nula.",
-          "correta": "F",
-          "just": "Ela está numa curva: a resultante aponta para o centro, para cima. Erro E5 — modelo mental."
-        },
-        {
-          "texto": "A resultante no ponto mais baixo aponta para cima, para o centro do arco.",
-          "correta": "V",
-          "just": "É a resultante centrípeta."
-        },
-        {
-          "texto": "Por isso, nesse ponto, a tração nas correntes é maior que o peso da criança.",
-          "correta": "V",
-          "just": "T − P = m·v²/R > 0."
-        }
-      ],
-      "feedbackGeral": "Função pedagógica: reconhecer a resultante centrípeta num movimento circular vertical do cotidiano. Resolução condensada: No ponto mais baixo há curva → resultante para cima → T > P. V V F V V."
-    }
+  B: [
+    {"id": "T12-PR-Q1-B", "num": 1, "bloom": "L3", "pts": 4, "tipo": "MC", "enunciado": "<span class=\"q-cena\" style=\"max-width:480px;\"><svg class=\"cena\" viewBox=\"0 0 96 58\" style=\"--w:96\" role=\"img\" aria-label=\"Caixote, num fio vertical. Do centro de massa saem a Tração, de 704 N, para cima, e o Peso, de 784 N, para baixo. O eixo y aponta para cima.\"><g><g transform=\"translate(33 0) scale(1)\"><path d=\"M0 0V18.0\" stroke=\"#4B5563\" stroke-width=\".7\"/><\/g><\/g><g><g transform=\"translate(33 29) scale(1)\"><rect x=\"-7.5\" y=\"-7.5\" width=\"15\" height=\"15\" fill=\"#D9A566\" stroke=\"#7A4E1D\" stroke-width=\".5\"/><path d=\"M-7.5 -4.6h15M-7.5 4.6h15M-4.6 -7.5v15M4.6 -7.5v15\" stroke=\"#7A4E1D\" stroke-width=\".4\"/><path d=\"M-7.5 -7.5L0 -11L7.5 -7.5\" fill=\"none\" stroke=\"#6B7280\" stroke-width=\".5\"/><\/g><\/g><g><path d=\"M33,29L33 11.508\" stroke=\"#fff\" stroke-width=\"1.2\" opacity=\".8\"/><path d=\"M33,29L33 11.508\" stroke=\"#C00000\" stroke-width=\"0.6\" /><path d=\"M33 9.239999999999998L33.9072 11.759999999999998L32.0928 11.759999999999998Z\" fill=\"#C00000\"/><g><text x=\"38.5\" y=\"14.668000000000001\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"4.2\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.924\" paint-order=\"stroke\" stroke-linejoin=\"round\">T<\/text><path d=\"M37.198 10.888h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#fff\" stroke-width=\"0.8400000000000001\"/><path d=\"M37.198 10.888h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#C00000\" stroke-width=\"0.29400000000000004\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><\/g><g><path d=\"M33,29L33 48.732\" stroke=\"#fff\" stroke-width=\"1.2\" opacity=\".8\"/><path d=\"M33,29L33 48.732\" stroke=\"#C00000\" stroke-width=\"0.6\" /><path d=\"M33 51L32.0928 48.48L33.9072 48.48Z\" fill=\"#C00000\"/><g><text x=\"38.5\" y=\"49.428\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"4.2\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.924\" paint-order=\"stroke\" stroke-linejoin=\"round\">P<\/text><path d=\"M37.198 45.647999999999996h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#fff\" stroke-width=\"0.8400000000000001\"/><path d=\"M37.198 45.647999999999996h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#C00000\" stroke-width=\"0.29400000000000004\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><\/g><g><path d=\"M13,38L13 22.945\" stroke=\"#6B7280\" stroke-width=\"0.25\" /><path d=\"M13 22L13.378 23.05L12.622 23.05Z\" fill=\"#6B7280\"/><g><text x=\"16\" y=\"24.724\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"3.6\" fill=\"#6B7280\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\">y<\/text><\/g><\/g><g><circle cx=\"33\" cy=\"29\" r=\".75\" fill=\"#000\" stroke=\"#fff\" stroke-width=\".25\"/><\/g><g><text x=\"42\" y=\"14.532\" text-anchor=\"start\" font-weight=\"400\"  font-size=\"3.8\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.836\" paint-order=\"stroke\" stroke-linejoin=\"round\">704 N<\/text><\/g><g><text x=\"42\" y=\"49.292\" text-anchor=\"start\" font-weight=\"400\"  font-size=\"3.8\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.836\" paint-order=\"stroke\" stroke-linejoin=\"round\">784 N<\/text><\/g><g><text x=\"66\" y=\"27.224\" text-anchor=\"start\" font-weight=\"700\"  font-size=\"3.6\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\">Caixote<\/text><\/g><g><g><text x=\"67.29990234375\" y=\"33.224000000000004\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"3.6\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\">m<\/text><text x=\"68.5998046875\" y=\"33.224000000000004\" text-anchor=\"start\" font-weight=\"400\"  font-size=\"3.6\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\"> = 80 kg<\/text><\/g><\/g><g><text x=\"37.5\" y=\"31.152\" text-anchor=\"middle\" font-weight=\"400\"  font-size=\"2.8\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.616\" paint-order=\"stroke\" stroke-linejoin=\"round\">CM<\/text><\/g><\/svg><\/span>No restauro de uma igreja de Ouro Preto, um caixote com uma imagem barroca, de 80 kg no total, está em repouso, preso a uma corda vertical. A equipe muda a Tração da corda. O esquema mostra as forças que passam a agir nele, vistas por quem está no chão. Despreze o ar. <strong>Qual é a aceleração do caixote, a partir desse instante?<\/strong><span class=\"q-nota\">Neste problema, a incerteza das medidas não será considerada.<\/span>", "links": [{"rot": "Vídeo 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v1"}, {"rot": "Áudio 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/md/#audio1"}, {"rot": "Quadrinhos", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/hq/ato-1/#t3", "fq": true}], "opcoes": [{"letra": "A", "texto": "1,0 m/s², para baixo"}, {"letra": "B", "texto": "18,6 m/s², para baixo"}, {"letra": "C", "texto": "8,8 m/s², para cima"}, {"letra": "D", "texto": "1,0 m/s², para cima"}], "correta": "A", "feedbacks": {"A": "As duas forças têm sentidos opostos: <i>R<\/i> = 784 − 704 = 80 N, para baixo, no sentido da maior. <i>a<\/i> = <i>R<\/i> ÷ <i>m<\/i> = 80 ÷ 80 = 1,0 m/s².", "B": "Aqui, as intensidades foram somadas. A Tração e o Peso têm sentidos opostos: as intensidades se subtraem.", "C": "Aqui, só a Tração entrou na conta. A resultante é a soma vetorial de todas as forças: falta o Peso.", "D": "A intensidade está certa; o sentido, não. A aceleração tem o sentido da resultante, e a maior força é o Peso: para baixo."}, "rcp": {"ramo": "quant", "condensada": "<i>R<\/i> = 784 − 704 = 80 N, para baixo. <i>a<\/i> = 80 ÷ 80 = 1,0 m/s², para baixo.", "passos": ["A aceleração do caixote: a intensidade e o sentido.", "<i>m<\/i> = 80 kg; <i>T<\/i> = 704 N, para cima; <i>P<\/i> = 784 N, para baixo; no início, repouso; ar desprezado.", "O caixote, em repouso, preso à corda. Estratégia: achar a resultante <span class=\"vt\">R<\/span>; depois, <i>a<\/i> = <i>R<\/i> ÷ <i>m<\/i>.", "Problema de força e movimento: sigo as 6 etapas da Dinâmica.", "N/kg = m/s². O Peso é maior que a Tração: o caixote começa a descer. <strong>Resposta:<\/strong> 1,0 m/s², para baixo."], "etapas": ["No chão. Marco zero (pirâmide) no piso da igreja; <i>t<\/i><sub>0<\/sub> = 0 quando a Tração muda.", "Centro de massa (CM) do caixote: <i>y<\/i> na vertical, para cima (+); <i>x<\/i> na horizontal.", "<span class=\"vt\">T<\/span>, exercida pela corda, para cima. <span class=\"vt\">P<\/span>, exercido pela Terra, para baixo.", "Não há: nenhuma força se decompõe.", "<i>x<\/i>: não há força. <i>y<\/i>: <i>R<\/i> = <i>T<\/i> − <i>P<\/i> = 704 − 784 = −80 N: 80 N, para baixo. <i>a<\/i> = <i>R<\/i> ÷ <i>m<\/i> = 80 ÷ 80 = 1,0 m/s², para baixo: movimento acelerado (Lex II).", "Par de <span class=\"vt\">T<\/span>: na corda, para baixo. Par de <span class=\"vt\">P<\/span>: na Terra, para cima."]}},
+    {"id": "T12-PR-Q2-B", "num": 2, "bloom": "L4", "pts": 6, "tipo": "VF", "enunciado": "Numa mina de ouro de Vila Rica, no século XVIII, a picareta de um mineiro bate na rocha. Só a rocha lasca. Um visitante do museu diz: “A picareta exerceu uma força maior do que a rocha.” <strong>Julgue cada afirmação.<\/strong>", "links": [{"rot": "Vídeo 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v1"}, {"rot": "Áudio 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/md/#audio1"}, {"rot": "Quadrinhos", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/hq/ato-1/#t4", "fq": true}], "afirmacoes": [{"texto": "A força da picareta na rocha é maior que a força da rocha na picareta.", "correta": "F", "just": "As duas forças são um par de ação e reação: têm sempre a mesma intensidade (Lex III)."}, {"texto": "Antes da batida, a resultante das forças na rocha era nula.", "correta": "V", "just": "Em repouso, a velocidade não muda: a resultante das forças é nula (Lex I)."}, {"texto": "Na batida, a picareta perde velocidade porque a resultante das forças nela aponta contra o movimento.", "correta": "V", "just": "A aceleração tem o sentido da resultante (Lex II): contra a velocidade, a picareta freia."}, {"texto": "Só a rocha lasca porque ela resiste menos a forças de mesma intensidade.", "correta": "V", "just": "As forças são iguais em intensidade; a resistência da rocha e a do ferro da picareta é que são diferentes."}, {"texto": "As duas forças da batida se anulam, porque têm a mesma intensidade e sentidos opostos.", "correta": "F", "just": "Uma age na rocha; a outra, na picareta. Só se somam, e podem se anular, forças que agem no mesmo corpo."}], "rcp": {"ramo": "qual", "condensada": "Par de ação e reação: mesma intensidade, corpos diferentes, não se anulam. O dano maior mostra menor resistência, e não força maior.", "passos": ["Dizer se o visitante está certo e julgar cinco afirmações sobre a batida.", "Dois corpos, a picareta e a rocha. A rocha estava em repouso e foi a única a lascar.", "Separo as que falam do par de forças das que falam do que acontece com cada corpo.", "<strong>Par de forças:<\/strong> mesma intensidade, em corpos diferentes; não se anulam (Lex III). <strong>Rocha:<\/strong> antes, repouso e resultante nula (Lex I). <strong>Picareta:<\/strong> perde velocidade; a resultante aponta contra o movimento (Lex II).", "O visitante está errado: as forças têm a mesma intensidade. A rocha lasca porque resiste menos."], "etapas": []}}
   ],
-  "C": [
-    {
-      "id": "T12-PR-Q1-C",
-      "num": 1,
-      "bloom": "L3",
-      "pts": 4,
-      "tipo": "MC",
-      "tipoLabel": "Pensamento Quantitativo",
-      "enunciado": "Descendo para a Praça Tiradentes, um ciclista (com a bicicleta, <strong>80 kg<\/strong>) faz uma curva de <strong>raio 20 m<\/strong> com velocidade de módulo constante <strong>5,0 m/s<\/strong>. <strong>Qual é o módulo da força resultante centrípeta sobre o conjunto?<\/strong>",
-      "opcoes": [
-        {
-          "letra": "A",
-          "texto": "100 N"
-        },
-        {
-          "letra": "B",
-          "texto": "20 N"
-        },
-        {
-          "letra": "C",
-          "texto": "100 m/s²"
-        },
-        {
-          "letra": "D",
-          "texto": "400 N"
-        }
-      ],
-      "correta": "A",
-      "feedbacks": {
-        "A": {
-          "ok": true,
-          "html": "<div class=\"fb-title\">✔ Correto!<\/div><div class=\"fb-level\"><strong>① VALIDAÇÃO:<\/strong> F = 80 × 25 ÷ 20 = 100 N.<\/div><div class=\"fb-level\"><strong>② REFORÇO:<\/strong> Em pedra-sabão molhada, o atrito pode não chegar a esses 100 N — é aí que a bicicleta escorrega.<\/div><div class=\"fb-level\"><strong>③ EXTENSÃO:<\/strong> Resolução condensada: F = 80 × 5,0² ÷ 20 = 100 N.<\/div>"
-        },
-        "B": {
-          "ok": false,
-          "html": "<div class=\"fb-title\">❌ Atenção!<\/div><div class=\"fb-level\"><strong>① CORREÇÃO:<\/strong> A velocidade entra ao quadrado: 5,0² = 25, e não 5,0.<\/div><div class=\"fb-level\"><strong>② ERRO E2:<\/strong> Estrutura da operação.<\/div><div class=\"fb-level\"><strong>③ ORIENTAÇÃO:<\/strong> Volte ao Passo 4 (<em>Minha solução<\/em>): equacionar, calcular e comparar com as alternativas. Refaça com o livro, pp. 100–105 (sessão T06-S3).<\/div>"
-        },
-        "C": {
-          "ok": false,
-          "html": "<div class=\"fb-title\">❌ Atenção!<\/div><div class=\"fb-level\"><strong>① CORREÇÃO:<\/strong> O número está certo, mas a pergunta é a força, em newtons; m/s² é unidade de aceleração.<\/div><div class=\"fb-level\"><strong>② ERRO E6:<\/strong> Conversão de grandeza derivada.<\/div><div class=\"fb-level\"><strong>③ ORIENTAÇÃO:<\/strong> Volte ao Passo 5 (<em>Confiro e respondo<\/em>): conferir se o número faz sentido, comparar e marcar uma ou mais alternativas. Refaça com o livro, pp. 100–105 (sessão T06-S3).<\/div>"
-        },
-        "D": {
-          "ok": false,
-          "html": "<div class=\"fb-title\">❌ Atenção!<\/div><div class=\"fb-level\"><strong>① CORREÇÃO:<\/strong> m·v (80 × 5,0) é quantidade de movimento, não força.<\/div><div class=\"fb-level\"><strong>② ERRO E5:<\/strong> Modelo mental.<\/div><div class=\"fb-level\"><strong>③ ORIENTAÇÃO:<\/strong> Volte ao Passo 3 (<em>Qual é o desenho?<\/em>): escolher estratégia ou estimar o resultado. Refaça com o livro, pp. 100–105 (sessão T06-S3).<\/div>"
-        }
-      }
-    },
-    {
-      "id": "T12-PR-Q2-C",
-      "num": 2,
-      "bloom": "L4",
-      "pts": 6,
-      "tipo": "VF",
-      "tipoLabel": "Pensamento Qualitativo",
-      "enunciado": "Na centrífuga da lavanderia, a roupa gira presa ao tambor furado e a água sai pelos furos. Um estudante explicou: <em>“A água sai porque, na rotação, surge uma força para fora que a lança contra a parede.”<\/em> <strong>Julgue uma por uma: marque V ou F em cada afirmação.<\/strong>",
-      "afirmacoes": [
-        {
-          "texto": "A roupa gira presa ao tambor; a parede do tambor empurra a roupa para o centro.",
-          "correta": "V",
-          "just": "É a força centrípeta sobre a roupa."
-        },
-        {
-          "texto": "Diante dos furos, a parede deixa de empurrar a água para o centro.",
-          "correta": "V",
-          "just": "Nos furos não há parede para fazer força."
-        },
-        {
-          "texto": "A água sai porque surge uma força para fora, que a lança contra a parede.",
-          "correta": "F",
-          "just": "Não há força para fora: sem a força para o centro, a água segue pela tangente (inércia). Erro E5 — modelo mental."
-        },
-        {
-          "texto": "Sem força para o centro, a água segue em linha reta, pela tangente, e escapa pelos furos.",
-          "correta": "V",
-          "just": "1.ª lei: sem resultante, o movimento é retilíneo."
-        },
-        {
-          "texto": "Quanto maior a rotação, maior a força para o centro necessária para manter a água girando.",
-          "correta": "V",
-          "just": "F = m·v²/R cresce com v."
-        }
-      ],
-      "feedbackGeral": "Função pedagógica: explicar a centrífuga pela inércia e pela falta de força centrípeta, sem a força “para fora”. Resolução condensada: Nos furos falta a força para o centro → a água segue pela tangente. V V F V V."
-    }
+  C: [
+    {"id": "T12-PR-Q1-C", "num": 1, "bloom": "L3", "pts": 4, "tipo": "MC", "enunciado": "<span class=\"q-cena\" style=\"max-width:480px;\"><svg class=\"cena\" viewBox=\"0 0 96 58\" style=\"--w:96\" role=\"img\" aria-label=\"Balde com areia, num fio vertical. Do centro de massa saem a Tração, de 236 N, para cima, e o Peso, de 196 N, para baixo. O eixo y aponta para cima.\"><g><g transform=\"translate(33 0) scale(1)\"><path d=\"M0 0V17.8\" stroke=\"#4B5563\" stroke-width=\".7\"/><\/g><\/g><g><g transform=\"translate(33 29) scale(1)\"><path d=\"M-7 -5.5C-6 -13.2 6 -13.2 7 -5.5\" fill=\"none\" stroke=\"#4B5563\" stroke-width=\".6\"/><path d=\"M-7 -5.5H7L5 7.5H-5Z\" fill=\"#6E8FB3\" stroke=\"#334155\" stroke-width=\".5\"/><ellipse cx=\"0\" cy=\"-5.5\" rx=\"7\" ry=\"1.8\" fill=\"#E2C48D\" stroke=\"#334155\" stroke-width=\".5\"/><\/g><\/g><g><path d=\"M33,29L33 9.268\" stroke=\"#fff\" stroke-width=\"1.2\" opacity=\".8\"/><path d=\"M33,29L33 9.268\" stroke=\"#C00000\" stroke-width=\"0.6\" /><path d=\"M33 7L33.9072 9.52L32.0928 9.52Z\" fill=\"#C00000\"/><g><text x=\"38.5\" y=\"12.428\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"4.2\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.924\" paint-order=\"stroke\" stroke-linejoin=\"round\">T<\/text><path d=\"M37.198 8.648h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#fff\" stroke-width=\"0.8400000000000001\"/><path d=\"M37.198 8.648h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#C00000\" stroke-width=\"0.29400000000000004\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><\/g><g><path d=\"M33,29L33 45.001999999999995\" stroke=\"#fff\" stroke-width=\"1.2\" opacity=\".8\"/><path d=\"M33,29L33 45.001999999999995\" stroke=\"#C00000\" stroke-width=\"0.6\" /><path d=\"M33 47.269999999999996L32.0928 44.74999999999999L33.9072 44.74999999999999Z\" fill=\"#C00000\"/><g><text x=\"38.5\" y=\"45.698\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"4.2\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.924\" paint-order=\"stroke\" stroke-linejoin=\"round\">P<\/text><path d=\"M37.198 41.918000000000006h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#fff\" stroke-width=\"0.8400000000000001\"/><path d=\"M37.198 41.918000000000006h2.604m-0.7098000000000001 -0.546l0.7098000000000001 0.546l-0.7098000000000001 0.546\" fill=\"none\" stroke=\"#C00000\" stroke-width=\"0.29400000000000004\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><\/g><g><path d=\"M13,38L13 22.945\" stroke=\"#6B7280\" stroke-width=\"0.25\" /><path d=\"M13 22L13.378 23.05L12.622 23.05Z\" fill=\"#6B7280\"/><g><text x=\"16\" y=\"24.724\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"3.6\" fill=\"#6B7280\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\">y<\/text><\/g><\/g><g><circle cx=\"33\" cy=\"29\" r=\".75\" fill=\"#000\" stroke=\"#fff\" stroke-width=\".25\"/><\/g><g><text x=\"42\" y=\"12.292\" text-anchor=\"start\" font-weight=\"400\"  font-size=\"3.8\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.836\" paint-order=\"stroke\" stroke-linejoin=\"round\">236 N<\/text><\/g><g><text x=\"42\" y=\"45.562000000000005\" text-anchor=\"start\" font-weight=\"400\"  font-size=\"3.8\" fill=\"#C00000\" stroke=\"#fff\" stroke-width=\"0.836\" paint-order=\"stroke\" stroke-linejoin=\"round\">196 N<\/text><\/g><g><text x=\"66\" y=\"27.224\" text-anchor=\"start\" font-weight=\"700\"  font-size=\"3.6\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\">Balde com areia<\/text><\/g><g><g><text x=\"67.29990234375\" y=\"33.224000000000004\" text-anchor=\"middle\" font-weight=\"400\" font-style=\"italic\" font-size=\"3.6\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\">m<\/text><text x=\"68.5998046875\" y=\"33.224000000000004\" text-anchor=\"start\" font-weight=\"400\"  font-size=\"3.6\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.792\" paint-order=\"stroke\" stroke-linejoin=\"round\"> = 20 kg<\/text><\/g><\/g><g><text x=\"37.5\" y=\"31.152\" text-anchor=\"middle\" font-weight=\"400\"  font-size=\"2.8\" fill=\"#333\" stroke=\"#fff\" stroke-width=\"0.616\" paint-order=\"stroke\" stroke-linejoin=\"round\">CM<\/text><\/g><\/svg><\/span>Numa obra do bairro, um balde com areia, de 20 kg no total, está em repouso, preso a uma corda vertical. O pedreiro muda a Tração da corda. O esquema mostra as forças que passam a agir nele, vistas por quem está no chão. Despreze o ar. <strong>Qual é a aceleração do balde, a partir desse instante?<\/strong><span class=\"q-nota\">Neste problema, a incerteza das medidas não será considerada.<\/span>", "links": [{"rot": "Vídeo 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v1"}, {"rot": "Áudio 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/md/#audio1"}, {"rot": "Quadrinhos", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/hq/ato-1/#t3", "fq": true}], "opcoes": [{"letra": "A", "texto": "21,6 m/s², para cima"}, {"letra": "B", "texto": "2,0 m/s², para baixo"}, {"letra": "C", "texto": "11,8 m/s², para cima"}, {"letra": "D", "texto": "2,0 m/s², para cima"}], "correta": "D", "feedbacks": {"A": "Aqui, as intensidades foram somadas. A Tração e o Peso têm sentidos opostos: as intensidades se subtraem.", "B": "A intensidade está certa; o sentido, não. A aceleração tem o sentido da resultante, e a maior força é a Tração: para cima.", "C": "Aqui, só a Tração entrou na conta. A resultante é a soma vetorial de todas as forças: falta o Peso.", "D": "As duas forças têm sentidos opostos: <i>R<\/i> = 236 − 196 = 40 N, para cima, no sentido da maior. <i>a<\/i> = <i>R<\/i> ÷ <i>m<\/i> = 40 ÷ 20 = 2,0 m/s²."}, "rcp": {"ramo": "quant", "condensada": "<i>R<\/i> = 236 − 196 = 40 N, para cima. <i>a<\/i> = 40 ÷ 20 = 2,0 m/s², para cima.", "passos": ["A aceleração do balde: a intensidade e o sentido.", "<i>m<\/i> = 20 kg; <i>T<\/i> = 236 N, para cima; <i>P<\/i> = 196 N, para baixo; no início, repouso; ar desprezado.", "O balde, em repouso, preso à corda. Estratégia: achar a resultante <span class=\"vt\">R<\/span>; depois, <i>a<\/i> = <i>R<\/i> ÷ <i>m<\/i>.", "Problema de força e movimento: sigo as 6 etapas da Dinâmica.", "N/kg = m/s². A Tração é maior que o Peso: o balde começa a subir. <strong>Resposta:<\/strong> 2,0 m/s², para cima."], "etapas": ["No chão. Marco zero (pirâmide) no chão da obra; <i>t<\/i><sub>0<\/sub> = 0 quando a Tração muda.", "Centro de massa (CM) do balde: <i>y<\/i> na vertical, para cima (+); <i>x<\/i> na horizontal.", "<span class=\"vt\">T<\/span>, exercida pela corda, para cima. <span class=\"vt\">P<\/span>, exercido pela Terra, para baixo.", "Não há: nenhuma força se decompõe.", "<i>x<\/i>: não há força. <i>y<\/i>: <i>R<\/i> = <i>T<\/i> − <i>P<\/i> = 236 − 196 = 40 N, para cima. <i>a<\/i> = <i>R<\/i> ÷ <i>m<\/i> = 40 ÷ 20 = 2,0 m/s², para cima: movimento acelerado (Lex II).", "Par de <span class=\"vt\">T<\/span>: na corda, para baixo. Par de <span class=\"vt\">P<\/span>: na Terra, para cima."]}},
+    {"id": "T12-PR-Q2-C", "num": 2, "bloom": "L4", "pts": 6, "tipo": "VF", "enunciado": "No pátio da escola, o celular de Sofia cai e bate no piso. Só a tela do celular quebra. Lucas diz: “O piso exerceu uma força maior do que o celular.” <strong>Julgue cada afirmação.<\/strong>", "links": [{"rot": "Vídeo 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/rv/#v1"}, {"rot": "Áudio 1", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/md/#audio1"}, {"rot": "Quadrinhos", "url": "https://nidecop-jafb.github.io/fc1-oa/t12/hq/ato-1/#t4", "fq": true}], "afirmacoes": [{"texto": "Na batida, o celular perde velocidade porque a resultante das forças nele aponta para cima.", "correta": "V", "just": "Ele vinha para baixo e freia: a resultante aponta contra o movimento (Lex II)."}, {"texto": "As duas forças da batida se anulam, porque têm a mesma intensidade e sentidos opostos.", "correta": "F", "just": "Uma age no celular; a outra, no piso. Só se somam, e podem se anular, forças que agem no mesmo corpo."}, {"texto": "A força do piso no celular é maior que a força do celular no piso.", "correta": "F", "just": "As duas forças são um par de ação e reação: têm sempre a mesma intensidade (Lex III)."}, {"texto": "Antes da batida, a resultante das forças no piso era nula.", "correta": "V", "just": "Em repouso, a velocidade não muda: a resultante das forças é nula (Lex I)."}, {"texto": "Só a tela quebra porque ela resiste menos a forças de mesma intensidade.", "correta": "V", "just": "As forças são iguais em intensidade; a resistência da tela e a do piso é que são diferentes."}], "rcp": {"ramo": "qual", "condensada": "Par de ação e reação: mesma intensidade, corpos diferentes, não se anulam. O dano maior mostra menor resistência, e não força maior.", "passos": ["Dizer se Lucas está certo e julgar cinco afirmações sobre a batida.", "Dois corpos, o celular e o piso. O piso estava em repouso; só a tela do celular quebrou.", "Separo as que falam do par de forças das que falam do que acontece com cada corpo.", "<strong>Par de forças:<\/strong> mesma intensidade, em corpos diferentes; não se anulam (Lex III). <strong>Piso:<\/strong> antes, repouso e resultante nula (Lex I). <strong>Celular:<\/strong> perde velocidade; a resultante aponta para cima (Lex II).", "Lucas está errado: as forças têm a mesma intensidade. A tela quebra porque resiste menos."], "etapas": []}}
   ]
 };
 
-/* ============================================================
-   STATE
-   ============================================================ */
+/* ---- STATE ---- */
 const PREFIX = 'ifmg_fc1_t12_pr_';
+/* EDICAO 2 (publicar_trilha.py): as questoes mudaram e os codigos delas nao. O que ficou salvo neste aparelho
+   e da edicao anterior: vai para outra chave (nada se apaga) e nao entra na correcao desta. Quem ja enviou segue
+   como ja enviado. */
+(function () {
+  try {
+    if (localStorage.getItem(PREFIX + 'edicao') === '2') return;
+    var al = JSON.parse(localStorage.getItem(PREFIX + 'aluno') || 'null');
+    ['A', 'B', 'C'].forEach(function (v) {
+      var bruto = localStorage.getItem(PREFIX + 'v' + v), e = null;
+      if (!bruto) return;
+      try { e = JSON.parse(bruto); } catch (x) {}
+      if (e && e.submitted && localStorage.getItem(PREFIX + 'comprovante') && !localStorage.getItem(PREFIX + 'enviado_srv') &&
+          !(al && /^9000/.test(al.ra)))
+        localStorage.setItem(PREFIX + 'enviado_srv', JSON.stringify({ quando: new Date(e.savedAt || Date.now()).toLocaleDateString('pt-BR') }));
+      localStorage.setItem(PREFIX + 'antes_2_v' + v, bruto);
+      localStorage.removeItem(PREFIX + 'v' + v);
+    });
+    localStorage.removeItem(PREFIX + 'lastVersion');
+    localStorage.setItem(PREFIX + 'edicao', '2');
+  } catch (x) { /* sem localStorage */ }
+})();
 
 /* ── CFG-OA v1 — Configuracao de Aplicacao (ver _skill_cowork/protocolo-cfg-oa-v1.md)
    Default embutido pelo autor; a Equipe de Professores pode sobrescrever via
@@ -1027,6 +905,8 @@ let precargaAtiva = false;
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
   setupInputListeners();
+  /* No site, quem escolhe a versão é o sistema (autor, 2026-12-26): os botões só aparecem no arquivo local */
+  if (typeof COLETA_URL !== 'undefined' && COLETA_URL) mostrarSeletor(false);
   checkLocalStorage();
 });
 
@@ -1083,8 +963,9 @@ function buildQuestions() {
     card.className = 'q-card';
     card.id = 'card-' + q.id;
 
-    const bloomMap = {'L1-L2':'Bloom L1-L2','L2-L3':'Bloom L2-L3','L3':'Bloom L3','L3-L4':'Bloom L3-L4','L4':'Bloom L4','L4-L5':'Bloom L4-L5','L5':'Bloom L5'};
-    const bloomLabel = bloomMap[q.bloom] || q.bloom;
+    /* sem etiquetas técnicas na tela: elas seguem no envio e no arquivo do professor */
+    const dica = { MC: 'Marque uma alternativa', VF: 'Marque V ou F em cada uma' }[q.tipo] +
+      ' · ' + q.pts + (q.pts > 1 ? ' pontos' : ' ponto');
 
     let bodyHTML = '';
 
@@ -1092,25 +973,15 @@ function buildQuestions() {
       case 'MC':
         bodyHTML = buildMC(q);
         break;
-      case 'MM':
-        bodyHTML = buildMM(q);
-        break;
       case 'VF':
         bodyHTML = buildVF(q);
-        break;
-      case 'MATRIZ':
-        bodyHTML = buildMATRIZ(q);
         break;
     }
 
     card.innerHTML = `
       <div class="q-header">
         <div class="q-num">${q.num}</div>
-        <div class="q-tags">
-          <span class="tag tag-bloom">${bloomLabel}</span>
-          <span class="tag tag-pts">${q.pts} pt</span>
-          <span class="tag tag-tipo">${q.tipoLabel}</span>
-        </div>
+        <div class="q-dica">${dica}</div>
       </div>
       <div class="q-text">${q.enunciado}</div>
       ${bodyHTML}
@@ -1135,18 +1006,6 @@ function buildMC(q) {
   </div>`;
 }
 
-/* ── MM builder ── */
-function buildMM(q) {
-  return `<div class="check-list" id="alts-${q.id}">
-    ${q.opcoes.map(o => `
-      <div class="check-item" data-qid="${q.id}" data-key="${o.key}" onclick="toggleMM('${q.id}','${o.key}')">
-        <div class="check-box" id="cb-${q.id}-${o.key}"></div>
-        <span>${o.texto}</span>
-      </div>
-    `).join('')}
-  </div>`;
-}
-
 /* ── VF builder ── */
 function buildVF(q) {
   return `<div class="vf-list" id="alts-${q.id}">
@@ -1162,25 +1021,6 @@ function buildVF(q) {
   </div>`;
 }
 
-/* ── MATRIZ builder ── */
-function buildMATRIZ(q) {
-  return `<div class="matrix-wrap"><table class="matrix-table" id="alts-${q.id}">
-    <thead><tr>
-      <th>Processo / Âncora</th>
-      ${q.colunas.map(c => `<th>${c}</th>`).join('')}
-    </tr></thead>
-    <tbody>
-      ${q.linhas.map((l, ri) => `<tr id="mrow-${q.id}-${ri}">
-        <td>${l}</td>
-        ${q.colunas.map((_, ci) => `<td>
-          <input type="radio" name="mat-${q.id}-${ri}" value="${ci}"
-            onchange="selectMATRIZ('${q.id}',${ri},${ci})">
-        </td>`).join('')}
-      </tr>`).join('')}
-    </tbody>
-  </table></div>`;
-}
-
 /* ============================================================
    INTERACTION HANDLERS
    ============================================================ */
@@ -1193,21 +1033,6 @@ function selectMC(qid, letra) {
   updateProgress(); checkSubmitReady(); debouncedSave();
 }
 
-function toggleMM(qid, key) {
-  if (submitted) return;
-  if (!respostas[qid]) respostas[qid] = [];
-  const idx = respostas[qid].indexOf(key);
-  if (idx >= 0) respostas[qid].splice(idx, 1);
-  else respostas[qid].push(key);
-
-  const item = document.querySelector(`[data-qid="${qid}"][data-key="${key}"]`);
-  item.classList.toggle('selected', idx < 0);
-  const cb = document.getElementById('cb-' + qid + '-' + key);
-  cb.textContent = idx < 0 ? '✓' : '';
-
-  updateProgress(); checkSubmitReady(); debouncedSave();
-}
-
 function selectVF(qid, idx, val) {
   if (submitted) return;
   if (!respostas[qid]) respostas[qid] = [null, null, null, null, null];
@@ -1216,13 +1041,6 @@ function selectVF(qid, idx, val) {
   document.querySelectorAll(`[data-qid="${qid}"][data-idx="${idx}"]`).forEach(b => {
     b.classList.toggle('selected', b.dataset.val === val);
   });
-  updateProgress(); checkSubmitReady(); debouncedSave();
-}
-
-function selectMATRIZ(qid, row, col) {
-  if (submitted) return;
-  if (!respostas[qid]) respostas[qid] = [null, null, null, null, null];
-  respostas[qid][row] = col;
   updateProgress(); checkSubmitReady(); debouncedSave();
 }
 
@@ -1242,16 +1060,6 @@ function restoreVisualState() {
           b.classList.toggle('selected', b.dataset.letra === r);
         });
         break;
-      case 'MM':
-        if (Array.isArray(r)) {
-          r.forEach(key => {
-            const item = document.querySelector(`[data-qid="${q.id}"][data-key="${key}"]`);
-            if (item) { item.classList.add('selected'); }
-            const cb = document.getElementById('cb-' + q.id + '-' + key);
-            if (cb) cb.textContent = '✓';
-          });
-        }
-        break;
       case 'VF':
         if (Array.isArray(r)) {
           r.forEach((val, i) => {
@@ -1259,16 +1067,6 @@ function restoreVisualState() {
               document.querySelectorAll(`[data-qid="${q.id}"][data-idx="${i}"]`).forEach(b => {
                 b.classList.toggle('selected', b.dataset.val === val);
               });
-            }
-          });
-        }
-        break;
-      case 'MATRIZ':
-        if (Array.isArray(r)) {
-          r.forEach((col, row) => {
-            if (col != null) {
-              const radio = document.querySelector(`input[name="mat-${q.id}-${row}"][value="${col}"]`);
-              if (radio) radio.checked = true;
             }
           });
         }
@@ -1302,9 +1100,7 @@ function isAnswered(q) {
   if (r == null) return false;
   switch (q.tipo) {
     case 'MC': return !!r;
-    case 'MM': return Array.isArray(r) && r.length > 0;
     case 'VF': return Array.isArray(r) && r.every(v => v != null);
-    case 'MATRIZ': return Array.isArray(r) && r.every(v => v != null);
   }
   return false;
 }
@@ -1320,18 +1116,6 @@ function questionScore(q) {
     case 'MC':
       return r === q.correta ? q.pts : 0;
 
-    case 'MM': {
-      if (!Array.isArray(r)) return 0;
-      const nCorretas = q.opcoes.filter(o => o.correta).length;
-      let acertos = 0, erros = 0;
-      q.opcoes.forEach(o => {
-        const sel = r.includes(o.key);
-        if (sel && o.correta) acertos++;
-        else if (sel && !o.correta) erros++;
-      });
-      return Math.max(0, Math.min(q.pts, (acertos * q.pts / nCorretas) - (erros * 0.5)));
-    }
-
     case 'VF': {
       if (!Array.isArray(r)) return 0;
       let acertos = 0;
@@ -1341,14 +1125,6 @@ function questionScore(q) {
       return acertos * q.pts / q.afirmacoes.length;
     }
 
-    case 'MATRIZ': {
-      if (!Array.isArray(r)) return 0;
-      let acertos = 0;
-      q.gabarito.forEach((g, i) => {
-        if (r[i] === g) acertos++;
-      });
-      return acertos * q.pts / q.gabarito.length;
-    }
   }
   return 0;
 }
@@ -1408,23 +1184,21 @@ function submitQuiz(isRestore) {
     const sc = questionScore(q);
     switch (q.tipo) {
       case 'MC': showFeedbackMC(q); break;
-      case 'MM': showFeedbackMM(q, sc); break;
       case 'VF': showFeedbackVF(q, sc); break;
-      case 'MATRIZ': showFeedbackMATRIZ(q, sc); break;
     }
   });
 
   /* Score box */
   const scoreBox = document.getElementById('scoreBox');
   scoreBox.classList.add('show');
-  document.getElementById('scoreValue').textContent = score + '/10';
+  document.getElementById('scoreValue').textContent = String(score).replace('.', ',') + ' de 10';
 
   /* Breakdown */
   const bd = document.getElementById('scoreBreakdown');
   bd.innerHTML = qs.map(q => {
     const sc = questionScore(q);
     const pct = Math.round(sc / q.pts * 100);
-    return `<span>Q${q.num}: ${sc.toFixed(1)}/${q.pts}</span>`;
+    return `<span>Questão ${q.num}: ${sc.toFixed(1).replace('.', ',')} de ${q.pts}</span>`;
   }).join('');
 
   updateProgress();
@@ -1449,6 +1223,30 @@ function submitQuiz(isRestore) {
   enviarColeta();
 }
 
+/* Links do assunto, só depois do envio; os quadrinhos têm endereço de celular terminado em "c" */
+function linksHTML(q) {
+  return '<div class="fb-links"><span>Para entender melhor:</span>' + q.links.map(k =>
+    `<a href="${k.url}${k.fq && window.innerWidth <= 640 ? 'c' : ''}" target="_blank" rel="noopener">${k.rot}</a>`).join('') + '</div>';
+}
+function pontosHTML(q, sc) {
+  const t = sc >= q.pts ? '✓ Tudo certo' : (sc > 0 ? 'Parcialmente certo' : '✗ Ainda não');
+  return `<div class="fb-title">${t}: ${sc.toFixed(1).replace('.', ',')} de ${q.pts} pontos</div>`;
+}
+
+/* A resolução da questão nos 5 passos e a condensada. No passo 4, as 6 etapas, quando a questão as tem */
+const PASSOS = {
+  quant: ['O que a questão quer?', 'O que eu tenho?', 'Qual é o desenho?', 'Minha solução', 'Confiro e respondo'],
+  qual: ['O que a questão quer?', 'O que eu tenho?', 'Como eu separo as afirmações?', 'Julgo uma por uma', 'Confiro e respondo']
+};
+const ETAPAS = ['Referencial', 'Eixos no centro de massa', 'Forças (PETECA)', 'Componentes (NASA)', 'Equações, resultante, movimento', 'Ação e Reação'];
+const RAMOS = { quant: 'Pensamento Quantitativo', qual: 'Pensamento Qualitativo' };
+function resolucaoHTML(q) {
+  const r = q.rcp, linha = (n, nome, texto, dentro) => `<div class="rcp-l"><b>${n}</b><div><strong>${nome}</strong> <span>${texto}</span>${dentro || ''}</div></div>`;
+  return `<div class="rcp"><div class="rcp-t"><strong>Resolução em 5 passos</strong><span>${RAMOS[r.ramo]}</span></div>` +
+    r.passos.map((p, i) => linha(i + 1, PASSOS[r.ramo][i], p, i === 3 && r.etapas.length ? `<div class="rcp-e">${r.etapas.map((e, k) => linha(k + 1, ETAPAS[k], e)).join('')}</div>` : '')).join('') +
+    `<div class="rcp-c"><strong>Resolução condensada</strong> <span>${r.condensada}</span></div></div>`;
+}
+
 /* ── MC feedback ── */
 function showFeedbackMC(q) {
   const chosen = respostas[q.id];
@@ -1463,57 +1261,10 @@ function showFeedbackMC(q) {
   });
 
   const fb = document.getElementById('fb-' + q.id);
-  const fbData = q.feedbacks[chosen] || q.feedbacks[q.correta];
-  fb.className = 'q-feedback show ' + (fbData.ok ? 'ok' : 'nok');
-  fb.innerHTML = fbData.html;
-}
-
-/* ── MM feedback ── */
-function showFeedbackMM(q, sc) {
-  const selected = respostas[q.id] || [];
-  let hasError = false;
-  let errorTexts = [];
-
-  q.opcoes.forEach(o => {
-    const item = document.querySelector(`[data-qid="${q.id}"][data-key="${o.key}"]`);
-    const cb = document.getElementById('cb-' + q.id + '-' + o.key);
-    item.classList.add('locked');
-    item.classList.remove('selected');
-
-    const sel = selected.includes(o.key);
-    if (sel && o.correta) {
-      item.classList.add('correct');
-      cb.textContent = '✓';
-    } else if (sel && !o.correta) {
-      item.classList.add('incorrect');
-      cb.textContent = '✗';
-      hasError = true;
-      if (q.feedbackErros && q.feedbackErros[o.key]) {
-        errorTexts.push(q.feedbackErros[o.key]);
-      }
-    } else if (!sel && o.correta) {
-      item.classList.add('missed');
-      cb.textContent = '—';
-      hasError = true;
-    } else {
-      cb.textContent = '';
-    }
-  });
-
-  const fb = document.getElementById('fb-' + q.id);
-  const perfect = sc >= q.pts;
-  if (perfect) {
-    fb.className = 'q-feedback show ok';
-    fb.innerHTML = q.feedbackOk;
-  } else {
-    fb.className = 'q-feedback show ' + (sc > 0 ? 'parcial' : 'nok');
-    let html = '<div class="fb-title">' + (sc > 0 ? '⚠ Parcialmente correto' : '❌ Atenção!') + '</div>';
-    if (errorTexts.length) {
-      html += errorTexts.map(t => '<div class="fb-level">' + t + '</div>').join('');
-    }
-    html += `<div class="q-score-detail">Pontuação: ${sc.toFixed(1)} / ${q.pts}</div>`;
-    fb.innerHTML = html;
-  }
+  fb.className = 'q-feedback show ' + (isCorrect ? 'ok' : 'nok');
+  fb.innerHTML = (isCorrect ? '<div class="fb-title">✓ Você acertou</div>'
+    : `<div class="fb-title">✗ Você marcou ${chosen}; a correta é ${q.correta}</div><div class="fb-level">${q.feedbacks[chosen]}</div>`) +
+    `<div class="fb-level">${isCorrect ? '' : '<em>Correta (' + q.correta + '):</em> '}${q.feedbacks[q.correta]}</div>` + resolucaoHTML(q) + linksHTML(q);
 }
 
 /* ── VF feedback ── */
@@ -1536,8 +1287,7 @@ function showFeedbackVF(q, sc) {
     /* Add justification */
     const justDiv = document.createElement('div');
     justDiv.className = 'vf-resultado';
-    justDiv.style.color = correct ? 'var(--verde)' : 'var(--erro)';
-    justDiv.innerHTML = (correct ? '✓ ' : '✗ ') + af.just;
+    justDiv.innerHTML = (correct ? '✓ ' : '✗ ') + (af.correta === 'V' ? 'Verdadeira. ' : 'Falsa. ') + af.just;
     item.appendChild(justDiv);
   });
 
@@ -1545,33 +1295,7 @@ function showFeedbackVF(q, sc) {
   const perfect = sc >= q.pts;
   const cls = perfect ? 'ok' : (sc > 0 ? 'parcial' : 'nok');
   fb.className = 'q-feedback show ' + cls;
-  fb.innerHTML = `<div class="fb-level">${q.feedbackGeral}</div><div class="q-score-detail">Pontuação: ${sc.toFixed(1)} / ${q.pts}</div>`;
-}
-
-/* ── MATRIZ feedback ── */
-function showFeedbackMATRIZ(q, sc) {
-  const answers = respostas[q.id] || [];
-
-  q.linhas.forEach((_, ri) => {
-    const row = document.getElementById('mrow-' + q.id + '-' + ri);
-    const correct = answers[ri] === q.gabarito[ri];
-    row.classList.add(correct ? 'row-correct' : 'row-incorrect');
-
-    /* Disable radios and mark correct cell */
-    document.querySelectorAll(`input[name="mat-${q.id}-${ri}"]`).forEach(r => {
-      r.disabled = true;
-    });
-
-    /* Highlight the correct cell */
-    const correctCell = row.children[q.gabarito[ri] + 1];
-    if (correctCell) correctCell.classList.add('cell-correct-answer');
-  });
-
-  const fb = document.getElementById('fb-' + q.id);
-  const perfect = sc >= q.pts;
-  const cls = perfect ? 'ok' : (sc > 0 ? 'parcial' : 'nok');
-  fb.className = 'q-feedback show ' + cls;
-  fb.innerHTML = `<div class="fb-level">${q.feedbackGeral}</div><div class="q-score-detail">Pontuação: ${sc.toFixed(1)} / ${q.pts}</div>`;
+  fb.innerHTML = pontosHTML(q, sc) + resolucaoHTML(q) + linksHTML(q);
 }
 
 /* ============================================================
@@ -1601,7 +1325,7 @@ function montarPacote() {
         pts_max: q.pts,
         pts_obtidos: Math.round(sc * 100) / 100,
         resposta: respostas[q.id] || null,
-        gabarito: q.tipo === 'MC' ? q.correta : (q.tipo === 'MM' ? q.opcoes.filter(o=>o.correta).map(o=>o.key) : (q.tipo === 'VF' ? q.afirmacoes.map(a=>a.correta) : q.gabarito)),
+        gabarito: q.tipo === 'MC' ? q.correta : q.afirmacoes.map(a => a.correta),
         acertou: sc >= q.pts
       };
     }),
@@ -1620,7 +1344,7 @@ function exportJSON() {
   const a = document.createElement('a');
   a.href = url;
   const nome = data.estudante.nome.replace(/\s+/g, '_').substring(0, 30);
-  a.download = `T12-PR-v1-${currentVersion}-${data.estudante.turma || 'SEM'}-${nome}-${ts}.json`;
+  a.download = `T12-PR-v${currentVersion}-${data.estudante.turma || 'SEM'}-${nome}-${ts}.json`;
   a.click();
   URL.revokeObjectURL(url);
   toast('success', 'Comprovante exportado com sucesso');
@@ -1778,14 +1502,19 @@ function aplicarConfigOA(cfg) {
 
 /* Pre-carga da versao A/B/C (chamada pelo coletor apos identificar o RA).
    Estado salvo do estudante SEMPRE prevalece — nunca descartar trabalho. */
+function mostrarSeletor(sim) {
+  ['versionLabel', 'versionSelector'].forEach(id => { document.getElementById(id).style.display = sim ? '' : 'none'; });
+}
+
 function aplicarPrecargaOA(aluno) {
   const modo = OA_CFG.versao_precarga;
-  if (modo === 'livre') return;
+  if (modo === 'livre') { mostrarSeletor(true); return; }
   let alvo = null;
   if (modo === 'A' || modo === 'B' || modo === 'C') alvo = modo;
   else if (modo === 'auto' && aluno && aluno.ra) alvo = ['A','B','C'][parseInt(aluno.ra, 10) % 3];
-  if (!alvo && !currentVersion) return; /* auto sem RA e sem estado salvo: escolha livre */
+  if (!alvo && !currentVersion) { mostrarSeletor(true); return; } /* auto sem RA e sem estado salvo: escolha livre */
   precargaAtiva = true;
+  mostrarSeletor(true);
   if (!currentVersion && alvo) {
     switchVersion(alvo);
     toast('info', 'Versão ' + alvo + ' carregada automaticamente para você');
@@ -1799,7 +1528,7 @@ function travarSeletorVersao() {
     if (btn.dataset.v !== currentVersion) btn.classList.add('locked');
   });
   const lbl = document.getElementById('versionLabel');
-  if (lbl) lbl.textContent = 'Versão definida automaticamente';
+  if (lbl) lbl.textContent = 'Sua versão, escolhida pelo sistema';
 }
 
 /* ============================================================
@@ -1832,11 +1561,11 @@ function toast(type, msg) {
 
 /* ============================================================
    COLETA — LOGIN POR RA + ENVIO AO ENDPOINT (injetado)
-   Arquivo fonte: T12-PR-v1-estudante.html
+   Arquivo fonte: T12-PR-v2-estudante.html
    Sem COLETA_URL no coleta-config.js, o OA funciona 100%% offline.
    ============================================================ */
 var COLETA_URL = (typeof window !== 'undefined' && window.COLETA && window.COLETA.url) || '';
-var ARQUIVO_FONTE = 'T12-PR-v1-estudante.html';
+var ARQUIVO_FONTE = 'T12-PR-v2-estudante.html';
 var ALUNO_KEY = PREFIX + 'aluno';
 var aluno = null;
 var alunoPendente = null;
@@ -1949,14 +1678,49 @@ function fmtPontos_(x) {
   return String(Math.round(Number(x) * 10) / 10).replace('.', ',');
 }
 function avisoEnvioServidor_(e, segunda) {
-  var txt = (segunda ? '1ª tentativa enviada em ' : '✓ Já enviado em ') + e.quando +
+  var txt = (segunda ? '1ª tentativa enviada em ' : '✓ Esta atividade já foi enviada em ') + e.quando +
     (e.total ? ' · ' + fmtPontos_(e.pontos) + ' / ' + fmtPontos_(e.total) + ' pontos' : '') +
     (segunda ? '. Esta é a 2ª tentativa.'
-             : '. Você pode rever as questões para estudar, mas não é possível enviar de novo.');
+             : '. Ela já está registrada e conta na sua nota: não é preciso enviar de novo. Você pode rever as questões para estudar.');
   coletaStatusUI('ok', txt);
   if (segunda) return;
   var b = document.getElementById('btnSubmit');
   if (b) { b.disabled = true; b.style.opacity = '0.45'; b.textContent = 'Já enviado'; }
+  if (aluno && aluno.ra) pendenciasTrilha_();
+}
+/* O QUE FALTA NA TRILHA (contestacao MIN2, 2026-11-23): o "Ja enviado" sozinho nao dizia
+   o que fazer. Mostra as 5 atividades do site da trilha (PP, TN, PR, TM, TC): feitas com ✓,
+   pendentes como botao para abrir. So nas trilhas que tem as 5 (T07-T10). */
+var OAS_TRILHA_ = ['PP', 'TN', 'PR', 'TM', 'TC'];
+var NOMES_OA_ = { PP: 'Ponto de Partida', TN: 'Testinho', PR: 'Provinha', TM: 'Tarefa Mínima', TC: 'Tarefa Complementar' };
+function pendenciasTrilha_() {
+  var n = parseInt(String(OA_ID.trilha).replace(/\D/g, ''), 10);
+  if (!(n >= 7 && n <= 10)) return;
+  fetch(COLETA_URL + '?entregas=1&ra=' + encodeURIComponent(aluno.ra))
+    .then(function (r) { return r.json(); })
+    .then(function (res) { if (res && res.ok && res.entregas) mostrarPendencias_(res.entregas); })
+    .catch(function () {});
+}
+function mostrarPendencias_(lista) {
+  var feitos = {};
+  for (var i = 0; i < lista.length; i++)
+    if (String(lista[i].trilha) === String(OA_ID.trilha)) feitos[String(lista[i].oa).toUpperCase()] = true;
+  var falta = OAS_TRILHA_.filter(function (o) { return !feitos[o]; });
+  var box = document.getElementById('coletaStatus');
+  var el = document.getElementById('coletaPend');
+  if (!el) { el = document.createElement('div'); el.id = 'coletaPend'; el.className = 'coleta-pend'; box.appendChild(el); }
+  var t = String(OA_ID.trilha);
+  var h = '<p>A nota da ' + t + ' no site vale até 3,0 pontos: são 5 atividades (PP, TN, PR, TM, TC) e cada uma vale até 0,6. Os pontos acima são só desta atividade.</p>' +
+    '<div class="coleta-pend-lista">';
+  OAS_TRILHA_.forEach(function (o) {
+    h += feitos[o] ? '<span title="' + NOMES_OA_[o] + ' enviada">✓ ' + o + '</span>'
+                   : '<a href="../' + o.toLowerCase() + '/" title="Abrir ' + NOMES_OA_[o] + '">' + o + ' →</a>';
+  });
+  h += '</div>';
+  h += falta.length
+    ? '<p><strong>Próximo passo:</strong> toque em ' + falta.join(', ') + ' para fazer o que ainda falta nesta trilha.</p>'
+    : '<p><strong>Trilha completa no site.</strong> Nada mais a enviar aqui.</p>';
+  el.innerHTML = h;
 }
 /* Bloqueia o envio repetido mesmo que o OA reabilite o botao por conta propria. */
 document.addEventListener('click', function (ev) {
@@ -1999,7 +1763,6 @@ function verificarEnvioServidor() {
     .catch(function () {})
     .finally(function () { clearTimeout(tmo); });
 }
-
 
 function coletaStatusUI(estado, msg) {
   var box = document.getElementById('coletaStatus');
@@ -2101,12 +1864,12 @@ function enviarColeta(isRetry) {
 </script>
 <!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
 <style>
-.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
 .aba-site-toggle:hover { color: #C8A84B; }
-.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
 .aba-site-painel.open { transform: translateX(0); }
-.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
-.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
+.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
 .aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
 /* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
 .musica-toggle { top: 128px !important; }
