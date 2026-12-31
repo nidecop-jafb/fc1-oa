@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T13 · Trabalho, Energia e Potência na Mecânica — Simulação</title>
+<style>
+:root {
+  --azul: oklch(0.65 0.22 45);
+  --azul-claro: oklch(0.72 0.19 45);
+  --azul-bg: oklch(0.28 0.05 45);
+  --ouro: oklch(0.85 0.18 95);
+  --ouro-claro: oklch(0.25 0.04 95);
+  --verde: oklch(0.7 0.15 150);
+  --verde-claro: oklch(0.25 0.04 150);
+  --erro: oklch(0.6 0.22 25);
+  --erro-claro: oklch(0.22 0.05 25);
+  --cinza: oklch(0.55 0.02 260);
+  --cinza-claro: oklch(0.18 0.02 260);
+  --cinza-borda: oklch(0.38 0.02 260);
+  --texto: oklch(0.93 0 0);
+  --branco: oklch(0.93 0 0);
+  --superficie: oklch(0.24 0.02 260);
+  --input-bg: oklch(0.2 0.02 260);
+  --hover-bg: oklch(0.22 0.02 260);
+  --r: 0px;
+  --r-sm: 0px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Space Mono', 'Cascadia Code', 'Consolas', monospace;
+  --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  background: oklch(0.10 0.02 260);
+  color: var(--texto);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.container { max-width: 800px; margin: 0 auto; padding: 24px 16px 80px; }
+
+/* HEADER */
+.header { background: oklch(0.14 0.02 260); border-top: 3px solid var(--ouro); padding: 14px 20px; margin-bottom: 20px; }
+.header-inner { max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.header h1 { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; }
+.header h1 .trilha-code { color: var(--azul); }
+.badge {
+  display: inline-block;
+  background: var(--azul); color: var(--branco);
+  padding: 4px 12px; border-radius: var(--r-sm);
+  font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.header-sub {
+  max-width: 800px; margin: 4px auto 0;
+  font-size: 0.88rem;
+  color: var(--cinza);
+}
+
+/* PIAZZI BAR */
+.piazzi-bar { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; background:oklch(0.14 0.02 260); border:1px solid var(--cinza-borda); padding:10px 16px; margin-bottom:16px; font-size:.78rem; }
+.piazzi-bar .piazzi-ref { color:var(--cinza); }
+.piazzi-bar .piazzi-tag { display:inline-block; border:1px solid var(--ouro); color:var(--ouro); padding:2px 10px; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.piazzi-bar .piazzi-text { color:var(--texto); font-style:italic; font-size:.74rem; }
+.piazzi-bar .piazzi-yt { display:inline-flex; align-items:center; gap:5px; background:var(--erro); color:var(--branco); padding:4px 12px; font-size:.72rem; font-weight:700; text-decoration:none; cursor:pointer; }
+.piazzi-bar .piazzi-yt::before { content:'\25B6'; font-size:.6rem; }
+
+/* ENCERRAMENTO */
+.encerramento { max-width:800px; margin:30px auto 10px; padding:20px 16px; border-top:2px solid var(--ouro); text-align:center; }
+.encerramento .fecho-frase { font-family:var(--serif); font-size:1.02rem; line-height:1.5; }
+.encerramento .fecho-acao { color:var(--ouro); font-size:.95rem; text-transform:uppercase; font-weight:700; margin-top:10px; line-height:1.5; }
+.encerramento .fecho-nidec { color:var(--cinza); font-size:.9rem; margin-top:14px; line-height:1.55; }
+.footer-line { text-align:center; font-size:.85rem; color:var(--cinza); padding:16px 12px; line-height:1.5; }
+
+:root { --cinza: oklch(0.78 0.02 260); }
+.header-sub { font-size: 1rem; }
+/* fecho: despedida em destaque, cartões com ícone, faixa institucional */
+.encerramento { border-top: 0; padding: 0 16px; margin-top: 44px; }
+.encerramento .fecho-frase { font-family: var(--font); font-size: 1.6rem; font-weight: 700; line-height: 1.35; padding: 26px 18px; background: var(--superficie); border-top: 4px solid var(--ouro); border-bottom: 1px solid var(--cinza-borda); }
+.encerramento .fecho-frase strong { color: var(--ouro); font-weight: 900; }
+.encerramento .fecho-acao { text-transform: none; font-size: 1.15rem; color: var(--texto); margin-top: 28px; }
+.fecho-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+.fecho-links a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px 10px 18px; background: var(--superficie); border: 1px solid var(--cinza-borda); border-top: 4px solid var(--cor); color: var(--texto); text-decoration: none; line-height: 1.3; transition: transform .15s, border-color .15s; }
+.fecho-links a:hover, .fecho-links a:focus-visible { transform: translateY(-3px); border-color: var(--cor); }
+.fecho-links svg { width: 52px; height: 52px; fill: none; stroke: var(--cor); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
+.fecho-links svg .cheio { fill: var(--cor); stroke: none; }
+.fc-verbo { color: var(--cor); font-size: 1rem; font-weight: 700; margin-top: 2px; }
+.fc-nome { font-size: 1.0625rem; font-weight: 700; }
+.cx-tt { --cor: oklch(0.85 0.18 95); } .cx-rv { --cor: oklch(0.72 0.19 45); } .cx-md { --cor: oklch(0.76 0.15 150); } .cx-fq { --cor: oklch(0.76 0.13 235); }
+.encerramento .fecho-nidec { margin-top: 28px; padding: 18px 16px; border-top: 1px solid var(--cinza-borda); font-size: 1rem; }
+.encerramento .fecho-nidec > div svg { width: 46px; height: 46px; }
+.footer-line { font-size: .95rem; }
+@media (max-width: 600px) { .fecho-links { grid-template-columns: 1fr 1fr; } .encerramento { padding: 0 12px; } .encerramento .fecho-frase { font-size: 1.25rem; padding: 22px 8px; } }
+/* ── MOLDE SM-v1 (T12 em diante, 2026-12-26) ── */
+.container { max-width: 1200px; }
+.header-inner, .header-sub { max-width: 1160px; }
+.intro-box { background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: 4px solid var(--azul); padding: 14px 20px; margin-bottom: 16px; font-size: 1.0625rem; }
+.intro-box strong, .intro-box b { color: var(--ouro); }
+.atalhos { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.atalhos a { flex: 1 1 200px; display: flex; flex-direction: column; padding: 10px 14px; min-height: 44px; background: var(--superficie); border: 1px solid var(--cinza-borda); border-top: 3px solid var(--cinza-borda); color: var(--texto); text-decoration: none; font-weight: 700; }
+.atalhos a.aula { border-top-color: var(--ouro); }
+.atalhos small { font-weight: 400; color: var(--cinza); font-size: .9rem; }
+.sim { background: var(--superficie); border: 1px solid var(--cinza-borda); border-top: 4px solid var(--azul); padding: 18px 20px 20px; margin: 0 0 32px; scroll-margin-top: 8px; }
+.sim-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.sim-head h2 { font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
+.quando { font-size: .95rem; font-weight: 700; padding: 3px 12px; border: 1px solid var(--cinza-borda); color: var(--cinza); }
+.quando.aula { border-color: var(--ouro); color: var(--ouro); }
+.exp { font-size: 1.0625rem; margin-bottom: 14px; max-width: 80ch; }
+.prev { background: var(--input-bg); border: 1px dashed var(--ouro); padding: 14px 16px; margin-bottom: 14px; }
+.prev-q { font-size: 1.0625rem; font-weight: 700; margin-bottom: 10px; }
+.opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.opcao { display: flex; gap: 10px; text-align: left; font: inherit; font-size: 1.0625rem; line-height: 1.45; color: var(--texto); background: var(--superficie); border: 1px solid var(--cinza-borda); padding: 10px 12px; min-height: 44px; cursor: pointer; }
+.opcao .l { font-family: var(--mono); font-weight: 700; color: var(--cinza); }
+.opcao:hover:not(:disabled) { border-color: var(--azul); }
+.opcao.escolhida { border-color: var(--ouro); background: var(--ouro-claro); }
+.opcao.certa { border-color: var(--verde); background: var(--verde-claro); }
+.opcao.errada { border-color: var(--erro); background: var(--erro-claro); }
+.opcao:disabled { cursor: default; }
+.prev-pe { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 1rem; }
+.prev-pe > span { flex: 1 1 300px; color: var(--cinza); }
+.prev-pe .ok { color: var(--verde); font-weight: 700; } .prev-pe .nao { color: oklch(0.78 0.14 25); font-weight: 700; }
+.ex { margin-top: 10px; font-size: 1.0625rem; line-height: 1.6; max-width: 85ch; }
+.bt { font: inherit; font-size: 1rem; font-weight: 700; min-height: 44px; padding: 8px 16px; background: transparent; color: var(--texto); border: 1px solid var(--cinza-borda); cursor: pointer; }
+.bt:hover:not(:disabled) { border-color: var(--ouro); }
+.bt:disabled { opacity: .4; cursor: default; }
+.bt.pri { background: var(--ouro); border-color: var(--ouro); color: oklch(0.16 0.02 260); }
+.mesa { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.etapas { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 6px; }
+.etapa { font: inherit; font-size: .88rem; line-height: 1.2; min-height: 46px; padding: 4px 3px; background: var(--input-bg); color: var(--texto); border: 1px solid var(--cinza-borda); cursor: pointer; }
+.etapa b { display: block; font-family: var(--mono); font-size: 1rem; }
+.etapa[aria-pressed=true] { background: var(--ouro); border-color: var(--ouro); color: oklch(0.16 0.02 260); }
+.etapa:disabled { opacity: .4; cursor: default; }
+.fala { border-left: 4px solid var(--ouro); background: var(--input-bg); padding: 10px 14px; margin-top: 6px; min-height: 92px; font-size: 1.0625rem; line-height: 1.5; }
+.fala h3 { font-size: 1.0625rem; color: var(--ouro); margin-bottom: 2px; }
+.fala .eq { font-family: Cambria, 'Times New Roman', var(--serif); font-variant-numeric: lining-nums; font-size: 1.15rem; margin-top: 2px; }
+.fala .eq span { font-family: var(--font); font-size: .95rem; color: var(--cinza); margin-right: 8px; }
+.toca { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.toca .rel { font-family: var(--mono); font-size: 1rem; margin-left: auto; color: var(--cinza); }
+.casos { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.casos .bt { flex: 1 1 130px; padding: 6px 8px; font-weight: 400; font-size: .98rem; line-height: 1.25; }
+.casos .bt:first-child { flex-basis: 100%; }
+.controles { border: 0; display: grid; gap: 8px; margin: 10px 0; }
+.controles:disabled { opacity: .4; }
+.controle label, .controle .rotulo { display: flex; justify-content: space-between; gap: 8px; font-size: 1rem; }
+.controle label b { font-family: var(--mono); white-space: nowrap; }
+.controle input[type=range] { width: 100%; height: 30px; accent-color: oklch(0.72 0.19 45); }
+.escolhas { display: flex; gap: 6px; margin-top: 4px; }
+.escolha { flex: 1; font: inherit; font-size: .98rem; line-height: 1.25; min-height: 44px; padding: 4px 8px; background: transparent; color: var(--texto); border: 1px solid var(--cinza-borda); cursor: pointer; }
+.escolha[aria-pressed=true] { border-color: var(--ouro); background: var(--ouro-claro); }
+.leitura { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.lei { background: var(--input-bg); border: 1px solid var(--cinza-borda); border-left: 3px solid var(--cinza-borda); padding: 5px 10px; font-size: .95rem; line-height: 1.3; }
+.lei b { display: block; font-size: 1.08rem; white-space: nowrap; }
+.lei.alvo { border-left-color: var(--ouro); } .lei.alvo b { color: var(--ouro); }
+.gt { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.guia { border-top: 1px solid var(--cinza-borda); margin-top: 16px; padding-top: 12px; font-size: 1.0625rem; line-height: 1.6; }
+.guia h3 { font-size: 1.0625rem; color: var(--ouro); }
+.guia ol { margin: 4px 0 0 24px; max-width: 85ch; }
+.fa-ref { margin-top: 8px; color: var(--cinza); }
+.mais { background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: 4px solid var(--verde); padding: 14px 20px; font-size: 1.0625rem; line-height: 1.6; }
+.mais h2 { font-size: 1.15rem; }
+.mais a { color: var(--ouro); }
+.mais ul { margin: 6px 0 0 22px; }
+.notas { margin-top: 14px; color: var(--cinza); font-size: 1rem; }
+@media (max-width: 900px) { .mesa { grid-template-columns: minmax(0, 1fr); } .opcoes { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .sim { padding: 14px 12px 16px; }
+  .etapa { font-size: 0; } .etapa b { font-size: 1.05rem; }
+  .atalhos a { flex-basis: 45%; }
+}
+@media print { .toca, .casos, .fecho-links { display: none; } }
+.fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
+.fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
+</style>
+<style data-fc1-tema="fixo">/* o desenho e o gráfico têm fundo escuro nos dois temas */
+.palco, .graf { width: 100%; height: auto; display: block; background: #12161f; border: 1px solid #3a4150; }
+.palco text, .graf text { font-family: 'Segoe UI', Inter, system-ui, Arial, sans-serif; paint-order: stroke; stroke: #12161f; stroke-width: 4px; stroke-linejoin: round; }
+.palco .let { font-family: Georgia, Cambria, serif; font-style: italic; font-weight: 700; font-size: 23px; }
+.palco .rot { font-size: calc(17px * var(--z, 1)); font-weight: 600; }
+.palco .regua { font-size: 14px; fill: #aeb6c4; stroke-width: 3px; }
+.graf text { font-size: calc(15px * var(--z, 1)); fill: #dbe0e8; }
+.graf .ex { font-weight: 700; }
+@media (max-width: 600px) { .palco .rot { font-size: calc(19px * var(--z, 1)); } .palco .let { font-size: 25px; } .palco .regua { font-size: 17px; } .palco.largo .rot { font-size: calc(28px * var(--z, 1)); } .palco.largo .let { font-size: 34px; } .palco.largo .regua { font-size: 24px; } .graf text { font-size: calc(17px * var(--z, 1)); } }
+html[data-tema="claro"] :is(.badge, .piazzi-yt) { color: #fff !important; }
+html[data-tema="claro"] :is(.bt.pri, .etapa[aria-pressed=true]) { color: #fff !important; background: #7A5F12 !important; border-color: #7A5F12 !important; }
+</style>
+<!-- TOPO-FC1-CABECA:INICIO -->
+<script data-fc1-tema="fixo">(function () {
+  var h = document.documentElement, t, l;
+  try { t = localStorage.getItem('fc1-tema'); l = localStorage.getItem('fc1-letra'); } catch (e) { /* sem localStorage */ }
+  if (t !== 'claro' && t !== 'escuro') { t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro'; }
+  h.setAttribute('data-tema', t);
+  if (l === 'g' || l === 'gg') { h.setAttribute('data-letra', l); }
+  var vistas = [], regras = [], el = document.createElement('style'), meta = document.querySelector('meta[name="theme-color"]');
+  var metaEsc = meta ? meta.getAttribute('content') : '';
+  el.id = 'fc1Claro'; el.setAttribute('data-fc1-tema', 'fixo');
+  function hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), L = (mx + mn) / 2, d = mx - mn, H = 0, S = 0;
+    if (d) { S = d / (1 - Math.abs(2 * L - 1)); H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) { H += 360; } }
+    return [H, S, L];
+  }
+  function rgb(H, S, L) {
+    var c = (1 - Math.abs(2 * L - 1)) * S, x = c * (1 - Math.abs((H / 60) % 2 - 1)), m = L - c / 2, p;
+    p = H < 60 ? [c, x, 0] : H < 120 ? [x, c, 0] : H < 180 ? [0, c, x] : H < 240 ? [0, x, c] : H < 300 ? [x, 0, c] : [c, 0, x];
+    return [Math.round((p[0] + m) * 255), Math.round((p[1] + m) * 255), Math.round((p[2] + m) * 255)];
+  }
+  function lum(c) {
+    var v = c.map(function (k) { k /= 255; return k <= 0.03928 ? k / 12.92 : Math.pow((k + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function saida(c, a) { return a < 1 ? 'rgba(' + c.join(', ') + ', ' + a + ')' : 'rgb(' + c.join(', ') + ')'; }
+  function oklch(L, C, H) {
+    var A = C * Math.cos(H * Math.PI / 180), B = C * Math.sin(H * Math.PI / 180);
+    var l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3),
+        s = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3);
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+            -0.0041960863 * l - 0.7034186147 * m + 1.7076127010 * s].map(function (k) {
+      k = k <= 0.0031308 ? 12.92 * k : 1.055 * Math.pow(k, 1 / 2.4) - 0.055; return Math.round(Math.min(1, Math.max(0, k)) * 255); });
+  }
+  /* texto e borda precisam de 4,5:1 sobre o cinza-claro dos paineis (luminancia ~0,75), e entao tambem sobre o branco */
+  function escurecer(x, n, alvo) { var L = x[2], b = alvo || 0.70; while (L > 0.03 && (b / (lum(n) + 0.05)) < 4.6) { L -= 0.02; n = rgb(x[0], x[1], L); } return n; }
+  /* fundo: neutro escuro vira claro; cor de marca fica. Texto e borda: neutro inverte (e escurece se ficou
+     cinza-medio); cor de marca escurece. manter=true: texto sobre fundo de cor (botao) fica como esta. */
+  /* fundo: true = fundo; 'var' = variavel CSS (o uso e desconhecido: neutro so inverte, marca escura vira clara) */
+  function cor(c, a, fundo, manter) {
+    var x = hsl(c[0], c[1], c[2]), neutro = (Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2])) < 40;
+    if (neutro) {
+      if (manter) { return null; }
+      var y = [x[0], x[1], 1 - x[2]], n = rgb(y[0], y[1], y[2]);
+      return saida(fundo || a < 0.5 ? n : escurecer(y, n), a);
+    }
+    if (fundo === 'var' && x[2] < 0.22) { return saida(rgb(x[0], x[1], 1 - x[2]), a); }
+    if (fundo === true) { return x[2] < 0.22 ? saida(rgb(x[0], x[1], 1 - x[2]), a) : null; }
+    if (a < 0.5) { return null; }
+    var e = escurecer(x, c);
+    return e === c ? null : saida(e, a);
+  }
+  var NOMES = { white: [255, 255, 255], black: [0, 0, 0] };
+  function ler1(m, hx, nome) {
+    var c, a = 1, p;
+    if (hx) {
+      if (hx.length === 3 || hx.length === 4) { hx = hx.replace(/./g, '$&$&'); }
+      c = [0, 2, 4].map(function (i) { return parseInt(hx.substr(i, 2), 16); });
+      if (hx.length === 8) { a = parseInt(hx.substr(6, 2), 16) / 255; }
+      return [c, a];
+    }
+    if (nome) { return [NOMES[nome.toLowerCase()], 1]; }
+    p = m.replace(/^[a-z]+\(|\)$/gi, '').split(/[\s,\/]+/).filter(Boolean).map(function (k) { return /%$/.test(k) ? parseFloat(k) / 100 : parseFloat(k); });
+    if (p.length < 3 || p.slice(0, 3).some(isNaN)) { return null; }
+    if (/^oklch/i.test(m)) { c = oklch(p[0], p[1], p[2]); } else { c = p.slice(0, 3).map(Math.round); }
+    if (p.length > 3) { a = p[3]; }
+    return [c, a];
+  }
+  var COR = /#([0-9a-f]{3,8})\b|(?:rgba?|oklch)\([^)]*\)|\b(white|black)\b/gi;
+  function trocar(v, fundo, manter) {
+    return v.replace(COR, function (m, hx, nome) {
+      var x = ler1(m, hx, nome);
+      return (x && cor(x[0], x[1], fundo, manter)) || m;
+    });
+  }
+  function um(v) {     /* a primeira cor de um valor, como [rgb, alfa] */
+    var m = (v || '').match(COR); if (!m) { return null; }
+    var t = m[0]; return ler1(t, t.charAt(0) === '#' ? t.slice(1) : '', /^(white|black)$/i.test(t) ? t : '');
+  }
+  var VARS = {};       /* valor ORIGINAL (tema escuro) das variaveis da raiz, lido antes da folha clara valer */
+  function original(nome) {
+    if (!(nome in VARS)) { VARS[nome] = getComputedStyle(h).getPropertyValue(nome).trim(); }
+    return VARS[nome];
+  }
+  function deCor(v) {   /* o fundo da regra e uma cor de marca opaca (botao verde, etiqueta azul)? */
+    var k = /var\(\s*(--[\w-]+)/.exec(v || '');
+    if (k) { v = original(k[1]); }
+    var x = um(v);
+    return !!x && x[1] >= 0.5 && (Math.max.apply(null, x[0]) - Math.min.apply(null, x[0])) >= 40;
+  }
+  var PROP = /color$|^background|^border-(top|right|bottom|left)-color$|^outline-color$|^fill$|^stroke$|^--/;
+  function regra(r, sai) {
+    if (r.cssRules && r.type !== 1) {
+      var dentro = []; ler(r.cssRules, dentro);
+      if (dentro.length && r.media) { sai.push('@media ' + r.media.mediaText + ' {\n' + dentro.join('\n') + '\n}'); }
+      else if (dentro.length && r.conditionText) { sai.push('@supports ' + r.conditionText + ' {\n' + dentro.join('\n') + '\n}'); }
+      return;
+    }
+    if (r.type !== 1 || /\bimg\b/i.test(r.selectorText)) { return; }
+    /* com var() no atalho `background`, o longhand vem vazio: ler o atalho tambem */
+    var s = r.style, comCor = deCor(s.getPropertyValue('background-color') || s.getPropertyValue('background')), out = [];
+    for (var i = 0; i < s.length; i++) {
+      var n = s[i];
+      if (n === 'box-shadow') {   /* sombra preta forte faz faixa escura no fundo claro: suaviza */
+        var sv = s.getPropertyValue(n), sw = sv.replace(/rgba\(\s*0,\s*0,\s*0,\s*([\d.]+)\s*\)/g, function (m, a) { return 'rgba(0, 0, 0, ' + Math.min(+a, 0.16) + ')'; });
+        if (sw !== sv) { out.push('box-shadow: ' + sw); }
+        continue;
+      }
+      if (!PROP.test(n)) { continue; }
+      var v = s.getPropertyValue(n), f = /^background/.test(n) ? true : /^--/.test(n) ? 'var' : false;
+      var w = trocar(v, f, n === 'color' && comCor);
+      if (n === 'background-color' && comCor) {   /* botao de cor com letra branca: escurece o fundo ate ler bem */
+        var cl = um(s.getPropertyValue('color')), bx = um(v);
+        if (cl && bx && lum(cl[0]) > 0.8) { var hb = hsl(bx[0][0], bx[0][1], bx[0][2]); w = saida(escurecer(hb, bx[0], 1.05), bx[1]); }
+      }
+      if (w !== v) { out.push(n + ': ' + w + (s.getPropertyPriority(n) ? ' !important' : '')); }
+    }
+    if (comCor) {   /* botao de cor com letra escura e fundo por variavel: o fundo fica com a cor original */
+      var bv = s.getPropertyValue('background-color') || s.getPropertyValue('background'), kv = /var\(\s*(--[\w-]+)/.exec(bv),
+          lc = um(s.getPropertyValue('color'));
+      if (kv && lc && lum(lc[0]) < 0.2) { out.push('background-color: ' + original(kv[1])); }
+    }
+    if (out.length) { sai.push(r.selectorText + ' { ' + out.join('; ') + ' }'); }
+  }
+  function ler(lista, sai) { for (var i = 0; i < lista.length; i++) { regra(lista[i], sai); } }
+  function varrer() {
+    var fs = document.styleSheets;
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i], dono = f.ownerNode;
+      if (vistas.indexOf(f) >= 0 || (dono && dono.getAttribute && dono.getAttribute('data-fc1-tema'))) { continue; }
+      vistas.push(f);
+      try { ler(f.cssRules, regras); } catch (e) { /* folha de outra origem */ }
+    }
+    el.textContent = regras.join('\n');
+    [].forEach.call(document.querySelectorAll('[style]'), function (n) {
+      if (n.hasAttribute('data-fc1-esc')) { return; }
+      var v = n.getAttribute('style'), w = v.replace(/(^|;)\s*((?:background|color|border)[a-z-]*)\s*:([^;]*)/gi, function (m, a, p, val) {
+        return a + p + ':' + trocar(val, /^background/i.test(p), false); });
+      if (w !== v) { n.setAttribute('data-fc1-esc', v); n.setAttribute('data-fc1-cla', w); }
+    });
+    aplicar();
+  }
+  function aplicar() {
+    var claro = h.getAttribute('data-tema') === 'claro';
+    el.media = claro ? 'all' : 'not all';
+    if (meta) { meta.setAttribute('content', claro ? '#ffffff' : metaEsc); }
+    [].forEach.call(document.querySelectorAll('[data-fc1-esc]'), function (n) {
+      n.setAttribute('style', n.getAttribute(claro ? 'data-fc1-cla' : 'data-fc1-esc')); });
+  }
+  window.fc1Tema = function (novo) {
+    h.setAttribute('data-tema', novo);
+    try { localStorage.setItem('fc1-tema', novo); } catch (e) { /* sem localStorage */ }
+    aplicar();
+  };
+  document.head.appendChild(el);
+  varrer();
+  document.addEventListener('DOMContentLoaded', function () { varrer(); document.body.appendChild(el); });
+})();</script>
+<!-- TOPO-FC1-CABECA:FIM -->
+<!-- VISUAL:INICIO --><style id="visual-fc1" data-fc1-tema="fixo">
+@media screen {
+:root { --fc1-sans: 'Segoe UI', Arial, sans-serif; --fc1-mono: 'Courier New', Courier, monospace; }
+/* tema claro: o cinza de apoio das paginas fixas (#A69C82 invertido) fica em 3,8:1 no fundo claro */
+html[data-tema="claro"]:root { --texto-dim: #5E5644; --cinza: oklch(0.45 0.02 260); }
+/* cinza de apoio dos OAs (oklch .55) fica em 3,4:1 no fundo escuro. So onde a cabeca do tema
+   marcou data-tema: TT e AP tem tema proprio e ficam como estao. A folha leva data-fc1-tema="fixo"
+   para o motor do tema claro nao inverter estes valores. */
+html[data-tema="escuro"]:root { --cinza: oklch(0.72 0.02 260); }
+body, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *)) { font-family: var(--fc1-sans) !important; }
+body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::before, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::after { font-family: var(--fc1-sans) !important; }
+body :is(code, pre, kbd, samp, input[type="number"], .fc1-num, .badge, .selo, .contador, .contador *, #seloAcessos, .q-num, .figura-num, .fc1-acessos-num) { font-family: var(--fc1-mono) !important; }
+/* cartao de QR (_qr/) com largura fixa de 344 px passava 4 px da tela de 375 px */
+@media (max-width: 400px) { body .qr { max-width: 100%; box-sizing: border-box; } }
+
+body :is(p, li, dd, blockquote):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary)) {
+  font-size: 1.0625rem; line-height: 1.6; }
+body p:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { max-width: 72ch; }
+body .fc1-corrido { font-size: 1.0625rem !important; line-height: 1.6 !important; }
+body :is(h1, h2, h3):not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { letter-spacing: normal; line-height: 1.25; }
+body h2:not(:is(header, footer, nav, aside, table, figcaption, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { font-weight: 700; }
+}
+</style><script>
+(function () {
+  var RE = /^[\s(±+\-−–]*\d[\d\s.,]*(\s*[±]\s*[\d.,]+)?\s*[)]?\s*([a-zA-Zµμ°%²³·\/]{1,8}\)?)?\s*$/;
+  var NAO = 'header, footer, nav, aside, figcaption, small, svg, table, .fc1-topo, .fc1-menu, .fc1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="legenda"], [class*="card"], [class*="header"], [class*="piazzi"], [class*="selo"], .badge, button, label, summary';
+  function marcar() {
+    var cs = document.querySelectorAll('td, th'), i, e, n, t;
+    for (i = 0; i < cs.length; i++) {
+      t = cs[i].textContent;
+      if (t && t.length < 40 && RE.test(t)) cs[i].classList.add('fc1-num');
+    }
+    if (!true) return;
+    var raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var todos = document.body.querySelectorAll('div, span, p, li, dd, blockquote');
+    for (i = 0; i < todos.length; i++) {
+      e = todos[i];
+      if (e.closest(NAO)) continue;
+      t = 0;
+      for (n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.textContent.trim().length;
+      if (t < 60) continue;
+      if (parseFloat(getComputedStyle(e).fontSize) / raiz < 1.06) e.classList.add('fc1-corrido');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcar);
+  else marcar();
+})();
+</script><!-- VISUAL:FIM -->
+</head>
+<body data-pagina="t14:sm">
+<div class="container">
+
+  <header class="header">
+    <div class="header-inner">
+      <h1><span class="trilha-code">T13</span> &middot; Trabalho, Energia e Potência na Mecânica</h1>
+      <span class="badge">Simula&ccedil;&atilde;o (SM)</span>
+    </div>
+    <div class="header-sub" data-pg="pg.sub"></div>
+  </header>
+
+  <!-- PIAZZI BAR -->
+  <div class="piazzi-bar">
+    <span class="piazzi-ref">Pierluigi Piazzi recomenda em <em>Aprendendo Intelig&ecirc;ncia</em>:</span>
+    <span class="piazzi-tag">Ler</span>
+    <span class="piazzi-tag">Escrever</span>
+    <span class="piazzi-tag">Medir</span>
+    <span class="piazzi-text">ouvindo m&uacute;sica instrumental</span>
+    <a class="piazzi-yt" href="https://music.youtube.com/playlist?list=PLXyZd3QdGENs" target="_blank" rel="noopener">YouTube Music</a>
+    <span class="piazzi-text">Yamandu Costa &mdash; sele&ccedil;&atilde;o instrumental &middot; viol&atilde;o de 7 cordas</span>
+  </div>
+
+  <div class="intro-box" data-pg="pg.intro"></div>
+  <nav class="atalhos" aria-label="Cenas"></nav>
+  <main id="sims"></main>
+
+  <div class="mais">
+    <h2 data-pg="pg.mais"></h2>
+    <ul><li><a href="https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_all.html?locale=pt_BR" target="_blank" rel="noopener" data-pg="mais0"></a></li><li><a href="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_all.html?locale=pt_BR" target="_blank" rel="noopener" data-pg="mais1"></a></li></ul>
+  </div>
+  <p class="notas" data-pg="pg.notas"></p>
+</div>
+
+<div class="encerramento">
+  <div class="fecho-frase">Terminamos por aqui, <span style="white-space:nowrap"><strong>um abra&ccedil;o</strong>,</span><br>e at&eacute; o pr&oacute;ximo encontro!</div>
+  <div class="fecho-acao" data-pg="pg.fecho"></div>
+  <div class="fecho-links" style="grid-template-columns:repeat(auto-fit,minmax(150px,210px));justify-content:center">
+    <a class="cx-tt" href="https://nidecop-jafb.github.io/fc1-oa/t14/tt/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-11-5-18-5v29c7 0 13 1 18 5 5-4 11-5 18-5V7c-7 0-13 1-18 5z"/><path d="M24 12v29M12 15c3 .3 5 1 7 2M12 23c3 .3 5 1 7 2M36 15c-3 .3-5 1-7 2M36 23c-3 .3-5 1-7 2"/></svg><span class="fc-nome">Texto Tem&aacute;tico</span><span class="fc-verbo">Ler</span></a>
+  </div>
+  <div class="fecho-nidec"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>Trilhas de Aprendizagem em F&iacute;sica &eacute; uma metodologia que faz parte de um esfor&ccedil;o do NIDEC+CODAFIS em inovar no ensino de f&iacute;sica aplicada ao ensino t&eacute;cnico em Minera&ccedil;&atilde;o.</div>
+</div>
+
+<div class="footer-line">
+  IFMG &mdash; Campus Ouro Preto &middot; FC1 &middot; T13 &middot; Julio Azevedo &middot; 2026
+</div>
+
+<script type="application/json" id="sm-dados">{"txt":{"ui.marque":"Marque a sua previsão para soltar a cena.","ui.conferir":"Conferir minha previsão","ui.sim":"Sua previsão se confirmou.","ui.nao":"Sua previsão não se confirmou. Compare com o que a cena mostrou.","ui.rodar":"Rodar","ui.pausar":"Pausar","ui.continuar":"Continuar","ui.inicio":"Voltar ao início","ui.caso":"Voltar ao caso do Texto Temático","ui.explore":"Explore","ui.fora":"seta muito pequena: fora de escala","et.0.curto":"Início","et.0.nome":"Condição inicial","et.1.curto":"Eixos","et.1.nome":"Referencial: no chão","et.2.curto":"Forças","et.2.nome":"Forças PETECA","et.3.curto":"Comp.","et.3.nome":"Componentes NASA","et.4.curto":"Equações","et.4.nome":"Equações","et.5.curto":"Result.","et.5.nome":"Resultante das forças","et.6.curto":"Par","et.6.nome":"Ação e Reação","pg.sub":"Aula e Pós-Aula &middot; 3 simulações &middot; preveja, rode e confira &middot; sem nota","pg.intro":"Em cada cena, <b>preveja<\/b> primeiro: marque uma opção, e os controles se soltam. Depois toque em <b>Rodar<\/b>, percorra as etapas de 0 a 6 e confira a sua previsão. Seta cheia é <b>força<\/b>; seta tracejada é <b>componente<\/b>, que não se conta como força. O observador está sempre parado no chão.","pg.mais":"Quer explorar mais?","mais0":"<b>Energia na Pista de Skate: Básico<\/b> (PhET): monte a sua pista e ligue o Atrito. Que barra cresce?","mais1":"<b>Energia do Parque de Skate<\/b> (PhET): meça a energia em vários pontos da pista e confira a soma.","pg.notas":"Nestas cenas, a incerteza das medidas não é considerada; <i>g<\/i> = 9,8 N/kg. As esferas, a skatista e o caminhão foram desenhados fora da escala da régua, para caberem as setas.","pg.fecho":"Próximo passo da Aula: a <strong>Folha de Atividades<\/strong>, em dupla, pelos 5 passos.<br>Quer rever algo? Escolha:","s1.curto":"1 · As duas pistas","s1.titulo":"Conservação da energia &middot; As duas pistas","s1.exp":"Duas esferas iguais, de 0,10 kg, partem juntas, do repouso, 0,40 m acima do nível de chegada. Uma segue por um trecho reto; a outra passa por um vale. Atrito e Arrasto são desprezados.","s1.q":"As pistas terminam no mesmo nível; uma delas ainda passa por um vale. Sem dissipação, o que acontece na chegada?","s1.o0":"As esferas chegam juntas, com a mesma velocidade.","s1.o1":"A do vale chega antes, com a mesma velocidade.","s1.o2":"A do vale chega antes e mais rápida.","s1.dica":"Rode a cena e compare as duas linhas do gráfico, no meio e no fim.","s1.ex":"As duas desceram o mesmo desnível, 0,40 m: a mesma energia potencial virou cinética, e as duas chegam a 2,8 m/s. No vale, a esfera desce mais, anda mais rápido e ganha tempo; na subida, devolve à energia potencial o que tinha recebido a mais. O caminho muda o <b>tempo<\/b>; o desnível decide a <b>velocidade<\/b>.","s1.graf":"Velocidade &times; tempo","s1.ritmo":"câmera lenta: 5 vezes","s1.c0":"Sem vale","s1.c1":"Vale mais fundo","s1.k.h":"Altura da partida, acima da chegada","s1.k.d":"Profundidade do vale","s1.e0":"As duas esferas partem do repouso, da mesma altura: <i>v<\/i><sub>0<\/sub> = 0 em <i>t<\/i><sub>0<\/sub> = 0.","s1.e1":"O observador está parado no chão. A altura é medida a partir do nível de chegada. Eixos com origem no centro de massa: <i>x<\/i> ao longo da pista, no sentido do movimento; <i>y<\/i> perpendicular a ela.","s1.e2":"Peso (Terra) e Compressão (pista).","s1.e3":"A Compressão tem só a Normal, porque não há Atrito. Nos trechos inclinados, o Peso tem uma componente ao longo da pista.","s1.e4":"A Normal é perpendicular ao movimento: trabalho nulo. Só o Peso realiza trabalho, e a energia mecânica não muda:","s1.e5.descida":"A resultante tem uma parte a favor do movimento: a esfera fica mais rápida.","s1.e5.fundo":"A resultante aponta para cima, para o centro da curva: muda só a direção da velocidade, que ali tem o maior valor.","s1.e5.subida":"A resultante tem uma parte contra o movimento: a esfera fica mais lenta.","s1.e5.plano":"Resultante <b>nula<\/b>: a velocidade não muda.","s1.e6":"A pista empurra a esfera; a esfera empurra a pista. Mesma intensidade ({N}), sentidos opostos, <b>corpos diferentes<\/b>.","s1.l.vr":"Velocidade, trecho reto","s1.l.vv":"Velocidade, vale","s1.l.tr":"Chegada, trecho reto","s1.l.tv":"Chegada, vale","s1.l.E":"Energia mecânica de cada uma","s1.r.reta":"trecho reto","s1.r.vale":"com vale","s1.r.cheg":"chegada","s1.r.gr":"trecho reto","s1.r.gv":"com vale","s1.r.na":"na esfera","s1.r.nb":"na pista","s1.r.nula":"resultante nula","s1.g0":"Deixe o vale com profundidade zero. Quem chega antes? Por quê?","s1.g1":"Aprofunde o vale. O que muda na chegada: a velocidade, o tempo ou os dois?","s1.g2":"Em que ponto a esfera do vale é mais rápida? O que aconteceu ali com a energia potencial?","s1.fa":"Esta cena ajuda na <b>Atividade 4<\/b> da Folha de Atividades. Os valores são ilustrativos. Aqui as esferas deslizam sem girar; se rolassem, chegariam mais lentas, porque parte da energia iria para o giro.","s2.curto":"2 · A skatista e a tarifa","s2.titulo":"Dissipação &middot; A skatista e a tarifa","s2.exp":"Uma skatista de 50 kg sai do repouso, a 2,0 m de altura, numa pista em U, e não usa os pés para ganhar impulso. É a pista do Tópico 4 do Texto Temático. O Atrito tem intensidade constante, 12 N, e o Arrasto é desprezado.","s2.q":"Com Atrito, o que acontece quando a skatista chega ao outro lado da pista?","s2.o0":"Ela sobe até 2,0 m, porque a energia se conserva.","s2.o1":"Ela sobe menos de 2,0 m, porque uma parte da energia acabou.","s2.o2":"Ela sobe menos de 2,0 m, porque uma parte da energia aqueceu o skate, a pista e o ar.","s2.dica":"Rode a cena e siga as quatro linhas do gráfico. Qual delas só cresce?","s2.ex":"Do outro lado, ela sobe só até 1,8 m. Os 98 J que faltam não acabaram: aqueceram o skate, a pista e o ar. A energia <b>mecânica<\/b> diminui; a energia <b>total<\/b> continua 980 J.","s2.graf":"Energia &times; tempo","s2.ritmo":"tempo real","s2.c0":"Sem Atrito","s2.c1":"Atrito dobrado","s2.k.h":"Altura da partida","s2.k.F":"Atrito","s2.e0":"A skatista parte do repouso, a {h}: <i>v<\/i><sub>0<\/sub> = 0 em <i>t<\/i><sub>0<\/sub> = 0. Energia mecânica: {E0}, toda potencial.","s2.e1":"O observador está parado no chão. A altura é medida a partir do fundo da pista. Eixos com origem no centro de massa: tangencial, no sentido da velocidade; radial, para o centro da curva.","s2.e2.com":"Peso (Terra) e Compressão (pista), um pouco inclinada para trás.","s2.e2.sem":"Peso (Terra) e Compressão (pista), perpendicular à pista.","s2.e3.com":"A Compressão se separa em Normal, perpendicular à pista, e Atrito, contra o movimento. Nas curvas, o Peso tem uma componente ao longo da pista.","s2.e3.sem":"A Compressão tem só a Normal. Nas curvas, o Peso tem uma componente ao longo da pista.","s2.e4.com":"A Normal não realiza trabalho. O Peso troca energia potencial por cinética, sem mudar a soma. O Atrito é a única força não conservativa que realiza trabalho (Teorema da Energia Mecânica, TEM):","s2.e4.sem":"A Normal não realiza trabalho. O Peso troca energia potencial por cinética, sem mudar a soma. Sem Atrito, nenhuma força não conservativa realiza trabalho (Teorema da Energia Mecânica, TEM):","s2.e5.acel":"A resultante tem uma parte a favor do movimento, e a velocidade aumenta.","s2.e5.freia":"A resultante tem uma parte contra o movimento, e a velocidade diminui.","s2.e5.alto":"A velocidade é zero, mas a resultante não: ela põe a skatista em movimento, para baixo.","s2.e5.plano":"Resultante <b>nula<\/b>: no fundo plano, sem Atrito, a velocidade não muda.","s2.e6":"A pista empurra o skate; o skate empurra a pista. Mesma intensidade ({C}), sentidos opostos, <b>corpos diferentes<\/b>.","s2.l.h":"Altura","s2.l.v":"Velocidade","s2.l.Ec":"Energia cinética","s2.l.Ep":"Energia potencial","s2.l.Em":"Energia mecânica","s2.l.Ed":"Energia dissipada","s2.l.sub":"Altura da última subida","s2.r.ext":"Extrato da energia","s2.r.bc":"cinética","s2.r.bp":"potencial","s2.r.bd":"dissipada","s2.r.bt":"total","s2.r.gc":"cinética","s2.r.gp":"potencial","s2.r.gm":"mecânica","s2.r.gd":"dissipada","s2.r.amp":"Atrito ampliado 10 vezes","s2.r.ampR":"resultante ampliada 10 vezes","s2.r.na":"no skate","s2.r.nb":"na pista","s2.r.nula":"resultante nula","s2.g0":"Tire o Atrito. O que acontece com a linha da energia mecânica?","s2.g1":"Volte ao Atrito de 12 N. A cada subida, a skatista perde a mesma altura? Compare o caminho percorrido.","s2.g2":"Some, em qualquer instante, as energias cinética, potencial e dissipada. O que você encontra?","s2.fa":"Esta cena ajuda na <b>Atividade 4<\/b>, item (c), da Folha de Atividades. Compare com o <b>Quadro 3<\/b> do Texto Temático. O raio da pista, 3,0 m, e o fundo plano de 1,0 m são valores ilustrativos.","s3.curto":"3 · A freada do caminhão","s3.titulo":"Trabalho e energia cinética &middot; A freada do caminhão","s3.exp":"O caminhão da Atividade 2 da Folha, de 3,8 &times; 10<sup>5<\/sup> kg, freia numa pista plana. O Atrito é constante, 1,9 &times; 10<sup>5<\/sup> N, e o Arrasto é desprezado. Na Folha, você comparou 15 km/h com 30 km/h. E se ele estiver ainda mais rápido?","s3.q":"A 15 km/h, o caminhão para em 17 m. Com o <b>triplo<\/b> da velocidade, 45 km/h, e o mesmo Atrito, a distância até parar será:","s3.o0":"3 vezes maior.","s3.o1":"6 vezes maior.","s3.o2":"9 vezes maior.","s3.dica":"Rode a 15 km/h, depois a 30 e a 45 km/h, e compare os pontos do gráfico.","s3.ex":"A 45 km/h, ele para em 156 m, <b>9 vezes<\/b> a distância de 15 km/h. A velocidade entra ao quadrado na energia cinética: 3<sup>2<\/sup> = 9. Com o mesmo Atrito, é preciso 9 vezes mais distância para retirar 9 vezes mais energia. Por isso a mina limita a velocidade.","s3.graf":"Distância até parar &times; velocidade","s3.ritmo":"acelerado: 4 vezes","s3.c0":"Dobro da velocidade","s3.c1":"Triplo da velocidade","s3.c2":"Metade da massa","s3.k.v":"Velocidade","s3.k.F":"Atrito","s3.k.m":"Massa do caminhão","s3.e0":"O caminhão já se move, a {v0}, quando o freio é acionado (<i>t<\/i><sub>0<\/sub> = 0).","s3.e1":"O observador está parado no chão, no ponto onde a freada começa. Eixo <i>x<\/i> no sentido do movimento, eixo <i>y<\/i> para cima, origem no centro de massa do caminhão.","s3.e2":"Peso (Terra) e Compressão (pista), inclinada para trás.","s3.e3":"Normal, para cima, e Atrito, para trás.","s3.e4":"Peso e Normal são perpendiculares ao deslocamento: trabalho nulo. Teorema da Energia Cinética (TEC):","s3.e5":"Resultante de {F}, horizontal, para trás, contrária ao movimento: movimento retardado (MRUR). O trabalho dela retira a energia cinética do caminhão.","s3.e6":"A pista empurra os pneus para trás; os pneus empurram a pista para a frente. Mesma intensidade ({F}), <b>corpos diferentes<\/b>: não se anulam.","s3.l.v":"Velocidade","s3.l.s":"Distância percorrida","s3.l.E":"Energia cinética","s3.l.W":"Trabalho do Atrito até aqui","s3.r.amp":"setas horizontais ampliadas 10 vezes","s3.r.na":"nos pneus","s3.r.nb":"na pista","s3.r.freio":"aqui o freio age","s3.g0":"Com o mesmo Atrito, corte a massa pela metade. O que acontece com a distância?","s3.g1":"Numa pista molhada, o Atrito diminui. Reduza-o para 1,5 &times; 10<sup>5<\/sup> N, a 30 km/h. Quantos metros a mais o caminhão percorre?","s3.g2":"Volte aos valores da Folha. Qual é a maior velocidade do controle em que o caminhão para em menos de 100 m?","s3.fa":"Esta cena continua a <b>Atividade 2<\/b> da Folha de Atividades. Faça a atividade antes. A distância começa a contar quando o freio age; o tempo de reação do operador não entra."},"tam":{},"pos":{},"cenas":{"s1":{"certa":1,"min":6,"casos":[{"d":0},{"d":0.3}],"ctl":[{"id":"h","min":0.2,"max":0.6,"passo":0.1,"val":0.4,"un":"m","d":2},{"id":"d","min":0,"max":0.3,"passo":0.05,"val":0.2,"un":"m","d":2}]},"s2":{"certa":2,"min":9,"casos":[{"F":0},{"F":24}],"ctl":[{"id":"h","min":1,"max":2.5,"passo":0.1,"val":2,"un":"m","d":1},{"id":"F","min":0,"max":24,"passo":2,"val":12,"un":"N","d":0}]},"s3":{"certa":2,"min":5,"casos":[{"v":30},{"v":45},{"m":1.9}],"ctl":[{"id":"v","min":10,"max":45,"passo":5,"val":15,"un":"km/h","d":0},{"id":"F","min":1.5,"max":3,"passo":0.1,"val":1.9,"un":"N","pot":5,"d":1},{"id":"m","min":1.9,"max":3.8,"passo":0.1,"val":3.8,"un":"kg","pot":5,"d":1}]}},"ordem":["s1","s2","s3"],"guia":{"s1":[0,1,2],"s2":[0,1,2],"s3":[0,1,2]},"quando":{"s1":"aula","s2":"aula","s3":"pos"}}</script>
+<script>
+(function () {
+'use strict';
+/* Motor das Simulações (SM), molde único da T12 à T18. Os textos, os controles e as cenas vêm do arquivo de conteúdo. */
+var D = JSON.parse(document.getElementById('sm-dados').textContent), ED = !!window.SM_EDITOR;
+var COR = { F: '#FFC93C', K: '#62D2FB', R: '#FFFFFF', V: '#7BE58B', P: '#FF8468', E: '#FFFFFF', linha: '#8b93a3', chao: '#3a4150', corpo: '#4a5263', rocha: '#4b3f38' };
+var CENAS = {}, BT = ED ? 'div role="button"' : 'button type="button"', FB = ED ? 'div' : 'button', $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+
+// ── números: vírgula decimal, sinal de menos e notação científica ──
+function dec(x, n) { var a = Math.abs(x) + 1e-9, s = a.toFixed(n).replace('.', ','); return (x < 0 && +a.toFixed(n) !== 0 ? '−' : '') + s; }
+function sig(x, n) { if (Math.abs(x) < 1e-9) return '0'; var r = +(Math.abs(x) * (1 + 1e-10)).toPrecision(n), e = Math.floor(Math.log10(r) + 1e-9); return (x < 0 ? '−' : '') + dec(r, Math.max(0, n - 1 - e)); }
+function sci(x, n) { if (Math.abs(x) < 1e-6) return '0'; var p = (Math.abs(x) * (1 + 1e-10)).toExponential(n - 1).split('e'); return (x < 0 ? '−' : '') + p[0].replace('.', ',') + ' × 10<sup>' + (+p[1]) + '</sup>'; }
+var N = function (x, n) { return sci(x, n) + '\u00a0N'; };
+
+// ── textos: tudo o que o autor escreve mora em D.txt; {nome} é número calculado e fica preso ──
+function T(k, cal) {
+  var h = D.txt[k];
+  if (h == null) throw new Error('texto que falta: ' + k);
+  return h.replace(/\{(\w+)\}/g, function (m, c) { var v = cal && cal[c]; if (v == null) return m; return ED ? '<span class="cal" contenteditable="false" data-cal="' + c + '">' + v + '</span>' : v; });
+}
+function zoom(k, svg) { return D.tam[k] ? ' style="' + (svg ? '--z' : 'zoom') + ':' + D.tam[k] + '"' : ''; }
+function tx(tag, k, cls, cal) { return '<' + tag + (cls ? ' class="' + cls + '"' : '') + ' data-t="' + k + '"' + zoom(k) + '>' + T(k, cal) + '</' + tag + '>'; }
+
+// ── desenho: cada peça tem uma chave (cena.etapa.nome) e pode ser arrastada no editor ──
+function pos(k, tipo) { var p = D.pos[k] || {}; return ' data-p="' + k + '" data-k="' + tipo + '"' + (p.dx || p.dy ? ' transform="translate(' + (p.dx || 0) + ' ' + (p.dy || 0) + ')"' : ''); }
+function Lapis(id, e) { this.id = id; this.e = e; this.pre = id + '.e' + e + '.'; this.fora = false; this.cel = window.innerWidth <= 600; this.vb = this.cel && CENAS[id].cel || [0, 0, 760, 420]; }   // no celular, a cena pode recortar o quadro (cel)
+var MIN = 12;   // menor seta com haste visível; abaixo disso o motor avisa que ela está fora de escala
+Lapis.prototype = {
+  // seta de (x, y) com deslocamento (dx, dy); o: {trac, fraca, fina, semMin}
+  seta: function (k, x, y, dx, dy, cor, o) {
+    o = o || {};
+    var L = Math.hypot(dx, dy);
+    if (L < 0.3) return '';
+    var ux = dx / L, uy = dy / L;
+    if (L < MIN && !o.semMin) { L = MIN; this.fora = true; }
+    var w = o.fina ? 3 : 5, h = Math.min(o.fina ? 11 : 16, L * 0.5), a = h * 0.42, X = x + ux * L, Y = y + uy * L, bx = X - ux * h, by = Y - uy * h;
+    return '<g' + pos(this.pre + k, 'a') + (o.fraca ? ' opacity=".32"' : '') + '><line x1="' + x + '" y1="' + y + '" x2="' + X + '" y2="' + Y + '" stroke="transparent" stroke-width="18"/>' +
+      '<line x1="' + x + '" y1="' + y + '" x2="' + bx + '" y2="' + by + '" stroke="' + COR[cor] + '" stroke-width="' + w + '"' + (o.trac ? ' stroke-dasharray="7 5"' : '') + '/>' +
+      '<polygon points="' + X + ',' + Y + ' ' + (bx - uy * a) + ',' + (by + ux * a) + ' ' + (bx + uy * a) + ',' + (by - ux * a) + '" fill="' + COR[cor] + '"/></g>';
+  },
+  // letra de vetor, com a seta logo acima; sub = índice; menos = sinal de menos
+  letra: function (k, x, y, l, cor, o) {
+    o = o || {};
+    var g = !this.cel ? 1 : this.vb[2] === 760 ? 1.48 : 1.1, c = COR[cor], w = 15 * g;
+    return '<g' + pos(this.pre + k + '.n', 'g') + (o.fraca ? ' opacity=".4"' : '') + '><text class="let" x="' + x + '" y="' + y + '" fill="' + c + '">' + (o.menos ? '−' : '') + l + (o.sub ? '<tspan dy="6" font-size=".68em">' + o.sub + '</tspan>' : '') + '</text>' +
+      '<path transform="translate(' + (x + (o.menos ? 15 * g : 2)) + ' ' + (y - 21 * g) + ')" d="M0 0H' + w + 'M' + (w - 5) + ' -3.5L' + w + ' 0L' + (w - 5) + ' 3.5" fill="none" stroke="' + c + '" stroke-width="2"/></g>';
+  },
+  // rótulo escrito pelo autor (D.txt)
+  rot: function (k, x, y, chave, cor, anc) { return '<g' + pos(this.pre + k, 'g') + ' data-r="' + chave + '"><text class="rot" x="' + x + '" y="' + y + '" fill="' + (COR[cor] || cor || '#dbe0e8') + '" text-anchor="' + (anc || 'start') + '"' + zoom(chave, 1) + '>' + T(chave) + '</text></g>'; },
+  // eixos com origem no centro de massa: lista de [dx, dy, nome, ox, oy]
+  eixos: function (x, y, l, k) {
+    var s = '<g' + pos(this.pre + (k || 'eixos'), 'a') + '>';
+    l.forEach(function (a) {
+      var L = Math.hypot(a[0], a[1]), ux = a[0] / L, uy = a[1] / L, X = x + a[0], Y = y + a[1];
+      s += '<line x1="' + (x - ux * 22) + '" y1="' + (y - uy * 22) + '" x2="' + (X - ux * 8) + '" y2="' + (Y - uy * 8) + '" stroke="#fff" stroke-width="1.6"/><polygon fill="#fff" points="' + X + ',' + Y + ' ' + (X - ux * 10 - uy * 4) + ',' + (Y - uy * 10 + ux * 4) + ' ' + (X - ux * 10 + uy * 4) + ',' + (Y - uy * 10 - ux * 4) + '"/>' +
+        '<text class="rot" font-style="italic" x="' + (X + (a[3] || 0)) + '" y="' + (Y + (a[4] || 0)) + '" fill="#fff" text-anchor="' + (a[5] || 'start') + '">' + a[2] + '</text>';
+    });
+    return s + '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#fff"/></g>';
+  },
+  ponto: function (x, y, cor) { return '<circle cx="' + x + '" cy="' + y + '" r="5" fill="' + COR[cor] + '" stroke="#12161f" stroke-width="1.5"/>'; },
+  tracos: function (pts, cor, w) { return '<polyline points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="none" stroke="' + (COR[cor] || cor) + '" stroke-width="' + (w || 1.4) + '" stroke-dasharray="4 4"/>'; }
+};
+
+// ── gráfico: eixos com grandeza e unidade, divisões redondas, curvas até o instante t ──
+function grafico(g, t, livre) {
+  var W = 420, H = 262, L = 50, R = 14, TT = 26, B = 40, w = W - L - R, h = H - TT - B, X = function (x) { return L + (x - g.x[0]) / (g.x[1] - g.x[0]) * w; }, Y = function (y) { return TT + (g.y[1] - y) / (g.y[1] - g.y[0]) * h; }, s = '', i;
+  for (i = g.x[0]; i <= g.x[1] + 1e-9; i += g.x[2]) s += '<line x1="' + X(i) + '" y1="' + TT + '" x2="' + X(i) + '" y2="' + (H - B) + '" stroke="#2b3240"/><text x="' + X(i) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + dec(i, g.x[4] || 0) + '</text>';
+  for (i = g.y[0]; i <= g.y[1] + 1e-9; i += g.y[2]) s += '<line x1="' + L + '" y1="' + Y(i) + '" x2="' + (W - R) + '" y2="' + Y(i) + '" stroke="' + (Math.abs(i) < 1e-9 ? '#8b93a3' : '#2b3240') + '"/><text x="' + (L - 7) + '" y="' + (Y(i) + (i <= g.y[0] ? 1 : 5)) + '" text-anchor="end">' + dec(i, g.y[4] || 0) + '</text>';
+  s += '<line x1="' + L + '" y1="' + TT + '" x2="' + L + '" y2="' + (H - B) + '" stroke="#8b93a3"/><text class="ex" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + g.x[3] + '</text><text class="ex" x="6" y="16">' + g.y[3] + '</text>';
+  if (livre) {
+    g.curvas.forEach(function (c) {
+      var p = [], a = c.de == null ? g.x[0] : c.de, b = c.ate == null ? t : c.ate, n = c.reta ? 1 : 40;
+      if (b < a) return;
+      for (i = 0; i <= n; i++) { var x = a + (b - a) * i / n; p.push(X(x).toFixed(1) + ',' + Y(c.f(x)).toFixed(1)); }
+      s += '<polyline points="' + p.join(' ') + '" fill="none" stroke="' + c.cor + '" stroke-width="' + (c.w || 3) + '"' + (c.trac ? ' stroke-dasharray="7 6"' : '') + '/>';
+      if (c.fim !== false) s += '<circle cx="' + X(b) + '" cy="' + Y(c.f(b)) + '" r="5.5" fill="' + c.cor + '"/>';
+      if (c.rot) s += '<g data-r="' + c.rot + '"' + pos(c.rot, 'g') + '><text class="ex" x="' + (X(c.rx) + (c.ox || 0)) + '" y="' + (Y(c.ry) + (c.oy || 0)) + '" style="fill:' + c.cor + ';--z:' + (D.tam[c.rot] || 1) + '" text-anchor="' + (c.anc || 'start') + '">' + T(c.rot) + '</text></g>';
+    });
+    (g.pontos || []).forEach(function (q) { s += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="' + (q[3] ? 7 : 5) + '" fill="' + (q[3] ? q[2] : 'none') + '" stroke="' + q[2] + '" stroke-width="2.5"/>'; });
+  }
+  return s;
+}
+
+var g = 9.8, RETA = '#C4B5FD', VALE = '#7BE58B', EC = '#7BE58B', EP = '#C4B5FD', EM = '#FFFFFF', ED_ = '#FF8468';
+// nome de curva na faixa acima do gráfico, a px pontos da borda
+function leg(g, px) { return { rx: g.x[0], ry: g.y[1], ox: px - 50, oy: -10 }; }
+function junta(a, b) { for (var k in b) a[k] = b[k]; return a; }
+function reg(x, y, t, anc) { return '<text class="regua" x="' + x + '" y="' + y + '" text-anchor="' + (anc || 'middle') + '">' + t + '</text>'; }
+
+// ── 1 · as duas pistas: 142 px por metro; rampa de 1,0 m, trecho final de 3,0 m e, depois da chegada, pista plana ──
+CENAS.s1 = {
+  vel: .2, casas: 2, W: 3, FIM: 4,
+  // altura, primeira e segunda derivadas da pista em x (0 = nível de chegada)
+  pista: function (x, h, d) {
+    var k = Math.PI / 2, w = 2 * Math.PI / this.W, u = x - 1;
+    if (x < 1) return [h * (1 - Math.sin(k * x)), -h * k * Math.cos(k * x), h * k * k * Math.sin(k * x)];
+    if (x < this.FIM && d > 0) return [-d / 2 * (1 - Math.cos(w * u)), -d * w / 2 * Math.sin(w * u), -d * w * w / 2 * Math.cos(w * u)];
+    return [0, 0, 0];
+  },
+  // tabela tempo × posição, guardada por par de controles
+  tab: function (h, d) {
+    var k = h + '|' + d, c = this.guarda || (this.guarda = {}), n = 1200, i, x, x0 = 0, t = 0, p, T = [0], X = [0];
+    if (c[k]) return c[k];
+    for (i = 1; i <= n; i++) {
+      x = i <= 400 ? Math.pow(i / 400, 2) : 1 + 3 * (i - 400) / 800;            // passo miúdo na partida, onde a velocidade é pequena
+      var a = i <= 400 ? Math.pow((i - .5) / 400, 2) : (x + x0) / 2;
+      p = this.pista(a, h, d); t += Math.sqrt(1 + p[1] * p[1]) * (x - x0) / Math.sqrt(2 * g * (h - p[0])); T.push(t); X.push(x); x0 = x;
+    }
+    return c[k] = { T: T, X: X, tc: t, v: Math.sqrt(2 * g * h) };
+  },
+  onde: function (q, t) {
+    if (t >= q.tc) return this.FIM + (t - q.tc) * q.v;
+    var a = 0, b = q.T.length - 1, m; while (b - a > 1) { m = a + b >> 1; if (q.T[m] <= t) a = m; else b = m; }
+    return q.X[a] + (q.X[b] - q.X[a]) * (t - q.T[a]) / (q.T[b] - q.T[a]);
+  },
+  rapidez: function (q, t, h, d) { return Math.sqrt(Math.max(0, 2 * g * (h - this.pista(this.onde(q, t), h, d)[0]))); },
+  dur: function (v) { return this.tab(v.h, 0).tc; },
+  estado: function (v, t) {
+    var R = this.tab(v.h, 0), Q = this.tab(v.h, v.d), xr = this.onde(R, t), x = this.onde(Q, t), p = this.pista(x, v.h, v.d), q = Math.sqrt(1 + p[1] * p[1]);
+    var vv = this.rapidez(Q, t, v.h, v.d), an = vv * vv * p[2] / (q * q * q), at = -g * p[1] / q, NN = .1 * (g / q + an), k;
+    k = x < 1 ? 'descida' : x >= this.FIM - 1e-6 || !v.d ? 'plano' : Math.abs(x - 2.5) < .2 ? 'fundo' : x < 2.5 ? 'descida' : 'subida';
+    var des = v.h - p[0];
+    return { R: R, Q: Q, xr: xr, x: x, p: p, q: q, vr: this.rapidez(R, t, v.h, 0), vv: vv, an: an, at: at, N: NN, k: k,
+      txt: { 5: k }, cal: { N: sig(NN, 2) + '\u00a0N' },
+      eqs: [['energia', '<i>m</i> · <i>v</i>²/2 = <i>m</i> · <i>g</i> · (desnível)'], ['vale', '<i>v</i> = √(2 · 9,8 · ' + dec(des, 2) + ') = ' + dec(vv, 1) + '\u00a0m/s']],
+      lei: [['vr', dec(this.rapidez(R, t, v.h, 0), 1) + '\u00a0m/s'], ['vv', dec(vv, 1) + '\u00a0m/s', 1], ['tr', t >= R.tc - 1e-6 ? dec(R.tc, 2) + '\u00a0s' : '—'], ['tv', t >= Q.tc - 1e-6 ? dec(Q.tc, 2) + '\u00a0s' : '—', 1], ['E', dec(.1 * g * v.h, 2) + '\u00a0J']] };
+  },
+  desenho: function (L, v, t, r, e) {
+    var E = 142, X0 = 50, eu = this, A = 118, B = 290, i, s = '', RB = 11, kf = 64 / (.1 * g);
+    var faixa = function (Y, d, base, cor) {
+      var pt = []; for (i = 0; i <= 200; i++) { var x = i * 4.98 / 200; pt.push((X0 + x * E).toFixed(1) + ' ' + (Y - eu.pista(x, v.h, d)[0] * E).toFixed(1)); }
+      return '<path d="M' + pt.join('L') + 'V' + base + 'H' + X0 + 'Z" fill="' + COR.chao + '"/><path d="M' + pt.join('L') + '" fill="none" stroke="' + cor + '" stroke-width="4"/>';
+    };
+    s += faixa(A, 0, 146, '#9aa3b2') + faixa(B, v.d, 366, '#9aa3b2');
+    if (v.d) s += L.tracos([[X0 + E, B], [X0 + 4 * E, B]], '#8b93a3', 1.4);
+    s += L.tracos([[X0 + 4 * E, 34], [X0 + 4 * E, 366]], '#FFC93C', 2) + L.rot('cheg', X0 + 4 * E, 26, 's1.r.cheg', 'F', 'middle');
+    [A, B].forEach(function (Y) { s += '<path d="M18 ' + (Y - v.h * E) + 'V' + Y + 'M12 ' + (Y - v.h * E) + 'H24M12 ' + Y + 'H24" stroke="#dbe0e8" stroke-width="2"/>' + reg(L.cel ? 8 : 14, Y + (L.cel ? 28 : 20), dec(v.h, 2) + ' m', 'start'); });
+    s += L.rot('nr', X0 + 4 * E - 14, A + 22, 's1.r.reta', RETA, 'end') + L.rot('nv', X0 + 4 * E - 14, B + 100, 's1.r.vale', VALE, 'end');
+    var bola = function (x, Y, d, cor) {
+      var p = eu.pista(x, v.h, d), q = Math.sqrt(1 + p[1] * p[1]), n = [-p[1] / q, -1 / q], u = [1 / q, -p[1] / q], b = [X0 + x * E, Y - p[0] * E], c = [b[0] + n[0] * RB, b[1] + n[1] * RB];
+      s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + RB + '" fill="' + cor + '" stroke="#12161f" stroke-width="2"/>';
+      return { c: c, n: n, u: u, b: b };
+    };
+    var a = bola(r.xr, A, 0, RETA), b = bola(r.x, B, v.d, VALE), c = b.c, n = b.n, u = b.u;
+    if (e === 0 || e === 1 || e === 5) [[a, r.vr, 'va'], [b, r.vv, 'vb']].forEach(function (z) {
+      var o = z[0], w = z[1] * 15, af = e === 5 && z[2] === 'vb' ? 70 : 24, x = o.c[0] + o.n[0] * af, y = o.c[1] + o.n[1] * af;
+      if (z[1] > .05) s += L.seta(z[2], x, y, o.u[0] * w, o.u[1] * w, 'V', { fina: 1 }) + L.letra(z[2], x + o.u[0] * w + 5, y + o.u[1] * w + 4, 'v', 'V');
+      else s += '<text class="rot" x="' + (o.c[0] + 22) + '" y="' + (o.c[1] - 4) + '" fill="#7BE58B">v = 0</text>';
+    });
+    var NP = r.N * kf, P = 64, pt = -r.p[1] / r.q * P, pn = P / r.q, inc = Math.abs(r.p[1] / r.q) > .12;
+    var peso = function (o) { return L.seta('P', c[0], c[1], 0, P, 'F', o) + L.letra('P', c[0] + (r.p[1] > 0 ? -28 : 8), c[1] + P + 10, 'P', 'F', o); };
+    var ln = L.cel ? 12 : 9;
+    if (e === 2) s += peso() + L.seta('C', c[0], c[1], n[0] * NP, n[1] * NP, 'F') + L.letra('C', c[0] + n[0] * NP + ln, c[1] + n[1] * NP + 14, 'C', 'F');
+    if (e === 3 || e === 4) {
+      s += peso(e === 3 && inc ? { fraca: 1 } : {});
+      if (e === 3) {
+        s += L.seta('C', c[0], c[1], n[0] * NP, n[1] * NP, 'F', { fraca: 1 });
+        if (inc) {
+          var qx = c[0] + u[0] * pt, qy = c[1] + u[1] * pt, wx = c[0] - n[0] * pn, wy = c[1] - n[1] * pn;
+          s += L.tracos([[qx, qy], [c[0], c[1] + P], [wx, wy]], '#8b93a3', 1.4) + L.seta('Px', c[0], c[1], u[0] * pt, u[1] * pt, 'K', { trac: 1 }) + L.letra('Px', qx + (pt > 0 ? 10 : -44), qy + 4, 'P', 'K', { sub: 'x' });
+          s += L.seta('Py', c[0], c[1], -n[0] * pn, -n[1] * pn, 'K', { trac: 1 }) + L.letra('Py', Math.max(4, wx + (r.p[1] < 0 ? -46 : 12)), wy + (r.p[1] < 0 ? -8 : 8), 'P', 'K', { sub: 'y' });
+        }
+      }
+      s += L.seta('N', c[0], c[1], n[0] * NP, n[1] * NP, 'K', { trac: 1 }) + L.letra('N', c[0] + n[0] * NP + ln, c[1] + n[1] * NP + 14, 'N', 'K');
+    }
+    var ax = Math.min(92, 738 - c[0]);
+    if (e >= 1 && e <= 5) s += L.eixos(c[0], c[1], [[u[0] * ax, u[1] * ax, 'x', 6, 6], [n[0] * 104, n[1] * 104, 'y', -18, 8]]);
+    if (e === 5) {
+      var R = [(u[0] * r.at + n[0] * r.an) * 64 / g, (u[1] * r.at + n[1] * r.an) * 64 / g], RL = Math.max(1, 34 / Math.hypot(R[0], R[1]));
+      if (r.k === 'plano') s += L.rot('nula', Math.min(c[0], 650), c[1] + 44, 's1.r.nula', 'R', 'middle');
+      else s += L.seta('R', c[0], c[1], R[0], R[1], 'R') + L.letra('R', c[0] + R[0] * RL + (r.k === 'subida' ? -28 : 10), c[1] + R[1] * RL + (R[1] > 0 ? 16 : 6), 'R', 'R');
+    }
+    if (e === 6) {
+      var dir = c[0] > 560 ? 'end' : 'start', sx = dir === 'end' ? -20 : 20, D = NP;
+      s += L.seta('A', c[0], c[1], n[0] * D, n[1] * D, 'F') + L.ponto(c[0], c[1], 'F') + L.letra('A', c[0] + n[0] * D - 30, c[1] + n[1] * D + 14, 'N', 'F') + L.rot('na', c[0] + sx, c[1] - 8, 's1.r.na', 'F', dir);
+      var bx = b.b[0] + 14 * u[0], by = b.b[1] + 14 * u[1] + 2, m = Math.max(D, 46);
+      s += L.seta('B', bx, by, -n[0] * D, -n[1] * D, 'P') + L.ponto(bx, by, 'P') + L.letra('B', Math.min(L.cel ? 690 : 716, bx - n[0] * m + 12), Math.min(410, by - n[1] * m + 8), 'N', 'P', { menos: 1 }) + L.rot('nb', bx + sx * (dir === 'end' ? 1.9 : 1), by + 16, 's1.r.nb', 'P', dir);
+    }
+    return s;
+  },
+  graf: function (v, t, r) {
+    var eu = this, G = { x: [0, 2.5, .5, 't (s)', 1], y: [0, 5, 1, 'v (m/s)'] };
+    G.curvas = [junta({ cor: RETA, w: 4, f: function (x) { return eu.rapidez(r.R, x, v.h, 0); }, rot: 's1.r.gr' }, leg(G, 160)), junta({ cor: VALE, f: function (x) { return eu.rapidez(r.Q, x, v.h, v.d); }, rot: 's1.r.gv' }, leg(G, 290))];
+    return G;
+  }
+};
+
+// ── 2 · a skatista: 58 px por metro; arcos de 3,0 m e fundo plano de 1,0 m; u = posição ao longo da pista, 0 no meio ──
+CENAS.s2 = {
+  cel: [0, 0, 480, 690], vel: 1, casas: 1, r: 3, M: 50,
+  ang: function (u) { var a = Math.abs(u) - .5; return a <= 0 ? 0 : (u < 0 ? -1 : 1) * a / this.r; },
+  alt: function (u) { return this.r * (1 - Math.cos(this.ang(u))); },
+  tab: function (h, F) {
+    var k = h + '|' + F, c = this.guarda || (this.guarda = {}), eu = this, dt = .002, n = 5000, i;
+    if (c[k]) return c[k];
+    var u = -(.5 + this.r * Math.acos(1 - h / this.r)), v = 0, s = 0, U = [u], V = [0], S = [0], sub = [], at = F / this.M;
+    var ac = function (u, d) { return -g * Math.sin(eu.ang(u)) - d * at; };
+    for (i = 1; i <= n; i++) {
+      var d = v > 0 ? 1 : v < 0 ? -1 : u < 0 ? 1 : -1, a1 = ac(u, d), um = u + v * dt / 2, vm = v + a1 * dt / 2, a2 = ac(um, d), u2 = u + vm * dt, v2 = v + a2 * dt;
+      if (v && v2 * v < 0) { sub.push([i * dt, this.alt(u)]); v2 = 0; }
+      s += Math.abs(u2 - u); u = u2; v = v2; U.push(u); V.push(v); S.push(s);
+    }
+    return c[k] = { U: U, V: V, S: S, sub: sub };
+  },
+  dur: function () { return 10; },
+  en: function (q, t, v) {
+    var i = Math.min(5000, Math.round(t / .002)), E0 = this.M * g * v.h, D = v.F * q.S[i], P = this.M * g * this.alt(q.U[i]);
+    return { i: i, E0: E0, D: D, P: Math.min(P, E0 - D), C: Math.max(0, E0 - D - P) };
+  },
+  estado: function (v, t) {
+    var q = this.tab(v.h, v.F), w = this.en(q, t, v), u = q.U[w.i], a = this.ang(u), vel = Math.sqrt(2 * w.C / this.M), P = this.M * g, plano = Math.abs(u) <= .5;
+    var dir = q.V[w.i] > 0 ? 1 : q.V[w.i] < 0 ? -1 : u < 0 ? 1 : -1, NN = P * Math.cos(a) + (plano ? 0 : this.M * vel * vel / this.r), pt = -P * Math.sin(a) * dir, Rt = pt - v.F;
+    var k = vel < .25 ? 'alto' : plano && !v.F ? 'plano' : Rt > 0 ? 'acel' : 'freia', c = v.F ? 'com' : 'sem', C = Math.sqrt(NN * NN + v.F * v.F);
+    var T0 = Math.round(w.E0), Dr = Math.round(w.D), Pr = Math.round(w.P), Cr = Math.max(0, T0 - Dr - Pr), J = function (x) { return dec(x, 0) + '\u00a0J'; }, us = q.sub.filter(function (z) { return z[0] <= t + 1e-9; }).pop();
+    Pr = T0 - Dr - Cr;
+    return { q: q, w: w, u: u, a: a, vel: vel, dir: dir, plano: plano, P: P, N: NN, F: v.F, pt: pt, Rt: Rt, Rn: plano ? 0 : this.M * vel * vel / this.r, k: k, us: us, J: [Cr, Pr, Dr, T0],
+      txt: { 2: c, 3: c, 4: c, 5: k }, cal: { h: dec(v.h, 1) + '\u00a0m', E0: J(T0), C: sig(C, 2) + '\u00a0N' },
+      eqs: v.F ? [['TEM', 'τ<sub>nc</sub> = Δ<i>E</i><sub>m</sub>'], ['até aqui', '−' + dec(v.F, 0) + ' · ' + dec(q.S[w.i], 2) + ' = ' + (Dr ? '−' : '') + J(Dr)]] : [['TEM', 'τ<sub>nc</sub> = Δ<i>E</i><sub>m</sub> = 0'], ['até aqui', '<i>E</i><sub>m</sub> = ' + J(T0)]],
+      lei: [['h', dec(this.alt(u), 2) + '\u00a0m'], ['v', dec(vel, 1) + '\u00a0m/s'], ['Ec', J(Cr)], ['Ep', J(Pr)], ['Em', J(Cr + Pr), 1], ['Ed', J(Dr), 1], ['sub', us ? dec(us[1], 2) + '\u00a0m' : '—', 1]] };
+  },
+  desenho: function (L, v, t, r, e) {
+    var E = 58, cx = 240, Y = 352, eu = this, i, s = '', pt = [];
+    var px = function (u) { var a = eu.ang(u); return [cx + E * (Math.max(-.5, Math.min(.5, u)) + eu.r * Math.sin(a)), Y - E * eu.alt(u)]; };
+    var um = .5 + this.r * Math.acos(1 - 2.62 / this.r);
+    for (i = 0; i <= 120; i++) { var z = px(-um + 2 * um * i / 120); pt.push(z[0].toFixed(1) + ' ' + z[1].toFixed(1)); }
+    s += '<path d="M' + pt.join('L') + 'L468 ' + (Y - 2.62 * E) + 'V396H12V' + (Y - 2.62 * E) + 'Z" fill="' + COR.chao + '"/><path d="M' + pt.join('L') + '" fill="none" stroke="#c9ced6" stroke-width="4"/>';
+    var b0 = px(r.q.U[0]);
+    s += L.tracos([[b0[0], b0[1]], [2 * cx - b0[0], b0[1]]], '#8b93a3', 1.4) + reg(cx, b0[1] - 6, dec(v.h, 1) + ' m') + '<path d="M14 ' + Y + 'H34" stroke="#dbe0e8" stroke-width="2"/>' + reg(40, Y + 5, '0 m', 'start');
+    if (r.us) { var sd = r.q.sub.filter(function (z) { return z[0] <= t + 1e-9; }).length % 2 ? 1 : -1, hu = px(sd * (.5 + this.r * Math.acos(1 - r.us[1] / this.r))); s += '<circle cx="' + hu[0] + '" cy="' + hu[1] + '" r="6" fill="#FFC93C" stroke="#12161f" stroke-width="2"/>'; }
+    var p = px(r.u), u = [Math.cos(r.a) * r.dir, -Math.sin(r.a) * r.dir], n = [-Math.sin(r.a), -Math.cos(r.a)], c = [p[0] + n[0] * 34, p[1] + n[1] * 34], x = c[0], y = c[1];
+    s += '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + (-r.a * 180 / Math.PI) + ') scale(' + r.dir + ' 1)"><circle cx="-13" cy="-5" r="4" fill="#dbe0e8"/><circle cx="13" cy="-5" r="4" fill="#dbe0e8"/><path d="M-25 -13L-20 -10H20L25 -13" fill="none" stroke="#C8A84B" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M-11 -12L-16 -25L0 -34L14 -25L10 -12" fill="none" stroke="#3d6b8f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -34L7 -53" stroke="#b45309" stroke-width="10" stroke-linecap="round"/><path d="M6 -50L24 -44M5 -50L-14 -47" stroke="#c99a76" stroke-width="5" stroke-linecap="round"/><circle cx="11" cy="-65" r="8" fill="#c99a76"/><path d="M2 -66a9 9 0 0 1 18 0z" fill="#FFC93C"/></g>';
+    var k = 80 / r.P, H = 10, f = r.F * k * H, NN = r.N * k, P = 80, ptl = r.pt * k, pn = P * Math.cos(r.a), inc = Math.abs(Math.sin(r.a)) > .08, lado = function (d) { return d > 0 ? 9 : -28; };
+    if (e === 0 || e === 1 || e === 5) {
+      var w = r.vel * 9, ox = x + n[0] * 48, oy = y + n[1] * 48;
+      if (r.vel > .05) s += L.seta('v', ox, oy, u[0] * w, u[1] * w, 'V', { fina: 1 }) + L.letra('v', ox + u[0] * w + lado(u[0]) * .7, oy + u[1] * w - 6, 'v', 'V');
+      else s += '<text class="rot" x="' + (x + (x < cx ? 44 : -44)) + '" y="' + (y - 38) + '" fill="#7BE58B" text-anchor="' + (x < cx ? 'start' : 'end') + '">v = 0</text>';
+    }
+    var peso = function (o) { return L.seta('P', x, y, 0, P, 'F', o) + L.letra('P', x + (x < cx ? -30 : 12), y + P + 8, 'P', 'F', o); }, C = [n[0] * NN - u[0] * f, n[1] * NN - u[1] * f];
+    var N1 = [x + n[0] * NN, y + n[1] * NN], F1 = [x - u[0] * f, y - u[1] * f];
+    if (e === 2) s += peso() + L.seta('C', x, y, C[0], C[1], 'F') + L.letra('C', x + C[0] + (r.a < -.6 ? -10 : r.a > .6 ? -10 : 12), y + C[1] + (Math.abs(r.a) > .6 ? -12 : 14), 'C', 'F');
+    if (e === 3 || e === 4) {
+      s += peso(e === 3 && inc ? { fraca: 1 } : {});
+      if (e === 3) {
+        s += L.seta('C', x, y, C[0], C[1], 'F', { fraca: 1 });
+        if (inc) {
+          var q1 = [x + u[0] * ptl, y + u[1] * ptl], q2 = [x - n[0] * pn, y - n[1] * pn];
+          s += L.tracos([q1, [x, y + P], q2], '#8b93a3', 1.4) + L.seta('Pt', x, y, u[0] * ptl, u[1] * ptl, 'K', { trac: 1 }) + L.letra('Pt', q1[0] + (u[0] * ptl > 0 ? 10 : -38), q1[1] + 4, 'P', 'K', { sub: 't' }) + L.seta('Pr', x, y, -n[0] * pn, -n[1] * pn, 'K', { trac: 1 });
+          if (pn > 16) s += L.letra('Pr', q2[0] + (n[0] > 0 ? -38 : 10), q2[1] + 2, 'P', 'K', { sub: 'r' });
+        }
+      }
+      if (f) s += L.tracos([F1, [x + C[0], y + C[1]], N1], '#8b93a3', 1.4) + L.seta('Fa', x, y, -u[0] * f, -u[1] * f, 'K', { trac: 1 }) + L.letra('Fa', x - u[0] * Math.max(f, 12) + (u[0] > 0 ? -40 : 10), y - u[1] * Math.max(f, 12) - 4, 'F', 'K', { sub: 'at' });
+      s += L.seta('N', x, y, n[0] * NN, n[1] * NN, 'K', { trac: 1 }) + L.letra('N', N1[0] + (u[0] > 0 ? 10 : -30), N1[1] + (Math.abs(r.a) > .6 ? -10 : 14), 'N', 'K');
+    }
+    if (f && (e === 2 || e === 3 || e === 4)) s += L.rot('amp', 14, L.cel ? 28 : 26, 's2.r.amp', '#fff');
+    if (e >= 1 && e <= 5) { var ex = x + u[0] * 116, an1 = ex > 350 ? 'end' : ex < 120 ? 'start' : u[0] > 0 ? 'start' : 'end', lr = e === 1 ? 125 : e === 5 ? 140 : Math.max(125, NN + 30); s += L.eixos(x, y, [[u[0] * 116, u[1] * 116, e === 1 ? 'tangencial' : 't', an1 === 'start' ? 4 : -4, u[1] < -.1 ? -8 : 20, an1], [n[0] * lr, n[1] * lr, e === 1 ? 'radial' : 'r', 0, -8, 'middle']], 'eixos' + (e === 1 ? 1 : '')); }
+    if (e === 5) {
+      var amp = r.plano && r.F ? H : 1, R = [(u[0] * r.Rt + n[0] * r.Rn) * k * amp, (u[1] * r.Rt + n[1] * r.Rn) * k * amp];
+      if (r.k === 'plano') s += L.rot('nula', x, Y + 40, 's2.r.nula', 'R', 'middle');
+      else s += L.seta('R', x, y, R[0], R[1], 'R') + L.letra('R', x + R[0] + (R[0] >= 0 ? 10 : -30), y + R[1] + (R[1] > 0 ? 18 : 6), 'R', 'R');
+      if (amp > 1) s += L.rot('ampR', 14, L.cel ? 28 : 26, 's2.r.ampR', '#fff');
+    }
+    if (e === 6) {
+      var l = x < cx ? 1 : -1, an = l > 0 ? 'start' : 'end', Q = [p[0] - n[0] * 4 + u[0] * 16 * r.dir * l, p[1] - n[1] * 4 + u[1] * 16 * r.dir * l], j = Math.min(1, 62 / NN), A = [C[0] * j, C[1] * j];
+      s += L.seta('A', x, y, A[0], A[1], 'F') + L.ponto(x, y, 'F') + L.letra('A', x + A[0] + l * 10 - (l < 0 ? 18 : 0), y + A[1] - 6, 'C', 'F') + L.rot('na', x + l * 44, y + 24, 's2.r.na', 'F', an);
+      s += L.seta('B', Q[0], Q[1], -A[0], -A[1], 'P') + L.ponto(Q[0], Q[1], 'P') + L.letra('B', Math.max(6, Math.min(440, Q[0] - A[0] + 10)), Math.min(410, Q[1] - A[1] + 6), 'C', 'P', { menos: 1 }) + L.rot('nb', Q[0] + l * 30, Math.min(388, Q[1] + 58), 's2.r.nb', 'P', an);
+    }
+    // extrato: três barras e o total, sempre do mesmo tamanho
+    var bx = L.cel ? 18 : 500, by = L.cel ? 432 : 44, bw = (L.cel ? 444 : 240) / (this.M * g * 2.5), dy = L.cel ? 58 : 82, q = r.w, cor = [EC, EP, ED_], val = [q.C, q.P, q.D];
+    s += '<rect x="' + (L.cel ? 0 : 486) + '" y="' + (L.cel ? 404 : 0) + '" width="' + (L.cel ? 480 : 274) + '" height="' + (L.cel ? 286 : 420) + '" fill="#1a1f2b"/>' + L.rot('ext', bx, by - (L.cel ? 4 : 14), 's2.r.ext', '#fff');
+    ['bc', 'bp', 'bd', 'bt'].forEach(function (b, j) {
+      var yy = by + (L.cel ? 24 : 34) + j * dy, xx = bx;
+      s += L.rot(b, bx, yy, 's2.r.' + b, cor[j] || '#fff') + '<text class="rot" x="' + (L.cel ? 462 : 740) + '" y="' + yy + '" fill="' + (cor[j] || '#fff') + '" text-anchor="end">' + dec(r.J[j], 0) + ' J</text>';
+      (j < 3 ? [j] : [0, 1, 2]).forEach(function (m) { s += '<rect x="' + xx + '" y="' + (yy + 7) + '" width="' + (val[m] * bw).toFixed(1) + '" height="' + (L.cel ? 18 : 26) + '" fill="' + cor[m] + '"/>'; xx += val[m] * bw; });
+      s += '<path d="M' + bx + ' ' + (yy + 4) + 'v' + (L.cel ? 24 : 32) + '" stroke="#dbe0e8" stroke-width="2"/>';
+    });
+    return s;
+  },
+  graf: function (v, t, r) {
+    var eu = this, G = { x: [0, 10, 2, 't (s)'], y: [0, 1250, 250, 'E (J)'], curvas: [] };
+    [[EC, 'gc', 62, function (w) { return w.C; }], [EP, 'gp', 134, function (w) { return w.P; }], [EM, 'gm', 222, function (w) { return w.C + w.P; }], [ED_, 'gd', 316, function (w) { return w.D; }]].forEach(function (c, j) {
+      for (var i = 0; i < 4; i++) { var de = i * 2.5, ate = Math.min(t, de + 2.5); if (i && ate <= de) break;
+        G.curvas.push(junta({ cor: c[0], w: j === 2 ? 4 : 2.6, trac: j === 3, de: de, ate: ate, fim: t <= de + 2.5, f: function (x) { return c[3](eu.en(r.q, x, v)); }, rot: i ? null : 's2.r.' + c[1] }, leg(G, c[2]))); }
+    });
+    return G;
+  }
+};
+
+// ── 3 · o caminhão: 2,9 px por metro; setas horizontais ampliadas 10 vezes ──
+CENAS.s3 = {
+  vel: 4, casas: 1,
+  dur: function (v) { return v.v / 3.6 * v.m / v.F; },
+  dist: function (v) { var u = v.v / 3.6; return u * u * v.m / v.F / 2; },
+  marca: function (v) { return [v.v, this.dist(v)]; },
+  estado: function (v, t) {
+    var m = v.m * 1e5, F = v.F * 1e5, u0 = v.v / 3.6, u = Math.max(0, u0 - F / m * t), s = u0 * t - F / m * t * t / 2, D = this.dist(v), E0 = m * u0 * u0 / 2, J = function (x) { return sci(x, 2) + '\u00a0J'; };
+    return { P: m * g, F: F, u: u, s: s, D: D, txt: {}, cal: { v0: dec(v.v, 0) + '\u00a0km/h', F: N(F, 2) },
+      eqs: [['TEC', 'τ<sub>R</sub> = Δ<i>E</i><sub>c</sub> → −<i>F</i><sub>at</sub> · Δ<i>s</i> = 0 − <i>m</i> · <i>v</i><sub>0</sub>²/2'], ['distância', 'Δ<i>s</i> = (' + sci(E0, 3) + ') / (' + sci(F, 2) + ') = ' + dec(D, 0) + '\u00a0m']],
+      lei: [['v', dec(u * 3.6, 0) + '\u00a0km/h', 1], ['s', dec(s, 0) + '\u00a0m', 1], ['E', J(m * u * u / 2)], ['W', (s > .01 ? '−' : '') + J(F * s)]] };
+  },
+  desenho: function (L, v, t, r, e) {
+    var E = 2.9, X0 = 84, X = X0 + r.s * E, G = 330, x = X, y = G - 62, i, s = '<path d="M0 ' + G + 'V262L120 236L250 258L400 226L560 254L700 230L760 246V' + G + 'Z" fill="#26324a"/><rect y="' + G + '" width="760" height="90" fill="' + COR.chao + '"/>';
+    for (i = 0; i <= 200; i += 20) s += '<line x1="' + (X0 + i * E) + '" y1="' + G + '" x2="' + (X0 + i * E) + '" y2="' + (G + 14) + '" stroke="#dbe0e8" stroke-width="2"/>' + (L.cel && i % 40 ? '' : reg(X0 + i * E, G + (L.cel ? 40 : 32), i + (i % 40 && !L.cel ? '' : ' m')));
+    s += '<path d="M' + X0 + ' ' + G + 'V' + (G - 26) + '" stroke="#FFC93C" stroke-width="3"/>';
+    s += '<g transform="translate(' + X + ' ' + G + ')"><path d="M-66 -96H24L18 -46H-52Z" fill="#8a6a1f" stroke="#C8A84B" stroke-width="3"/><path d="M-60 -96Q-20 -124 20 -96Z" fill="#8f4a34"/><path d="M22 -90H50L62 -58V-28H22Z" fill="#C8A84B"/><path d="M34 -82H47L55 -60H34Z" fill="#3d5468"/><rect x="-56" y="-46" width="118" height="20" fill="#59462a"/>' +
+      '<circle cx="-34" cy="-21" r="21" fill="#11151d" stroke="#8b93a3" stroke-width="5"/><circle cx="42" cy="-21" r="21" fill="#11151d" stroke="#8b93a3" stroke-width="5"/></g>';
+    var k = 100 / (3.8e5 * g), H = 10, P = r.P * k, f = r.F * k * H, dirt = X > 560;
+    if (e === 0 || e === 1 || e === 5) {
+      if (r.u > .05) s += L.seta('v', x, 106, r.u * 6, 0, 'V', { fina: 1 }) + L.letra('v', x + Math.max(r.u * 6, 12) + 8, 112, 'v', 'V');
+      else s += '<text class="rot" x="' + x + '" y="112" fill="#7BE58B" text-anchor="middle">v = 0</text>';
+    }
+    if (e === 0 && r.s < 1) s += L.rot('freio', X0 + 74, G - 14, 's3.r.freio', 'F');
+    var peso = L.seta('P', x, y, 0, P, 'F') + L.letra('P', x + 12, y + P + 4, 'P', 'F');
+    if (e === 2) s += peso + L.seta('C', x, y, -f, -P, 'F') + L.letra('C', x - f + 14, y - P + 6, 'C', 'F');
+    if (e === 3 || e === 4) {
+      s += peso + (e === 3 ? L.seta('C', x, y, -f, -P, 'F', { fraca: 1 }) : '') + L.tracos([[x - f, y], [x - f, y - P], [x, y - P]], '#8b93a3', 1.4);
+      s += L.seta('N', x, y, 0, -P, 'K', { trac: 1 }) + L.letra('N', x + 12, y - P + 10, 'N', 'K') + L.seta('Fa', x, y, -f, 0, 'K', { trac: 1 }) + L.letra('Fa', Math.max(4, x - f - (L.cel ? 56 : 36)), y - 10, 'F', 'K', { sub: 'at' });
+    }
+    if (e >= 1 && e <= 5) s += L.eixos(x, y, [[88, 0, 'x', L.cel ? 2 : 4, -8], [0, -136, 'y', 10, 10]]);
+    if (e === 5) s += L.seta('R', x, y, -f, 0, 'R') + L.letra('R', Math.max(4, x - f - 28), y - 10, 'R', 'R');
+    if (e >= 2) s += L.rot('amp', 750, 28, 's3.r.amp', '#fff', 'end');
+    if (e === 6) {
+      s += L.seta('A', x + 42, G - 12, -f, 0, 'F') + L.ponto(x + 42, G - 12, 'F') + L.letra('A', Math.max(4, x + 42 - f - (L.cel ? 58 : 40)), G - 14, 'F', 'F', { sub: 'at' }) + L.rot('na', dirt ? x - 74 : x + 76, G - 34, 's3.r.na', 'F', dirt ? 'end' : 'start');
+      s += L.seta('B', x + 42, G + 54, f, 0, 'P') + L.ponto(x + 42, G + 54, 'P') + (dirt ? L.letra('B', x - (L.cel ? 48 : 20), G + (L.cel ? 74 : 62), 'F', 'P', { sub: 'at', menos: 1 }) : L.letra('B', x + 52 + f, G + (L.cel ? 74 : 62), 'F', 'P', { sub: 'at', menos: 1 })) + L.rot('nb', dirt ? x - (L.cel ? 60 : 30) : x + 28, G + (L.cel ? 74 : 60), 's3.r.nb', 'P', 'end');
+    }
+    return s;
+  },
+  graf: function (v, t, r, marcas) {
+    var d = this.dist(v), roda = t < this.dur(v) - 1e-6;       // enquanto o caminhão freia, o ponto sobe; a marca só aparece quando ele para
+    return { x: [0, 50, 10, 'v (km/h)'], y: [0, 200, 50, 'Δs (m)'], curvas: [], pontos: marcas.filter(function (q) { return !roda || q[0] !== v.v || Math.abs(q[1] - d) > 1e-6; }).map(function (q) { return [q[0], q[1], '#FFC93C', 0]; }).concat([[v.v, r.s, '#FFFFFF', 1]]) };
+  }
+};
+
+// ── motor ──
+var ST = {}, ETAPAS = [0, 1, 2, 3, 4, 5, 6];
+function padrao(id) { var v = {}; D.cenas[id].ctl.forEach(function (c) { v[c.id] = c.val; }); return v; }
+function por(el, h) { if (el._h !== h && !el.querySelector('[contenteditable=true]') && !(el.isContentEditable && el.getAttribute('contenteditable') === 'true')) { el.innerHTML = h; el._h = h; } }
+function cartaz(id) { var a = D.quando[id] === 'aula'; return '<span class="quando' + (a ? ' aula' : '') + '">' + (a ? 'Na aula · ' + D.cenas[id].min + '\u00a0min' : 'Na Pós-Aula') + '</span>'; }
+
+function montar(id) {
+  var c = D.cenas[id], el = document.createElement('section');
+  el.className = 'sim'; el.id = id;
+  ST[id] = { v: padrao(id), t: 0, e: 0, esc: ED ? c.certa : null, rodou: ED, conf: ED, toca: false, marcas: [] };
+  el.innerHTML = '<div class="sim-head">' + tx('h2', id + '.titulo') + cartaz(id) + '</div>' + tx('p', id + '.exp', 'exp') + '<div class="prev"></div>' +
+    '<div class="mesa"><div><div class="etapas" role="group" aria-label="Etapas da cena">' + ETAPAS.map(function (n) { return '<button type="button" class="etapa" data-n="' + n + '" title="' + T('et.' + n + '.nome') + '"><b>' + n + '</b>' + T('et.' + n + '.curto') + '</button>'; }).join('') + '</div>' +
+    '<svg class="palco" viewBox="0 0 760 420" role="img"></svg><div class="toca"><button type="button" class="bt pri rodar"></button><button type="button" class="bt zero">' + T('ui.inicio') + '</button><span class="rel" aria-live="off"></span></div><div class="fala" aria-live="polite"></div></div>' +
+    '<div><div class="casos"></div><div class="gt" data-t="' + id + '.graf"' + zoom(id + '.graf') + '>' + T(id + '.graf') + '</div><svg class="graf" viewBox="0 0 420 262" role="img" aria-label="Gráfico"></svg><fieldset class="controles"></fieldset><div class="leitura"></div></div></div>' +
+    '<div class="guia"><h3>' + T('ui.explore') + '</h3><ol>' + D.guia[id].map(function (n) { return tx('li', id + '.g' + n); }).join('') + '</ol>' + tx('p', id + '.fa', 'fa-ref') + '</div>';
+  $('#sims').appendChild(el);
+  $$('.etapa', el).forEach(function (b) { b.onclick = function () { ST[id].e = +b.dataset.n; pintar(id); }; });
+  $('.rodar', el).onclick = function () { if (ST[id].toca) { parar(id); pintar(id); } else rodar(id); };
+  $('.zero', el).onclick = function () { parar(id); ST[id].t = 0; pintar(id); };
+  previsao(id); casos(id); controles(id); pintar(id);
+}
+
+function previsao(id) {
+  var c = D.cenas[id], s = ST[id], box = $('#' + id + ' .prev');
+  box.innerHTML = tx('div', id + '.q', 'prev-q') + '<div class="opcoes">' + [0, 1, 2].map(function (i) {
+    var cl = 'opcao' + (s.conf ? (i === c.certa ? ' certa' : i === s.esc ? ' errada' : '') : i === s.esc ? ' escolhida' : '');
+    return '<' + BT + ' class="' + cl + '" data-i="' + i + '" aria-pressed="' + (i === s.esc) + '"' + (s.conf && !ED ? ' disabled' : '') + '><span class="l">' + 'ABC'[i] + '</span>' + tx('span', id + '.o' + i) + '</' + FB + '>'; }).join('') + '</div>' +
+    '<div class="prev-pe">' + (s.conf && !ED ? '<span class="' + (s.esc === c.certa ? 'ok' : 'nao') + '" role="status">' + T(s.esc === c.certa ? 'ui.sim' : 'ui.nao') + '</span>'
+      : (s.esc === null ? tx('span', 'ui.marque') : tx('span', id + '.dica')) + '<button type="button" class="bt conferir"' + (s.rodou && !s.conf ? '' : ' disabled') + '>' + T('ui.conferir') + '</button>') + '</div>' + (s.conf ? tx('div', id + '.ex', 'ex') : '');
+  if (ED) return;
+  $$('.opcao', box).forEach(function (b) { b.onclick = function () { s.esc = +b.dataset.i; previsao(id); casos(id); controles(id); pintar(id); }; });
+  var k = $('.conferir', box);
+  if (k) k.onclick = function () { s.conf = true; previsao(id); };
+}
+
+function casos(id) {
+  var s = ST[id], el = $('#' + id + ' .casos');
+  el.innerHTML = '<button type="button" class="bt" data-c="-1">' + T('ui.caso') + '</button>' + D.cenas[id].casos.map(function (c, i) { return '<' + BT + ' class="bt" data-c="' + i + '">' + tx('span', id + '.c' + i) + '</' + FB + '>'; }).join('');
+  $$('.bt', el).forEach(function (b) {
+    b.disabled = s.esc === null;
+    b.onclick = function () { parar(id); s.v = padrao(id); var c = D.cenas[id].casos[+b.dataset.c]; if (c) for (var k in c) s.v[k] = c[k]; s.t = 0; if (!c) s.marcas = []; controles(id); pintar(id); };
+  });
+}
+
+function controles(id) {
+  var s = ST[id], fs = $('#' + id + ' .controles');
+  fs.disabled = s.esc === null;
+  fs.innerHTML = D.cenas[id].ctl.map(function (c) {
+    var k = id + '.k.' + c.id;
+    if (c.op) return '<div class="controle">' + tx('div', k, 'rotulo') + '<div class="escolhas">' + c.op.map(function (o, i) { return '<' + BT + ' class="escolha" data-c="' + c.id + '" data-v="' + o + '" aria-pressed="' + (s.v[c.id] === o) + '">' + tx('span', k + i) + '</' + FB + '>'; }).join('') + '</div></div>';
+    return '<div class="controle"><label for="' + id + '-' + c.id + '">' + tx('span', k) + '<b>' + valor(c, s.v[c.id]) + '</b></label><input type="range" id="' + id + '-' + c.id + '" data-c="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.passo + '" value="' + s.v[c.id] + '"></div>';
+  }).join('');
+  $$('input', fs).forEach(function (r) {
+    r.oninput = function () { var c = D.cenas[id].ctl.filter(function (x) { return x.id === r.dataset.c; })[0]; parar(id); s.v[c.id] = +(+r.value).toFixed(6); s.t = 0; $('b', r.parentNode).innerHTML = valor(c, s.v[c.id]); pintar(id); };
+  });
+  $$('.escolha', fs).forEach(function (b) { b.onclick = function () { parar(id); s.v[b.dataset.c] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; s.t = 0; controles(id); pintar(id); }; });
+}
+function valor(c, x) { return dec(x, c.d) + (c.pot ? ' × 10<sup>' + c.pot + '</sup>' : '') + '\u00a0' + c.un; }
+
+function pintar(id) {
+  var el = $('#' + id), s = ST[id], C = CENAS[id], livre = s.esc !== null, r = C.estado(s.v, s.t), e = livre ? s.e : 0, L = new Lapis(id, e);
+  var svg = '<g' + pos(id + '.desenho', 'v') + '>' + C.desenho(L, s.v, s.t, r, e) + '</g>' + (C.fixo ? C.fixo(L, s.v, s.t, r, e) : '');
+  if (L.fora) svg += '<text class="regua" x="' + (L.vb[0] + L.vb[2] - 10) + '" y="' + (L.vb[3] - 8) + '" text-anchor="end">' + T('ui.fora') + '</text>';
+  por($('.palco', el), svg);
+  $('.palco', el).setAttribute('viewBox', L.vb.join(' ')); $('.palco', el).classList.toggle('largo', L.vb[2] === 760);
+  $('.palco', el).setAttribute('aria-label', T('et.' + e + '.nome'));
+  por($('.graf', el), grafico(C.graf(s.v, s.t, r, s.marcas), s.t, livre));
+  $$('.etapa', el).forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.n === e); b.disabled = !livre; });
+  var suf = r.txt && r.txt[e] ? '.' + r.txt[e] : '';
+  por($('.fala', el), '<h3>' + e + ' · ' + T('et.' + e + '.nome') + '</h3>' + tx('div', id + '.e' + e + suf, '', r.cal) + (e === 4 ? r.eqs.map(function (q) { return '<div class="eq"><span>' + q[0] + '</span>' + q[1] + '</div>'; }).join('') : ''));
+  por($('.leitura', el), livre ? r.lei.map(function (l) { return '<div class="lei' + (l[2] ? ' alvo' : '') + '">' + tx('span', id + '.l.' + l[0]) + '<b>' + l[1] + '</b></div>'; }).join('') : '');
+  var rb = $('.rodar', el);
+  rb.innerHTML = T(s.toca ? 'ui.pausar' : s.t > 0 && s.t < C.dur(s.v) ? 'ui.continuar' : 'ui.rodar'); rb.disabled = !livre;
+  $('.zero', el).disabled = !livre || s.t === 0;
+  por($('.rel', el), 't = ' + dec(s.t, C.casas) + '\u00a0s<br><small data-t="' + id + '.ritmo">' + T(id + '.ritmo') + '</small>');
+}
+
+function parar(id) { var s = ST[id]; s.toca = false; cancelAnimationFrame(s.raf); }
+function rodar(id) {
+  var s = ST[id], C = CENAS[id], fim = C.dur(s.v), ant = null;
+  Object.keys(ST).forEach(function (o) { if (ST[o].toca) { parar(o); pintar(o); } });
+  if (s.t >= fim) s.t = 0;
+  if (C.marca) s.marcas.push(C.marca(s.v));
+  s.toca = true;
+  if (!s.rodou) { s.rodou = true; previsao(id); }
+  (function passo(agora) {
+    if (!s.toca) return;
+    if (ant !== null) s.t = Math.min(fim, s.t + Math.max(0, Math.min(.1, (agora - ant) / 1000)) * C.vel);
+    ant = agora;
+    if (s.t >= fim) s.toca = false;
+    pintar(id);
+    if (s.toca) s.raf = requestAnimationFrame(passo);
+  })(performance.now());
+}
+
+$$('[data-pg]').forEach(function (e) { e.dataset.t = e.dataset.pg; e.innerHTML = T(e.dataset.pg); if (D.tam[e.dataset.pg]) e.style.zoom = D.tam[e.dataset.pg]; });
+$('.atalhos').innerHTML = D.ordem.map(function (id) { return '<a href="#' + id + '"' + (D.quando[id] === 'aula' ? ' class="aula"' : '') + '>' + tx('span', id + '.curto') + '<small>' + (D.quando[id] === 'aula' ? 'Na aula' : 'Na Pós-Aula') + '</small></a>'; }).join('');
+D.ordem.forEach(montar);
+var gd = window.innerWidth <= 600;
+addEventListener('resize', function () { var x = window.innerWidth <= 600; if (x !== gd) { gd = x; D.ordem.forEach(function (id) { pintar(id); }); } });
+window.SM = { D: D, ST: ST, CENAS: CENAS, pintar: pintar, controles: controles, casos: casos, rodar: rodar, parar: parar, padrao: padrao,
+  ir: function (id, e) { if (!ST[id]) return; ST[id].e = e; pintar(id); } };
+var h = /^#(s\d)-(\d)$/.exec(location.hash);   // abre na cena e na etapa pedidas (usado pelo editor)
+if (h && ST[h[1]]) {
+  if (window.SM_LIVRE) { ST[h[1]].esc = D.cenas[h[1]].certa; previsao(h[1]); casos(h[1]); controles(h[1]); }   // prévia do editor: a cena já abre solta
+  window.SM.ir(h[1], +h[2]); setTimeout(function () { $('#' + h[1]).scrollIntoView(); }, 60); }
+})();
+</script>
+<!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
+<style>
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle:hover { color: #C8A84B; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Segoe UI', system-ui, sans-serif; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel.open { transform: translateX(0); }
+.aba-site-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #C8A84B; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-site-painel a.aba-site-btn:hover { border-color: #C8A84B; color: #C8A84B; }
+/* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
+.musica-toggle { top: 128px !important; }
+.ineditismo-toggle { top: 210px !important; }
+.toc-toggle { top: 330px !important; }
+.creditos-toggle { top: 418px !important; }
+.figuras-toggle, .figuras-sidebar { display: none !important; }
+/* Celular: a aba fica sobre o conteudo, porque em tela estreita o texto ocupa
+   a largura toda e o trilho e `position: fixed` na borda esquerda. Abrir uma
+   faixa no body empurra TUDO para a direita — vale para a aba Site e para o
+   trilho do TT (Musica/Ineditismo/Sumario/Creditos), todos em left: 0.
+   Com `box-sizing: border-box` (padrao nos OAs) nao cria rolagem lateral. */
+@media (max-width: 600px) {
+  body { padding-left: 30px; }
+  .aba-site-toggle { font-size: .6rem; padding: 6px 6px; }
+  .aba-site-painel { width: 86vw; }
+}
+@media print { .aba-site-toggle, .aba-site-painel { display: none !important; } }
+</style>
+<button class="aba-site-toggle" id="abaSiteToggle">Site</button>
+<aside class="aba-site-painel" id="abaSitePainel">
+  <h3>Site</h3>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/#t14">Ver todos os OAs da trilha</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/">Início do site</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fe1-oa/">Disciplina irmã: FE1 — Física Experimental 1</a>
+</aside>
+<script>
+(function () {
+  var t = document.getElementById('abaSiteToggle');
+  var p = document.getElementById('abaSitePainel');
+  var outras = '.metodo-sidebar,.musica-sidebar,.ineditismo-sidebar,.toc-sidebar,.projeto-sidebar,.creditos-sidebar,.figuras-sidebar';
+  t.addEventListener('click', function () {
+    p.classList.toggle('open');
+    document.querySelectorAll(outras).forEach(function (s) { s.classList.remove('open'); });
+  });
+  document.addEventListener('click', function (e) {
+    if (!p.contains(e.target) && e.target !== t) { p.classList.remove('open'); }
+  });
+})();
+</script>
+<!-- CONTADOR:INICIO -->
+<script src="../../contador-config.js"></script>
+<script src="../../acessos.js"></script>
+<!-- CONTADOR:FIM -->
+</body>
+</html>
